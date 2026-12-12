@@ -568,6 +568,8 @@ enum GameConfig {
     static let slowMotionMultiplier: CGFloat = 0.82
     static let curveShotStrength: CGFloat = 0.22
     static let leaderboardLimit = 10
+    /// Seconds of live play a passing event message stays in the footer.
+    static let highlightDuration: TimeInterval = 2.5
     static let defaultPaddleEdgeInset: CGFloat = 40
     static let compactPhonePaddleEdgeInset: CGFloat = 56
     static let phoneSafeAreaPaddlePadding: CGFloat = 16

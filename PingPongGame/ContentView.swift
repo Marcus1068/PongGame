@@ -20,6 +20,7 @@ struct ContentView: View {
     @State private var gameState = GameState()
     @State private var activeSheet: ActiveSheet?
     @State private var resumeAfterSheet = false
+    @Environment(\.scenePhase) private var scenePhase
 
     /// Builds the top-level loading flow, game scene, overlays, and modal sheets.
     var body: some View {
@@ -58,6 +59,20 @@ struct ContentView: View {
                 StatsView(gameState: gameState, onDismiss: dismissSheet)
             }
         }
+        // Pause a live rally when the player leaves, so they don't come back to
+        // points scored while they were away. The match stays paused on return.
+        .onChange(of: scenePhase) { _, newPhase in
+            if newPhase != .active {
+                gameState.pauseGame()
+            }
+        }
+        #if os(macOS)
+        // A Mac window can stay in the active scene phase while another app has
+        // focus, so also pause when this app stops being the frontmost one.
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didResignActiveNotification)) { _ in
+            gameState.pauseGame()
+        }
+        #endif
         #if os(iOS)
         // Fullscreen: hide the status bar and auto-hide the home indicator.
         .statusBarHidden()

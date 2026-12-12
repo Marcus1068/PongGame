@@ -42,6 +42,9 @@ final class PongScene: SKScene {
     // MARK: - Ball & Match State
 
     var ballVelocity = CGVector(dx: 0, dy: 0)
+    /// Where the ball was before this frame's move, so collisions can check the
+    /// whole path instead of only the end point.
+    var ballPositionBeforeMove = CGPoint.zero
     var currentSpeedMultiplier: CGFloat = 1
     var lastBallSpeedSetting: Double = 1
     var rallyHitCount = 0
@@ -212,6 +215,7 @@ final class PongScene: SKScene {
         }
 
         gameState.registerPlayTime(deltaTime)
+        gameState.advanceHighlightTimer(by: deltaTime)
         gameState.updateRemainingMatchTime(elapsed: deltaTime)
         guard case .playing = gameState.gamePhase else { return }
 
@@ -250,7 +254,7 @@ final class PongScene: SKScene {
         isReplayingLastPoint = true
         replayIndex = 0
         gameState.beginReplay()
-        gameState.latestHighlightText = String(localized: "Replaying last point")
+        gameState.showHighlight(String(localized: "Replaying last point"), duration: nil)
         ballTrail.isPaused = true
     }
 }

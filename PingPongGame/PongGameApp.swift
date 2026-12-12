@@ -23,10 +23,22 @@
 //
 
 import SwiftUI
+#if os(iOS)
+import AVFoundation
+#endif
 
 /// The `@main` app type that installs `ContentView` as the root window content.
 @main
 struct PongGameApp: App {
+    init() {
+        #if os(iOS)
+        // Game sounds are a nice extra, not the point: mix them with whatever
+        // the player is already listening to and respect the Silent switch,
+        // instead of the default category that stops other apps' audio.
+        try? AVAudioSession.sharedInstance().setCategory(.ambient)
+        #endif
+    }
+
     var body: some Scene {
         WindowGroup {
             ContentView()

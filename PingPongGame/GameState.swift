@@ -74,8 +74,13 @@ final class GameState {
     var canReplayLastPoint = false
     var activePowerUp: PowerUpType?
     var powerUpStatusText: String?
-    var latestHighlightText: String?
+    /// Footer message about the latest match event. Set it through
+    /// `showHighlight(_:duration:)` and `clearHighlight()` so its timer stays in step.
+    private(set) var latestHighlightText: String?
 
+    /// Live play time left before `latestHighlightText` clears itself, or `nil`
+    /// when the current message stays until something replaces it.
+    @ObservationIgnored private var highlightTimeRemaining: TimeInterval?
     @ObservationIgnored private let preferencesKey = "PingPongRetro.preferences"
     @ObservationIgnored private let progressKey = "PingPongRetro.progress"
     @ObservationIgnored private let defaults: UserDefaults
@@ -182,7 +187,7 @@ final class GameState {
         winningSide = nil
         activePowerUp = nil
         powerUpStatusText = nil
-        latestHighlightText = nil
+        clearHighlight()
         canReplayLastPoint = false
         currentMatchStats = MatchStatistics(matchStartDate: .now)
         remainingMatchTime = matchDuration.seconds
@@ -196,7 +201,7 @@ final class GameState {
         winningSide = nil
         activePowerUp = nil
         powerUpStatusText = nil
-        latestHighlightText = nil
+        clearHighlight()
         canReplayLastPoint = false
         remainingMatchTime = matchDuration.seconds
         gamePhase = .modeSelection
@@ -277,7 +282,7 @@ final class GameState {
 
     /// Records a collected power-up and updates stats/achievements from player one's perspective.
     func registerPowerUpCollected(_ powerUp: PowerUpType, collectedBy owner: WinnerSide) {
-        latestHighlightText = String(localized: "Collected \(powerUp.title)")
+        showHighlight(String(localized: "Collected \(powerUp.title)"))
         // Only credit the tracked player's (playerOne's) stats/achievements. Lifetime
         // stats and achievements are always from playerOne's perspective (see
         // finalizeProgress), so a power-up grabbed by the AI/Player 2 must not count.
@@ -315,7 +320,8 @@ final class GameState {
         // soon as regulation time expires.
         if playerScore == opponentScore {
             currentMatchStats.reachedOvertime = true
-            latestHighlightText = String(localized: "Overtime: next point wins")
+            // Stays up for the rest of overtime, which ends with the next point.
+            showHighlight(String(localized: "Overtime: next point wins"), duration: nil)
         } else if playerScore > opponentScore {
             completeMatch(winner: .playerOne)
         } else {
@@ -328,15 +334,36 @@ final class GameState {
         powerUpStatusText = powerUp?.title
     }
 
-    func clearTransientStatus() {
+    /// Shows a footer message. A message with a duration clears itself after that
+    /// much live play time; with `nil` it stays until replaced or cleared.
+    func showHighlight(_ text: String, duration: TimeInterval? = GameConfig.highlightDuration) {
+        latestHighlightText = text
+        highlightTimeRemaining = duration
+    }
+
+    /// Removes the footer message and any countdown attached to it.
+    func clearHighlight() {
         latestHighlightText = nil
+        highlightTimeRemaining = nil
+    }
+
+    /// Counts down the current timed message by one frame of live play and
+    /// clears it once its time is up. Paused and replay time do not count.
+    func advanceHighlightTimer(by deltaTime: TimeInterval) {
+        guard let highlightTimeRemaining else { return }
+        let updated = highlightTimeRemaining - deltaTime
+        if updated <= 0 {
+            clearHighlight()
+        } else {
+            self.highlightTimeRemaining = updated
+        }
     }
 
     /// Moves the state machine into the winner phase and triggers persistence for the finished match.
     private func completeMatch(winner: WinnerSide) {
         winningSide = winner
         gamePhase = .winner(winner)
-        latestHighlightText = String(localized: "\(gameMode.displayName(for: winner)) Wins!")
+        showHighlight(String(localized: "\(gameMode.displayName(for: winner)) Wins!"), duration: nil)
         finalizeProgress(winner: winner)
     }
 

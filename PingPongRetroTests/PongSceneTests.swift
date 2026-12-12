@@ -1,0 +1,86 @@
+//
+//  PongSceneTests.swift
+//  PingPongRetroTests
+//
+//  Frame-by-frame tests of `PongScene` for replay interruption and for fast
+//  balls that must not pass through a paddle.
+//
+
+import Foundation
+import SpriteKit
+import Testing
+@testable import PingPongRetro
+
+@MainActor
+struct PongSceneTests {
+    /// Builds a landscape-phone-sized scene without presenting it, so the test
+    /// drives `update(_:)` itself and no display link runs alongside it.
+    /// The state is returned too: the scene only holds it weakly.
+    private func makeLiveScene(mode: GameMode = .onePlayer) -> (scene: PongScene, state: GameState) {
+        let suite = UUID().uuidString
+        let defaults = UserDefaults(suiteName: suite)!
+        defaults.removePersistentDomain(forName: suite)
+        let state = GameState(defaults: defaults, syncsToCloud: false)
+        state.isSoundEnabled = false
+
+        let scene = PongScene(gameState: state)
+        scene.size = CGSize(width: 852, height: 393)
+        scene.didMove(to: SKView(frame: CGRect(origin: .zero, size: scene.size)))
+
+        state.completeLoading()
+        state.startMatch(mode: mode)
+        // Start well past zero so the paddle-hit cooldown never blocks a test hit.
+        scene.update(10)
+        return (scene, state)
+    }
+
+    /// Advances the scene by `count` frames of 1/60 s after `start`.
+    private func runFrames(_ scene: PongScene, count: Int, from start: TimeInterval) {
+        for frame in 1 ... count {
+            scene.update(start + Double(frame) / 60)
+        }
+    }
+
+    @Test func finishedReplayResumesPlay() {
+        let (scene, state) = makeLiveScene()
+        runFrames(scene, count: 3, from: 10)
+        scene.finalizePoint(for: .playerOne)
+        #expect(state.canReplayLastPoint)
+
+        scene.startLastPointReplay()
+        #expect(state.gamePhase == .replaying)
+        runFrames(scene, count: 10, from: 11)
+
+        #expect(state.gamePhase == .playing)
+        #expect(state.latestHighlightText == nil)
+    }
+
+    @Test func newMatchDuringReplayStaysInTheMenu() {
+        let (scene, state) = makeLiveScene()
+        runFrames(scene, count: 3, from: 10)
+        scene.finalizePoint(for: .playerOne)
+        scene.startLastPointReplay()
+        runFrames(scene, count: 1, from: 11)
+
+        state.resetToMenu()
+        runFrames(scene, count: 10, from: 12)
+
+        #expect(state.gamePhase == .modeSelection)
+        #expect(!scene.isReplayingLastPoint)
+    }
+
+    @Test func fastBallCannotSkipThroughThePlayerPaddle() throws {
+        let (scene, state) = makeLiveScene(mode: .twoPlayers)
+        let paddle = try #require(scene.playerPaddle)
+        scene.ball.position = CGPoint(x: paddle.position.x - 60, y: paddle.position.y)
+        // 150 pt in one clamped 1/20 s frame: from in front of the paddle to
+        // past the goal line, without ever ending a frame on the paddle.
+        scene.ballVelocity = CGVector(dx: 3_000, dy: 0)
+
+        scene.update(10 + 1.0 / 20.0)
+
+        #expect(scene.ballVelocity.dx < 0)
+        #expect(scene.ball.position.x < paddle.position.x)
+        #expect(state.opponentScore == 0)
+    }
+}

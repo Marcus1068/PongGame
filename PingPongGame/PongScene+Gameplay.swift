@@ -11,6 +11,7 @@ extension PongScene {
     func updateBallPosition(deltaTime: CGFloat) {
         let slowMotionMultiplier: CGFloat = activePowerUpOwner != nil && gameState?.activePowerUp == .slowMotion ? GameConfig.slowMotionMultiplier : 1
         let speedMultiplier = currentSpeedMultiplier * slowMotionMultiplier
+        ballPositionBeforeMove = ball.position
         ball.position.x += ballVelocity.dx * deltaTime * speedMultiplier
         ball.position.y += ballVelocity.dy * deltaTime * speedMultiplier
 
@@ -61,35 +62,41 @@ extension PongScene {
         clampPaddlesToBounds()
     }
 
-    /// Checks for ball/paddle overlap on the side the ball is currently moving
-    /// toward, with a short cooldown to avoid double-counting one impact.
+    /// Checks whether the ball touched the paddle it is moving toward at any
+    /// point during this frame, with a short cooldown to avoid double-counting
+    /// one impact.
     func checkCollisions(currentTime: TimeInterval) {
-        let paddleHalfWidth = basePaddleWidth / 2
+        guard currentTime - lastCollisionTime > GameConfig.paddleCollisionCooldown else { return }
 
         if ballVelocity.dx > 0,
-           currentTime - lastCollisionTime > GameConfig.paddleCollisionCooldown,
-           intersects(ball: ball, paddle: playerPaddle, paddleHalfHeight: playerPaddleHeight / 2, paddleHalfWidth: paddleHalfWidth) {
+           let contact = contactPoint(with: playerPaddle, paddleHeight: playerPaddleHeight) {
+            // Rewind to where the ball met the paddle, so a fast ball that has
+            // already moved past it in this frame bounces off the right spot.
+            ball.position = contact
             handlePaddleCollision(with: .playerOne, paddle: playerPaddle, paddleHeight: playerPaddleHeight, paddleColor: currentVisualTheme.scenePlayerColor)
             lastCollisionTime = currentTime
-        }
-
-        if ballVelocity.dx < 0,
-           currentTime - lastCollisionTime > GameConfig.paddleCollisionCooldown,
-           intersects(ball: ball, paddle: opponentPaddle, paddleHalfHeight: opponentPaddleHeight / 2, paddleHalfWidth: paddleHalfWidth) {
+        } else if ballVelocity.dx < 0,
+                  let contact = contactPoint(with: opponentPaddle, paddleHeight: opponentPaddleHeight) {
+            ball.position = contact
             handlePaddleCollision(with: .playerTwo, paddle: opponentPaddle, paddleHeight: opponentPaddleHeight, paddleColor: currentVisualTheme.sceneOpponentColor)
             lastCollisionTime = currentTime
         }
     }
 
-    /// Fast axis-aligned bounding-box test between the circular ball's bounds
-    /// and a rectangular paddle.
-    func intersects(ball: SKShapeNode, paddle: SKShapeNode, paddleHalfHeight: CGFloat, paddleHalfWidth: CGFloat) -> Bool {
-        // Treat the ball as its enclosing box here; the approximation is simple
-        // and stable enough for this arcade-style collision response.
-        ball.position.x + ballRadius >= paddle.position.x - paddleHalfWidth &&
-        ball.position.x - ballRadius <= paddle.position.x + paddleHalfWidth &&
-        ball.position.y + ballRadius >= paddle.position.y - paddleHalfHeight &&
-        ball.position.y - ballRadius <= paddle.position.y + paddleHalfHeight
+    /// Where the ball first touched `paddle` on its way through this frame, if it did.
+    func contactPoint(with paddle: SKShapeNode, paddleHeight: CGFloat) -> CGPoint? {
+        let paddleFrame = CGRect(
+            x: paddle.position.x - basePaddleWidth / 2,
+            y: paddle.position.y - paddleHeight / 2,
+            width: basePaddleWidth,
+            height: paddleHeight
+        )
+        return PaddleCollision.contactPoint(
+            from: ballPositionBeforeMove,
+            to: ball.position,
+            ballRadius: ballRadius,
+            paddleFrame: paddleFrame
+        )
     }
 
     /// Reflects the ball off a paddle, choosing a new vertical component from the
@@ -111,7 +118,7 @@ extension PongScene {
             // then immediately consumes the stored effect.
             verticalComponent += (side == .playerOne ? -1 : 1) * baseMagnitude * GameConfig.curveShotStrength
             pendingCurveOwner = nil
-            gameState?.latestHighlightText = String(localized: "Curve shot released")
+            gameState?.showHighlight(String(localized: "Curve shot released"))
         }
 
         // Rescale (dx, dy) back to the base speed, keeping the chosen angle.
@@ -131,7 +138,8 @@ extension PongScene {
            rallyHitCount % GameConfig.speedBoostEveryHits == 0 {
             currentSpeedMultiplier = min(GameConfig.maxRallySpeedMultiplier, currentSpeedMultiplier * GameConfig.speedBoostStep)
             gameState?.registerSpeedBoost()
-            gameState?.latestHighlightText = String(localized: "Speed boost x\(currentSpeedMultiplier, format: .number.precision(.fractionLength(1)))")
+            let multiplier = Double(currentSpeedMultiplier).formatted(.number.precision(.fractionLength(1)))
+            gameState?.showHighlight(String(localized: "Speed boost x\(multiplier)"))
             showSpeedBoostEffect()
         }
 

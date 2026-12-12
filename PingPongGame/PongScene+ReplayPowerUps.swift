@@ -23,18 +23,27 @@ extension PongScene {
         replayIndex += 1
     }
 
-    /// Ends replay mode, restores the saved live positions, and resumes the phase
-    /// the match was in before the replay started.
+    /// Ends a replay that played to the end: restores the live positions and
+    /// resumes the phase the match was in before the replay started.
     func finishReplay() {
+        stopReplay()
+        gameState?.gamePhase = replayReturnPhase
+        gameState?.clearHighlight()
+        captureReplayFrame()
+    }
+
+    /// Leaves replay mode and puts the ball and paddles back where live play
+    /// left them, without touching the game phase. Used directly when the phase
+    /// was changed from outside mid-replay, for example by New Match.
+    func stopReplay() {
         isReplayingLastPoint = false
+        replayIndex = 0
         if let liveFrameBeforeReplay {
             ball.position = liveFrameBeforeReplay.ballPosition
             playerPaddle.position.y = liveFrameBeforeReplay.playerPaddleY
             opponentPaddle.position.y = liveFrameBeforeReplay.opponentPaddleY
         }
-        gameState?.gamePhase = replayReturnPhase
-        gameState?.latestHighlightText = nil
-        captureReplayFrame()
+        liveFrameBeforeReplay = nil
     }
 
     /// Spawns one randomly chosen enabled power-up at mid-court and a random

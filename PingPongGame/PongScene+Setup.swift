@@ -168,6 +168,12 @@ extension PongScene {
         let previousPhase = lastObservedGamePhase
         lastObservedGamePhase = gameState.gamePhase
 
+        // Something outside the replay, such as New Match, moved the game on.
+        // Drop the replay so it cannot later restore the phase it started from.
+        if isReplayingLastPoint, gameState.gamePhase != .replaying {
+            stopReplay()
+        }
+
         switch gameState.gamePhase {
         case .modeSelection:
             removePowerUpNode()

@@ -108,7 +108,7 @@ struct AboutView: View {
         infoSection(title: "Credits") {
             VStack(alignment: .leading, spacing: 6) {
                 Text("© 2026 Marcus Deuß")
-                Text("All Rights Reserved")
+                Text(.licenseNotice)
                     .foregroundStyle(.secondary)
             }
             .font(.subheadline)

@@ -60,7 +60,7 @@ struct LoadingScreenView: View {
                     Text("© 2026 Marcus Deuß")
                         .font(.subheadline)
                         .foregroundStyle(.white.opacity(0.7))
-                    Text("All Rights Reserved")
+                    Text(.licenseNotice)
                         .font(.caption)
                         .foregroundStyle(.white.opacity(0.5))
                 }

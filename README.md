@@ -1,50 +1,84 @@
 # PingPong Retro
 
-A retro-styled Pong game built with SwiftUI, SpriteKit, and AVFoundation for **macOS** and **iOS**.
+A retro-styled Pong game built with SwiftUI, SpriteKit, and AVFoundation for **macOS**, **iPhone**, and **iPad**.
 
 ## Features
 
 - **1-player and 2-player modes** - play against the computer or locally with a second player
 - **AI difficulty and behavior styles** - tune the opponent with `Easy`, `Medium`, or `Hard` difficulty plus `Balanced`, `Defensive`, `Aggressive`, or `Mirror` AI styles
-- **Custom match rules** - choose score targets, timed matches, and whether rally speed boosts are enabled
+- **Custom match rules** - choose score targets, timed matches with sudden-death overtime, and whether rally speed boosts are enabled
 - **Power-ups** - collect `Paddle Boost`, `Slow Ball`, and `Curve Shot` pickups during long rallies
 - **Replay support** - replay the last point from an in-memory highlight buffer
-- **Progression systems** - track lifetime stats, achievements, and a local leaderboard
-- **Audio and haptics controls** - toggle sound effects, adjust volume, and enable haptics
+- **Progression systems** - track lifetime stats, achievements, and a local leaderboard, synced across devices with iCloud
+- **Audio and haptics controls** - toggle sound effects, adjust volume, and enable haptics. All sounds are synthesized in code; on iPhone and iPad they mix with music that is already playing and respect the Silent switch
 - **Retro presentation** - choose between `Synthwave`, `Retro Green CRT`, `Amber Monitor`, and `Minimal Mono` themes with matching gameplay colors, particle effects, and arcade presentation
+- **Auto-pause** - a live match pauses when the app goes to the background or, on macOS, when another app takes focus
+- **Display-aware layout** - paddles stay clear of the camera area, and on a partially folded dual-screen iPhone the fold becomes the net
+- **Localization** - English and German
 
 ## Controls
 
 | Platform | Controls |
 |----------|----------|
-| macOS | Player 1: **W / S** or **↑ / ↓**. Player 2: **I / K**. Press **Space** to pause. |
-| iOS | Drag on the **right side** for Player 1. In 2-player mode, drag on the **left side** for Player 2. |
+| macOS | Player 1: **W / S** or **↑ / ↓**. Player 2: **I / K**. Press **Space** or **Esc** to pause. Full screen can be toggled in Settings. |
+| iOS / iPadOS | Drag on the **right side** for Player 1. In 2-player mode, drag on the **left side** for Player 2. |
 
-## Main Screens
+## Project Structure
 
-- `ContentView.swift` - app root, loading flow, and sheet presentation
-- `PongGameView.swift` - SpriteKit host view, HUD, score overlay, timer, and replay hook
-- `PongScene.swift` - gameplay loop, AI, replay capture, power-ups, timer rules, input, effects, and audio
-- `GameState.swift` - observable state, persistence, achievements, leaderboard, and match progression
-- `GameSupport.swift` - shared enums, settings models, stats models, and gameplay configuration
-- `OptionsView.swift` - settings for visuals, rules, AI, power-ups, and audio
-- `StatsView.swift` - lifetime stats, achievements, and local leaderboard
-- `AboutView.swift` - feature summary and controls overview
+All app sources live in `PingPongGame/`; the Xcode project picks up new files in that folder automatically.
 
-## Persistence
+**App and state**
+- `PongGameApp.swift` - app entry point; sets the iOS audio session
+- `ContentView.swift` - app root, loading flow, sheet presentation, and auto-pause
+- `GameState.swift` - observable state, match flow, status messages, persistence, iCloud sync, achievements, and leaderboard
+- `GameSupport.swift` - shared enums, settings and stats models, and gameplay constants (`GameConfig`)
+- `PlayerProgress+Merge.swift`, `LifetimeStatistics+Merge.swift` - merge progress arriving from another device
 
-Player settings, statistics, achievements, and leaderboard entries are stored locally with `UserDefaults` and mirrored to `NSUbiquitousKeyValueStore` when available.
+**Gameplay (SpriteKit)**
+- `PongScene.swift` - scene state and the per-frame update loop
+- `PongScene+Setup.swift` - node construction, themes, live settings, and phase transitions
+- `PongScene+Gameplay.swift` - ball movement, computer AI, paddle hits, speed boosts, and scoring
+- `PongScene+Input.swift` - touch input on iOS and keyboard input on macOS
+- `PongScene+ReplayPowerUps.swift` - last-point replay and power-ups
+- `PongScene+EffectsAudio.swift` - particle effects, synthesized sound effects, and haptics
+- `PongScene+ReservedRegions.swift` - camera and fold avoidance
+- `PaddleCollision.swift` - swept ball-versus-paddle test, so fast balls cannot skip through a paddle
+
+**Interface (SwiftUI)**
+- `PongGameView.swift` - SpriteKit host view with score header, HUD, and overlays
+- `ScoreHeaderView.swift`, `GameHUDView.swift` - live score, timer, power-up chip, and toolbar
+- `ModeSelectionOverlay.swift`, `ModeSelectionParts.swift`, `GameModeCard.swift` - start screen
+- `PauseOverlay.swift`, `WinnerOverlay.swift`, `WinnerOverlayParts.swift` - pause and end-of-match screens
+- `OptionsView.swift`, `StatsView.swift`, `AboutView.swift` - settings, stats, and about sheets
+- `LoadingScreenView.swift` - animated launch screen with a synthesized jingle
+- `ScreenReservations.swift` - reserved display regions shared with the SwiftUI layout
+- `RetroSheetStyle.swift`, `PressScaleButtonStyle.swift`, `FullScreenToggleRow.swift` - shared styling and the macOS full-screen setting
+
+## Persistence and iCloud Sync
+
+Settings, statistics, achievements, and leaderboard entries are saved locally in `UserDefaults` and mirrored to iCloud key-value storage (`NSUbiquitousKeyValueStore`).
+
+- The app target has the iCloud key-value storage entitlement (`PingPongRetro.entitlements`).
+- At launch the iCloud copy is preferred when one exists.
+- While the app runs, changes arriving from another device are applied immediately: settings take the other device's values, and progress is merged (achievements combined, matches combined by id, and the higher value of each lifetime total).
+- Without an iCloud account everything keeps working locally.
 
 ## Requirements
 
-- Xcode 16+
-- Swift 5.10+
-- macOS 14+ / iOS 17+
+- Xcode 26.2 or later
+- Swift 6 language mode with main-actor default isolation
+- macOS 26.2+ / iOS 26.2+ / iPadOS 26.2+
+- An Apple developer team for signing, because of the iCloud entitlement
 
-## Building
+## Building and Testing
 
-Open `PingPongRetro.xcodeproj` in Xcode, choose a macOS or iOS destination, and press **Run**.
+Open `PingPongRetro.xcodeproj` in Xcode, choose a macOS, iPhone, or iPad destination, and press **Run**.
 
-## Author
+- The `PongGame` scheme runs the app in English; `PongGameDeutsch` runs it in German.
+- Press **⌘U** to run the unit tests in `PingPongRetroTests/`. They use Swift Testing and cover match flow, scoring, timers, status messages, paddle collisions, replays, cloud-sync merging, and screen layout.
 
-© 2026 Marcus Deuß - All Rights Reserved
+## License
+
+Licensed under the Apache License, Version 2.0. See [LICENSE.md](LICENSE.md).
+
+© 2026 Marcus Deuß

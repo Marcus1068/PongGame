@@ -486,7 +486,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verleiht der naechsten Paddle-Abwehr zusaetzlichen Spin."
+            "value" : "Verleiht der nächsten Paddle-Abwehr zusätzlichen Spin."
           }
         },
         "es" : {
@@ -958,7 +958,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Waehle sowohl KI-Schwierigkeit als auch Spielstil fuer abwechslungsreichere Matches."
+            "value" : "Wähle sowohl KI-Schwierigkeit als auch Spielstil für abwechslungsreichere Matches."
           }
         },
         "es" : {
@@ -1194,7 +1194,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sammle Paddle-Boost-, Zeitlupen- und Kurvenschuss-Power-ups waehrend der Ballwechsel."
+            "value" : "Sammle Paddle-Boost-, Zeitlupen- und Kurvenschuss-Power-ups während der Ballwechsel."
           }
         },
         "es" : {
@@ -1564,7 +1564,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kurvenschuss ausgeloest"
+            "value" : "Kurvenschuss ausgelöst"
           }
         },
         "es" : {
@@ -1948,7 +1948,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Beende ein Zeitmatch, das in die Verlaengerung geht."
+            "value" : "Beende ein Zeitmatch, das in die Verlängerung geht."
           }
         },
         "es" : {
@@ -2303,7 +2303,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Erhoehe die Intensitaet des Ballwechsels nach einigen abwechselnden Treffern."
+            "value" : "Erhöhe die Intensität des Ballwechsels nach einigen abwechselnden Treffern."
           }
         },
         "es" : {
@@ -2480,7 +2480,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Laengster Ballwechsel"
+            "value" : "Längster Ballwechsel"
           }
         },
         "es" : {
@@ -3051,7 +3051,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verlaengerung: Der naechste Punkt gewinnt"
+            "value" : "Verlängerung: Der nächste Punkt gewinnt"
           }
         },
         "es" : {
@@ -3256,7 +3256,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Spiele dein erstes Match, um Erfolge freizuschalten, die Bestenliste zu fuellen und eine Statistik-Historie aufzubauen."
+            "value" : "Spiele dein erstes Match, um Erfolge freizuschalten, die Bestenliste zu füllen und eine Statistik-Historie aufzubauen."
           }
         },
         "es" : {
@@ -3904,7 +3904,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Retro-Gruen-CRT"
+            "value" : "Retro-Grün-CRT"
           }
         },
         "es" : {
@@ -4763,7 +4763,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Erhoeht voruebergehend die Paddle-Hoehe des Einsammlers."
+            "value" : "Erhöht vorübergehend die Paddle-Höhe des Einsammlers."
           }
         },
         "es" : {
@@ -4793,7 +4793,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verlangsamt den Ball voruebergehend, damit sich das Tempo des Ballwechsels zuruecksetzt."
+            "value" : "Verlangsamt den Ball vorübergehend, damit sich das Tempo des Ballwechsels zurücksetzt."
           }
         },
         "es" : {
@@ -4823,7 +4823,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Der Statistikbildschirm fuellt sich nach deinem ersten beendeten Match."
+            "value" : "Der Statistikbildschirm füllt sich nach deinem ersten beendeten Match."
           }
         },
         "es" : {
@@ -4910,7 +4910,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zum Bewegen beruehren und ziehen"
+            "value" : "Zum Bewegen berühren und ziehen"
           }
         },
         "es" : {
@@ -4970,7 +4970,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Loese drei Tempoboosts in einem Match aus."
+            "value" : "Löse drei Tempoboosts in einem Match aus."
           }
         },
         "es" : {
@@ -5000,7 +5000,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schalte Erfolge frei, indem du laengere Ballwechsel und verschiedene Regelkombinationen erreichst"
+            "value" : "Schalte Erfolge frei, indem du längere Ballwechsel und verschiedene Regelkombinationen erreichst"
           }
         },
         "es" : {
@@ -5030,7 +5030,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nutze haptisches Feedback auf unterstuetzten Geraeten."
+            "value" : "Nutze haptisches Feedback auf unterstützten Geräten."
           }
         },
         "es" : {

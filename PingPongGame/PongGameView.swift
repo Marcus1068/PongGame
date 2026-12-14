@@ -65,7 +65,11 @@ struct PongGameView: View {
             }
 
             #if os(macOS)
-            Text(gameState.gameMode == .twoPlayers ? String(localized: "Player 1: W/S or ↑↓   •   Player 2: I/K   •   Space pauses") : String(localized: "Use W/S or Arrow Keys to move   •   Space pauses"))
+            Text(
+                gameState.gameMode == .twoPlayers
+                    ? String(localized: "Player 1: W/S or ↑↓   •   Player 2: I/K   •   Space pauses")
+                    : String(localized: "Use W/S or Arrow Keys to move   •   Space pauses")
+            )
                 .font(.caption)
                 .foregroundStyle(.white.opacity(0.5))
             #else

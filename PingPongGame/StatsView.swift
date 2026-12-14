@@ -70,7 +70,11 @@ struct StatsView: View {
                 .font(.title2.bold())
                 .foregroundStyle(.white)
 
-            Text(hasHistory ? "Your recent matches, achievements, and milestone progress all live here." : "Play your first match to unlock achievements, populate the leaderboard, and build a stat history.")
+            Text(
+                hasHistory
+                    ? "Your recent matches, achievements, and milestone progress all live here."
+                    : "Play your first match to unlock achievements, populate the leaderboard, and build a stat history."
+            )
                 .foregroundStyle(.retroBodyText)
 
             HStack(spacing: 10) {

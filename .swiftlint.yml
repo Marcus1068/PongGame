@@ -1,0 +1,7 @@
+# Only lint the app and its tests, not build output.
+included:
+  - PingPongGame
+  - PingPongRetroTests
+excluded:
+  - build
+  - DerivedData

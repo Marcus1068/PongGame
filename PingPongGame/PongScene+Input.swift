@@ -62,8 +62,8 @@ extension PongScene {
     }
 
     /// Moves a paddle directly to a target y-position while keeping it on-screen.
-    func movePaddle(_ y: inout CGFloat, to targetY: CGFloat, paddleHeight: CGFloat) {
-        y = clamp(targetY, min: frame.minY + paddleHeight / 2, max: frame.maxY - paddleHeight / 2)
+    func movePaddle(_ positionY: inout CGFloat, to targetY: CGFloat, paddleHeight: CGFloat) {
+        positionY = clamp(targetY, min: frame.minY + paddleHeight / 2, max: frame.maxY - paddleHeight / 2)
     }
     #endif
 

@@ -61,6 +61,10 @@ struct GamepadMenuTests {
     @Test func pauseScreenMovesBetweenResumeAndTheToolbar() {
         #expect(PauseMenuTarget.moved(from: .resume, by: .moveLeft, canReplay: false) == .resume)
         #expect(PauseMenuTarget.moved(from: .resume, by: .moveUp, canReplay: false) == .newMatch)
+        #expect(PauseMenuTarget.moved(from: .resume, by: .moveDown, canReplay: false) == .endMatch)
+        #expect(PauseMenuTarget.moved(from: .endMatch, by: .moveDown, canReplay: false) == .endMatch)
+        #expect(PauseMenuTarget.moved(from: .endMatch, by: .moveLeft, canReplay: false) == .endMatch)
+        #expect(PauseMenuTarget.moved(from: .endMatch, by: .moveUp, canReplay: false) == .resume)
         #expect(PauseMenuTarget.moved(from: .newMatch, by: .moveRight, canReplay: false) == .stats)
         #expect(PauseMenuTarget.moved(from: .newMatch, by: .moveRight, canReplay: true) == .replay)
         #expect(PauseMenuTarget.moved(from: .settings, by: .moveRight, canReplay: true) == .settings)

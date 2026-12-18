@@ -9,6 +9,14 @@ import SwiftUI
 struct ModeSelectionHeader: View {
     let onShowOptions: () -> Void
 
+    /// Gap between tagline and Settings. Apple TV enlarges the focused
+    /// button, so it needs more room to keep clear of the tagline.
+    #if os(tvOS)
+    private static let buttonGap: CGFloat = 32
+    #else
+    private static let buttonGap: CGFloat = 12
+    #endif
+
     var body: some View {
         VStack(spacing: 8) {
             Text("PingPong Retro")
@@ -22,7 +30,7 @@ struct ModeSelectionHeader: View {
             // Tagline and button share a line when it is wide enough;
             // otherwise the button moves below so the tagline is not squeezed.
             ViewThatFits(in: .horizontal) {
-                HStack(spacing: 12) {
+                HStack(spacing: Self.buttonGap) {
                     ModeSelectionTagline()
                     SettingsCapsuleButton(action: onShowOptions)
                 }
@@ -32,6 +40,12 @@ struct ModeSelectionHeader: View {
                 }
             }
         }
+        #if os(tvOS)
+        // Settings sits off to the right, above the gap between the cards.
+        // A full-width focus section lets up from either card reach it.
+        .frame(maxWidth: .infinity)
+        .focusSection()
+        #endif
     }
 }
 
@@ -51,16 +65,14 @@ struct SettingsCapsuleButton: View {
 
     var body: some View {
         Button(action: action) {
-            Label("Settings", systemImage: "gearshape.fill")
-                .font(.subheadline.weight(.semibold))
-                .lineLimit(1)
-                .fixedSize()
-                .foregroundStyle(.white)
-                .padding(.horizontal, 14)
-                .padding(.vertical, 8)
-                .background(.ultraThinMaterial, in: .capsule)
+            SettingsCapsuleLabel()
         }
+        #if os(tvOS)
+        // A custom style keeps tvOS from covering the label with its platter.
+        .buttonStyle(PressScaleButtonStyle())
+        #else
         .buttonStyle(.plain)
+        #endif
         .gamepadTarget(StartScreenTarget.settings, ring: .capsule)
     }
 }

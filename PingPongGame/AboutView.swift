@@ -17,12 +17,20 @@ struct AboutView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
+                    #if os(tvOS)
+                    TVScreenTitle("About")
+                    #endif
                     heroCard
+                        .tvScrollStop()
                     highlightsCard
+                        .tvScrollStop()
                     controlsCard
+                        .tvScrollStop()
                     technologyCard
+                        .tvScrollStop()
                     AboutLinksSection()
                     creditsCard
+                        .tvScrollStop()
                 }
                 .padding(20)
                 .frame(maxWidth: 760, alignment: .leading)
@@ -36,8 +44,16 @@ struct AboutView: View {
                     Button("Done", action: onDismiss)
                 }
             }
+            #if os(tvOS)
+            // The bar's title would stay put while the page scrolls under it;
+            // the page shows its own heading, and Back closes it.
+            .toolbar(.hidden, for: .navigationBar)
+            #endif
         }
         .preferredColorScheme(.dark)
+        #if os(tvOS)
+        .onExitCommand(perform: onDismiss)
+        #endif
         // With a controller, up and down jump to the top and the end of the
         // page, and every button closes it.
         .onGamepadCommand { command in

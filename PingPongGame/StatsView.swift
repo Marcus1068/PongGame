@@ -29,7 +29,11 @@ struct StatsView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
+                    #if os(tvOS)
+                    TVScreenTitle("Stats & Progress")
+                    #endif
                     headerCard
+                        .tvScrollStop()
 
                     LazyVGrid(columns: summaryColumns, spacing: 12) {
                         summaryCard(
@@ -49,18 +53,25 @@ struct StatsView: View {
                             symbol: "gobackward"
                         )
                     }
+                    .tvScrollStop()
 
                     if hasHistory {
                         if gameState.hasStarted || gameState.winningSide != nil {
                             currentMatchCard
+                                .tvScrollStop()
                         }
 
                         lifetimeBreakdownCard
+                            .tvScrollStop()
                         achievementsCard
+                            .tvScrollStop()
                         leaderboardCard
+                            .tvScrollStop()
                     } else {
                         emptyStateCard
+                            .tvScrollStop()
                         currentSetupCard
+                            .tvScrollStop()
                     }
                 }
                 .padding(20)
@@ -75,8 +86,16 @@ struct StatsView: View {
                     Button("Done", action: onDismiss)
                 }
             }
+            #if os(tvOS)
+            // The bar's title would stay put while the page scrolls under it;
+            // the page shows its own heading, and Back closes it.
+            .toolbar(.hidden, for: .navigationBar)
+            #endif
         }
         .preferredColorScheme(.dark)
+        #if os(tvOS)
+        .onExitCommand(perform: onDismiss)
+        #endif
         // With a controller, up and down jump to the top and the end of the
         // page, and every button closes it.
         .onGamepadCommand { command in

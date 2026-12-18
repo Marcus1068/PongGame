@@ -63,6 +63,11 @@ struct PongGameView: View {
                     onShowAbout: onShowAbout,
                     onShowOptions: onShowOptions
                 )
+                #if os(tvOS)
+                // Above the pause screen's dimmed backdrop: tvOS doesn't move
+                // focus to buttons that another view covers.
+                .zIndex(1)
+                #endif
             }
 
             if case let .winner(winner) = gameState.gamePhase {
@@ -136,7 +141,7 @@ struct PongGameView: View {
             withAnimation(.easeIn(duration: 0.15)) {
                 gameState.resumeGame()
             }
-        case .newMatch: gameState.resetToMenu()
+        case .endMatch, .newMatch: withAnimation { gameState.resetToMenu() }
         case .replay: replayLastPoint()
         case .stats: onShowStats()
         case .about: onShowAbout()

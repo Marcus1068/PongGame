@@ -3,15 +3,37 @@
 // This view dims the gameplay scene and presents the paused-state UI. It is
 // intentionally lightweight: both the background tap target and the Resume
 // button funnel back into `GameState` so the scene can continue from the same
-// point it was paused.
+// point it was paused. End Match gives up the match and returns to the start
+// screen without recording a result.
 import SwiftUI
 
 /// Full-screen pause layer shown when the match is temporarily suspended.
 struct PauseOverlay: View {
     var gameState: GameState
 
+    /// Gap between Resume and End Match. Apple TV enlarges the focused
+    /// button, so it needs more room to keep the two apart.
+    #if os(tvOS)
+    private static let buttonSpacing: CGFloat = 40
+    /// The focused pause button, so Resume is focused when the pause screen opens.
+    @FocusState private var focusedButton: PauseMenuTarget?
+    #else
+    private static let buttonSpacing: CGFloat = 16
+    #endif
+    #if os(iOS)
+    /// A landscape iPhone is short, so the pause screen tightens up there to
+    /// stay clear of the toolbar.
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
+    #endif
+
     var body: some View {
         ZStack {
+            #if os(tvOS)
+            // Focus could land on a full-screen button, so on Apple TV the
+            // backdrop only dims the court.
+            Color.black.opacity(0.6)
+                .ignoresSafeArea()
+            #else
             // Make the whole dimmed backdrop a resume target so the player can
             // jump back into the rally with a single tap or click.
             Button {
@@ -23,10 +45,11 @@ struct PauseOverlay: View {
                     .ignoresSafeArea()
             }
             .buttonStyle(.plain)
+            #endif
 
-            VStack(spacing: 24) {
+            VStack(spacing: isCompactHeight ? 14 : 24) {
                 Image(systemName: "pause.circle.fill")
-                    .font(.system(size: 96))
+                    .font(.system(size: isCompactHeight ? 56 : 96))
                     .foregroundStyle(.white.opacity(0.9))
                     .accessibilityHidden(true)
 
@@ -40,27 +63,53 @@ struct PauseOverlay: View {
                         .foregroundStyle(.white.opacity(0.75))
                 }
 
-                Button {
-                    withAnimation(.easeIn(duration: 0.15)) {
-                        gameState.resumeGame()
+                VStack(spacing: Self.buttonSpacing) {
+                    Button {
+                        withAnimation(.easeIn(duration: 0.15)) {
+                            gameState.resumeGame()
+                        }
+                    } label: {
+                        Text("Resume")
+                            .font(.title3.bold())
+                            .foregroundStyle(.black)
+                            .padding(.horizontal, 40)
+                            .padding(.vertical, 14)
+                            .background(
+                                LinearGradient(colors: [.cyan, .purple], startPoint: .leading, endPoint: .trailing),
+                                in: Capsule()
+                            )
                     }
-                } label: {
-                    Text("Resume")
-                        .font(.title3.bold())
-                        .foregroundStyle(.black)
-                        .padding(.horizontal, 40)
-                        .padding(.vertical, 14)
-                        .background(
-                            LinearGradient(colors: [.cyan, .purple], startPoint: .leading, endPoint: .trailing),
-                            in: Capsule()
-                        )
+                    .buttonStyle(.plain)
+                    .gamepadTarget(PauseMenuTarget.resume, ring: .capsule)
+                    #if os(tvOS)
+                    .focused($focusedButton, equals: .resume)
+                    #endif
+
+                    Button {
+                        withAnimation {
+                            gameState.resetToMenu()
+                        }
+                    } label: {
+                        PauseEndMatchLabel()
+                    }
+                    .buttonStyle(.plain)
+                    .gamepadTarget(PauseMenuTarget.endMatch, ring: .capsule)
                 }
-                .buttonStyle(.plain)
-                .gamepadTarget(PauseMenuTarget.resume, ring: .capsule)
             }
             // Stay on the net line, and out of the fold on a partially open device.
             .inPrimaryArea()
         }
+        #if os(tvOS)
+        .defaultFocus($focusedButton, .resume)
+        #endif
         .transition(.opacity)
+    }
+
+    private var isCompactHeight: Bool {
+        #if os(iOS)
+        verticalSizeClass == .compact
+        #else
+        false
+        #endif
     }
 }

@@ -6,15 +6,6 @@
 
 import SwiftUI
 
-/// Identifies which secondary screen is currently being presented as a sheet.
-private enum ActiveSheet: String, Identifiable {
-    case about
-    case options
-    case stats
-
-    var id: String { rawValue }
-}
-
 /// Root view that wires the shared game state into the main game scene and supporting UI.
 struct ContentView: View {
     @State private var gameState = GameState()
@@ -76,20 +67,21 @@ struct ContentView: View {
         .publishesScreenReservations()
         // A sheet in front takes the controller; the screens behind it wait.
         .environment(\.gamepadEventsEnabled, activeSheet == nil)
-        .sheet(item: $activeSheet, onDismiss: dismissSheet) { sheet in
-            Group {
-                switch sheet {
-                case .about:
-                    AboutView(onDismiss: dismissSheet)
-                case .options:
-                    OptionsView(gameState: gameState, onDismiss: dismissSheet)
-                case .stats:
-                    StatsView(gameState: gameState, onDismiss: dismissSheet)
-                }
-            }
-            .environment(gamepad)
-            .environment(\.gamepadEventsEnabled, true)
+        #if os(tvOS)
+        // A TV sheet is a small card in the middle of the screen; the
+        // secondary screens need the whole screen to be readable from the couch.
+        .fullScreenCover(item: $activeSheet, onDismiss: dismissSheet) { sheet in
+            ActiveSheetContent(sheet: sheet, gameState: gameState, onDismiss: dismissSheet)
+                .environment(gamepad)
+                .environment(\.gamepadEventsEnabled, true)
         }
+        #else
+        .sheet(item: $activeSheet, onDismiss: dismissSheet) { sheet in
+            ActiveSheetContent(sheet: sheet, gameState: gameState, onDismiss: dismissSheet)
+                .environment(gamepad)
+                .environment(\.gamepadEventsEnabled, true)
+        }
+        #endif
         .environment(gamepad)
         #if os(macOS)
         // The Mac has no system navigation of app screens with a controller,

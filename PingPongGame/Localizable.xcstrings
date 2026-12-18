@@ -216,6 +216,42 @@
         }
       }
     },
+    "endMatch" : {
+      "comment" : "Button on the pause screen that ends the match early and returns to the start screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Match beenden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "End Match"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminar partida"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminer le match"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Termina partita"
+          }
+        }
+      }
+    },
     "fullScreenDetail" : {
       "comment" : "Explanation under the Mac full-screen setting.",
       "extractionState" : "manual",

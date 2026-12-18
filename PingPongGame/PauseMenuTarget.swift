@@ -1,13 +1,14 @@
 // PauseMenuTarget.swift
 //
-// What a controller can select while a match is paused: the Resume button in
-// the middle of the screen and the toolbar buttons along the top.
+// What a controller can select while a match is paused: the Resume and End
+// Match buttons in the middle of the screen and the toolbar buttons along the top.
 
 import Foundation
 
 /// A selectable item on the pause screen.
 enum PauseMenuTarget: Hashable {
     case resume
+    case endMatch
     case newMatch
     case replay
     case stats
@@ -20,20 +21,29 @@ enum PauseMenuTarget: Hashable {
         canReplay ? [.newMatch, .replay, .stats, .about, .settings] : [.newMatch, .stats, .about, .settings]
     }
 
-    /// The selection after a direction: up from Resume reaches the toolbar,
-    /// left and right move along it, and down returns to Resume.
+    /// The selection after a direction: down from Resume reaches End Match,
+    /// up from Resume reaches the toolbar, left and right move along it, and
+    /// down from the toolbar returns to Resume.
     static func moved(
         from current: PauseMenuTarget?,
         by command: GamepadMenuCommand,
         canReplay: Bool
     ) -> PauseMenuTarget {
         let toolbar = toolbar(canReplay: canReplay)
-        guard let current, current == .resume || toolbar.contains(current) else { return .resume }
+        guard let current, current == .resume || current == .endMatch || toolbar.contains(current) else {
+            return .resume
+        }
         switch (current, command) {
         case (.resume, .moveUp):
             return toolbar.first ?? .resume
+        case (.resume, .moveDown):
+            return .endMatch
         case (.resume, _):
             return .resume
+        case (.endMatch, .moveUp):
+            return .resume
+        case (.endMatch, _):
+            return .endMatch
         case (_, .moveDown):
             return .resume
         case (_, .moveLeft):

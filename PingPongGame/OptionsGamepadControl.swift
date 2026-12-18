@@ -14,10 +14,14 @@ enum OptionsGamepadControl {
     /// Step of the volume, which ranges from 0 to 1.
     static let volumeStep = 0.1
 
-    /// The rows in screen order. Full screen only exists on the Mac, and the
-    /// volume is skipped while sound is off, since its slider is disabled.
+    /// The rows in screen order. Full screen only exists on the Mac, haptics
+    /// not on Apple TV, and the volume is skipped while sound is off, since its slider is disabled.
     static func items(for gameState: GameState) -> [OptionsGamepadItem] {
-        var items: [OptionsGamepadItem] = [.theme, .haptics]
+        var items: [OptionsGamepadItem] = [.theme]
+        // Apple TV has no haptics.
+        #if !os(tvOS)
+        items.append(.haptics)
+        #endif
         #if os(macOS)
         items.append(.fullScreen)
         #endif
@@ -61,7 +65,7 @@ enum OptionsGamepadControl {
     }
 
     /// The state of a switch row, or `nil` for rows that aren't switches.
-    private static func isSwitchOn(_ item: OptionsGamepadItem, in gameState: GameState) -> Bool? {
+    static func isSwitchOn(_ item: OptionsGamepadItem, in gameState: GameState) -> Bool? {
         switch item {
         case .haptics: gameState.isHapticsEnabled
         case .speedBoosts: gameState.isSpeedBoostEnabled

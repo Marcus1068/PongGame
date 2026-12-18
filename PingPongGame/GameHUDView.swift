@@ -67,8 +67,18 @@ struct GameHUDView: View {
                 .padding(.horizontal, 12)
                 .padding(.vertical, 6)
             }
+            #if os(tvOS)
+            // Leave room for the focused button's ring and glow.
+            .scrollClipDisabled()
+            #endif
             .background(.ultraThinMaterial.opacity(0.45), in: Capsule())
             .padding(.top, topPadding)
+            #if os(tvOS)
+            // The buttons sit at the far left. A full-width focus section lets
+            // up from the pause screen's buttons in the middle reach them.
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .focusSection()
+            #endif
 
             Spacer()
         }
@@ -96,13 +106,15 @@ struct GameHUDView: View {
         action: @escaping () -> Void
     ) -> some View {
         Button(action: action) {
-            Label(title, systemImage: systemImage)
-                .labelStyle(.iconOnly)
-                .frame(width: 44, height: 44)
-                .contentShape(Rectangle())
+            HUDButtonLabel(title: title, systemImage: systemImage)
         }
+        #if os(tvOS)
+        // A custom style keeps tvOS from covering the icon with its platter.
+        .buttonStyle(PressScaleButtonStyle())
+        #else
         .buttonStyle(.plain)
         .foregroundStyle(.white.opacity(0.75))
+        #endif
         .accessibilityLabel(title)
         .gamepadTarget(gamepadTarget, ring: .circle, ringOutset: 0)
     }

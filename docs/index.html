@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PingPong Retro – Retro arcade table tennis for Mac, iPhone and iPad</title>
-  <meta name="description" content="A neon-lit arcade table tennis game for Mac, iPhone and iPad with power-ups, replays, achievements and iCloud sync. No ads, no tracking.">
+  <title>PingPong Retro – Retro arcade table tennis for Mac, iPhone, iPad and Apple TV</title>
+  <meta name="description" content="A neon-lit arcade table tennis game for Mac, iPhone, iPad and Apple TV with power-ups, replays, achievements, game controller support and iCloud sync. No ads, no tracking.">
   <meta property="og:title" content="PingPong Retro">
-  <meta property="og:description" content="Neon arcade table tennis for Mac, iPhone and iPad. No ads, no tracking.">
+  <meta property="og:description" content="Neon arcade table tennis for Mac, iPhone, iPad and Apple TV. No ads, no tracking.">
   <meta property="og:image" content="images/start-screen.png">
   <meta name="theme-color" content="#07060f">
   <style>
@@ -99,7 +99,9 @@
     }
     .duo h3 { font-size: 1.5rem; margin: 0 0 10px; }
     .duo p { color: var(--muted); margin: 0 0 12px; }
-    @media (max-width: 800px) { .duo { grid-template-columns: 1fr; } }
+    .duo.flip { grid-template-columns: 1fr 1.4fr; }
+    .duo.flip img { order: 2; }
+    @media (max-width: 800px) { .duo, .duo.flip { grid-template-columns: 1fr; } .duo.flip img { order: 0; } }
 
     .shots { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; }
     .shots figure { margin: 0; text-align: center; }
@@ -165,6 +167,7 @@
           <span class="chip">Mac</span>
           <span class="chip">iPhone</span>
           <span class="chip">iPad</span>
+          <span class="chip">Apple TV</span>
           <span class="chip">No ads · No tracking</span>
         </div>
         <div class="cta">
@@ -181,7 +184,8 @@
         <h2 id="features-title">Everything a rally needs</h2>
         <p class="sub">Simple to pick up, with enough depth to keep you coming back for one more match.</p>
         <div class="grid">
-          <div class="card"><div class="icon" aria-hidden="true">🎮</div><h3>Solo or head-to-head</h3><p>Play the computer, or hand the other side of the screen to a friend. On a Mac, two players share the keyboard.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true">🎮</div><h3>Solo or head-to-head</h3><p>Play the computer, or hand the other side of the screen to a friend. On a Mac, two players share the keyboard; on Apple TV, grab a second controller.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true">🕹️</div><h3>Controllers welcome</h3><p>Play with a PlayStation or Xbox controller on Apple TV and the Mac, menus included. The game tells you which controller it recognized the moment it connects.</p></div>
           <div class="card"><div class="icon" aria-hidden="true">🧠</div><h3>Opponents with style</h3><p>Three difficulty levels and four play styles: Balanced, Defensive, Aggressive, and Mirror, which copies your moves until the ball comes its way.</p></div>
           <div class="card"><div class="icon" aria-hidden="true">⏱️</div><h3>Your rules</h3><p>Play first to 3, 5, 7, 10, 15 or 21, or race the clock in 1, 3 or 5 minute matches with sudden-death overtime.</p></div>
           <div class="card"><div class="icon" aria-hidden="true">⚡</div><h3>Power-ups and speed boosts</h3><p>Grab Paddle Boost, Slow Ball and Curve Shot during long rallies. Turn on speed boosts and the ball gets faster every few hits.</p></div>
@@ -205,7 +209,7 @@
 
       <section id="screens" aria-labelledby="screens-title">
         <h2 id="screens-title">Made for every screen</h2>
-        <p class="sub">Paddles keep clear of the camera, and on a partly folded dual-screen iPhone the fold becomes the net.</p>
+        <p class="sub">From the living-room TV to a folding phone: paddles keep clear of the camera, and on a partly folded dual-screen iPhone the fold becomes the net.</p>
         <div class="duo">
           <img src="images/iphone-duo.png" width="1200" height="844" loading="lazy"
                alt="PingPong Retro on a partly opened iPhone Duo: the title and match settings on the left half, the 1 Player and 2 Players buttons on the right half, and nothing across the fold">
@@ -213,6 +217,15 @@
             <h3>The fold is the net</h3>
             <p>Open an iPhone Duo partway and PingPong Retro turns the fold into the net. Each player gets a half of the screen, menus split neatly to either side, and nothing important sits on the crease.</p>
             <p>On every other iPhone and iPad, paddles and scores keep clear of the camera.</p>
+          </div>
+        </div>
+        <div class="duo flip">
+          <img src="images/apple-tv.png" width="1600" height="900" loading="lazy"
+               alt="PingPong Retro on Apple TV: the start screen with the 1 Player card glowing in focus next to the 2 Players card">
+          <div>
+            <h3>Big-screen rallies on Apple&nbsp;TV</h3>
+            <p>Swipe up and down on the Siri Remote to move your paddle, just like on a trackpad. Play/Pause stops the rally, and Back takes you out of a finished match.</p>
+            <p>Pick up a game controller for the classic feel: the stick or D-pad moves the paddle, and a second controller brings a friend into the match.</p>
           </div>
         </div>
         <div class="shots">
@@ -250,7 +263,7 @@
 
     <footer>
       <p>© 2026 Marcus Deuß · Open source under the <a href="https://github.com/Marcus1068/PongGame/blob/main/LICENSE.md">Apache License 2.0</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a> · <a href="https://github.com/Marcus1068/PongGame">GitHub</a></p>
-      <p>Mac, iPhone, iPad and iCloud are trademarks of Apple Inc.</p>
+      <p>Mac, iPhone, iPad, Apple TV and iCloud are trademarks of Apple Inc. PlayStation and DualSense are trademarks of Sony Interactive Entertainment Inc. Xbox is a trademark of Microsoft Corporation.</p>
     </footer>
   </div>
 </body>

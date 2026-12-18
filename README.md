@@ -1,10 +1,12 @@
 # PingPong Retro
 
-A retro-styled arcade table tennis game built with SwiftUI, SpriteKit, and AVFoundation for **macOS**, **iPhone**, and **iPad**.
+A retro-styled arcade table tennis game built with SwiftUI, SpriteKit, and AVFoundation for **macOS**, **iPhone**, **iPad**, and **Apple TV**.
 
 **Website:** [marcus1068.github.io/PongGame](https://marcus1068.github.io/PongGame/) · **Privacy:** [PRIVACY.md](PRIVACY.md)
 
 ![PingPong Retro start screen](docs/images/start-screen.png)
+
+![PingPong Retro on Apple TV, with the 1 Player card in focus](docs/images/apple-tv.png)
 
 ## Features
 
@@ -16,6 +18,7 @@ A retro-styled arcade table tennis game built with SwiftUI, SpriteKit, and AVFou
 - **Progression systems** - track lifetime stats, achievements, and a local leaderboard, synced across devices with iCloud
 - **Audio and haptics controls** - toggle sound effects, adjust volume, and enable haptics. All sounds are synthesized in code; on iPhone and iPad they mix with music that is already playing and respect the Silent switch
 - **Retro presentation** - choose between `Synthwave`, `Retro Green CRT`, `Amber Monitor`, and `Minimal Mono` themes with matching gameplay colors, particle effects, and arcade presentation
+- **Game controllers** - play with a gamepad such as a PlayStation DualSense or an Xbox controller on Apple TV and the Mac, including the menus; a short message names each controller as it connects
 - **Auto-pause** - a live match pauses when the app goes to the background or, on macOS, when another app takes focus
 - **Display-aware layout** - paddles stay clear of the camera area, and on a partially folded dual-screen iPhone the fold becomes the net
 - **Localization** - English, German, Spanish, French, and Italian
@@ -26,6 +29,11 @@ A retro-styled arcade table tennis game built with SwiftUI, SpriteKit, and AVFou
 |----------|----------|
 | macOS | Player 1: **W / S** or **↑ / ↓**. Player 2: **I / K**. Press **Space** or **Esc** to pause. Full screen can be toggled in Settings. |
 | iOS / iPadOS | Drag on the **right side** for Player 1. In 2-player mode, drag on the **left side** for Player 2. |
+| tvOS | Swipe up and down on the Siri Remote's touch surface, like on a trackpad. **Play/Pause** pauses; **Back** pauses and resumes, and leaves the winner screen. Menus use the system focus, so they work with the remote and with any controller. |
+| Game controller (tvOS, macOS) | Left stick or D-pad moves the paddle; **Menu** (Options on a DualSense) pauses. In a 2-player match the first controller plays on the right and the second on the left. |
+| Keyboard on Apple TV | Same keys as on the Mac: **W / S** or **↑ / ↓**, **I / K** for Player 2, **Space** to pause. |
+
+On the Mac, a controller also runs every screen: the D-pad or left stick moves the highlighted selection, **A** (Cross on a DualSense) activates it, and **B** (Circle) goes back. In Settings, up and down pick a row and left and right change its value. The highlight only appears while a controller is connected.
 
 ## Project Structure
 
@@ -48,6 +56,9 @@ All app sources live in `PingPongGame/`; the Xcode project picks up new files in
 - `PongScene+Setup.swift` - node construction, themes, live settings, and phase transitions
 - `PongScene+Gameplay.swift` - ball movement, computer AI, paddle hits, speed boosts, and scoring
 - `PongScene+Input.swift` - touch input on iOS and keyboard input on macOS
+- `PongScene+Controllers.swift` - gamepad and Siri Remote paddle input on tvOS and macOS
+- `PongScene+TVInput.swift` - keyboard input and remote move commands on Apple TV
+- `PaddleInputMath.swift`, `TouchSurfaceTracker.swift` - stick dead zone, paddle speed, and trackpad-style remote movement
 - `PongScene+ReplayPowerUps.swift` - last-point replay and power-ups
 - `PongScene+EffectsAudio.swift` - particle effects, synthesized sound effects, and haptics
 - `PongScene+ReservedRegions.swift` - camera and fold avoidance
@@ -66,10 +77,20 @@ All app sources live in `PingPongGame/`; the Xcode project picks up new files in
 - `ScreenReservations.swift` - reserved display regions shared with the SwiftUI layout
 - `RetroSheetStyle.swift`, `PressScaleButtonStyle.swift`, `FullScreenToggleRow.swift` - shared styling and the macOS full-screen setting
 - `InfoChip.swift`, `ChipFlowLayout.swift` - summary chips that move to the next line instead of breaking mid-word
+- `ValueSlider.swift`, `ValueStepper.swift` - sliders, replaced by minus and plus buttons on Apple TV, which has no slider
+- `TVRemoteCommands.swift` - what Back and Play/Pause do on each screen of the Apple TV app
+
+**Controller menus and notices**
+- `GamepadMenuInput.swift`, `GamepadMenuReader.swift`, `GamepadMenuCommand.swift`, `GamepadMenuEvent.swift` - read the controller on the Mac and turn it into menu commands with key repeat
+- `GamepadCommandModifier.swift`, `GamepadTargetModifier.swift`, `GamepadEnvironment.swift`, `GamepadHighlightRing.swift`, `GamepadRing.swift` - deliver the commands to the screen in front and draw the selection highlight
+- `MenuNavigation.swift`, `StartScreenTarget.swift`, `PauseMenuTarget.swift`, `WinnerTarget.swift` - how the selection moves on each screen
+- `OptionsGamepadItem.swift`, `OptionsGamepadControl.swift`, `View+OptionsGamepadRow.swift` - changing settings with a controller
+- `ControllerConnectionMonitor.swift`, `ControllerConnectedToast.swift`, `ControllerNotice.swift` - the "controller connected" message
 
 **Resources**
 - `Localizable.xcstrings` - all user-facing text in five languages
 - `PrivacyInfo.xcprivacy` - privacy manifest: no tracking, no collected data, `UserDefaults` used only for the app's own data
+- `../PingPongRetro-Info.plist` - game controller support, applied to the Apple TV build only
 
 **Outside the app**
 - `PingPongRetroTests/` - unit tests
@@ -92,15 +113,16 @@ The app collects no personal data. It has no accounts, ads, analytics, or tracki
 
 - Xcode 26.2 or later
 - Swift 6 language mode with main-actor default isolation
-- macOS 26.2+ / iOS 26.2+ / iPadOS 26.2+
+- macOS 26.2+ / iOS 26.2+ / iPadOS 26.2+ / tvOS 26.2+
 - An Apple developer team for signing, because of the iCloud entitlement
 
 ## Building and Testing
 
-Open `PingPongRetro.xcodeproj` in Xcode, choose a macOS, iPhone, or iPad destination, and press **Run**.
+Open `PingPongRetro.xcodeproj` in Xcode, choose a macOS, iPhone, iPad, or Apple TV destination, and press **Run**.
 
 - The `PongGame` scheme runs the app in English; `PongGameDeutsch` runs it in German.
-- Press **⌘U** to run the unit tests in `PingPongRetroTests/`. They use Swift Testing and cover match flow, scoring, timers, status messages, achievements, saved data from older versions, paddle collisions, replays, the Mirror AI, cloud-sync merging, and screen layout.
+- Press **⌘U** to run the unit tests in `PingPongRetroTests/`. They use Swift Testing and cover match flow, scoring, timers, status messages, achievements, saved data from older versions, paddle collisions, replays, the Mirror AI, cloud-sync merging, screen layout, controller and remote input, and controller menu navigation. The test target runs on iOS, so choose an iPhone or iPad simulator to run them.
+- The Apple TV Simulator doesn't pass a controller connected to the Mac through to the app. Test controllers on a real Apple TV, or on the Mac.
 - Run `swiftlint` in the project folder before committing. `.swiftlint.yml` limits it to the app and test sources; the project currently has no warnings.
 
 ## License

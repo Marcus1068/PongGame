@@ -2,7 +2,7 @@
 
 _Effective December 18, 2026_
 
-PingPong Retro is a game for Mac, iPhone, and iPad. It does not collect, share, or sell any personal data.
+PingPong Retro is a game for Mac, iPhone, iPad, and Apple TV. It does not collect, share, or sell any personal data.
 
 ## The short version
 

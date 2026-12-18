@@ -14,10 +14,10 @@ struct StatsView: View {
 
     @State private var scrollPosition = ScrollPosition()
 
-    private let summaryColumns = [
-        GridItem(.flexible(), spacing: 12),
-        GridItem(.flexible(), spacing: 12)
-    ]
+    private let summaryColumns = Array(
+        repeating: GridItem(.flexible(), spacing: 12),
+        count: StatsLayout.summaryColumnCount
+    )
 
     /// Indicates whether enough persistent progress exists to show history-based
     /// sections instead of the first-match empty state.
@@ -32,7 +32,7 @@ struct StatsView: View {
                     #if os(tvOS)
                     TVScreenTitle("Stats & Progress")
                     #endif
-                    headerCard
+                    StatsHeaderCard(gameState: gameState, hasHistory: hasHistory)
                         .tvScrollStop()
 
                     LazyVGrid(columns: summaryColumns, spacing: 12) {
@@ -75,7 +75,7 @@ struct StatsView: View {
                     }
                 }
                 .padding(20)
-                .frame(maxWidth: 760, alignment: .leading)
+                .frame(maxWidth: StatsLayout.contentWidth, alignment: .leading)
                 .frame(maxWidth: .infinity)
             }
             .scrollPosition($scrollPosition)
@@ -106,25 +106,6 @@ struct StatsView: View {
             case .moveLeft, .moveRight: break
             }
         }
-    }
-
-    private var headerCard: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Label("Retro Progress", systemImage: "chart.bar.xaxis")
-                .font(.title2.bold())
-                .foregroundStyle(.white)
-
-            Text(hasHistory ? LocalizedStringResource.statsIntro : .statsIntroEmpty)
-                .foregroundStyle(.retroBodyText)
-
-            ChipFlowLayout {
-                InfoChip(verbatim: gameState.gameMode.title, symbol: "person.2.fill")
-                InfoChip(verbatim: gameState.matchDuration.title, symbol: "timer")
-                InfoChip(verbatim: gameState.aiStyle.title, symbol: "brain")
-            }
-        }
-        .padding(20)
-        .background(RetroCardBackground(colors: [.cyan.opacity(0.35), .purple.opacity(0.3)]))
     }
 
     private var currentMatchCard: some View {
@@ -160,7 +141,7 @@ struct StatsView: View {
                     HStack(alignment: .top, spacing: 12) {
                         Image(systemName: gameState.achievements.contains(achievement) ? "checkmark.seal.fill" : "seal")
                             .foregroundStyle(gameState.achievements.contains(achievement) ? .cyan : .secondary)
-                            .frame(width: 24)
+                            .frame(width: StatsLayout.achievementIconWidth)
 
                         VStack(alignment: .leading, spacing: 3) {
                             Text(achievement.title)
@@ -282,6 +263,7 @@ struct StatsView: View {
             content()
         }
         .padding(18)
+        .frame(maxWidth: .infinity, alignment: .leading)
         .background(RetroCardBackground(colors: [.white.opacity(0.1), .black.opacity(0.18)]))
     }
 

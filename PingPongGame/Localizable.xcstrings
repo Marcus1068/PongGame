@@ -180,6 +180,42 @@
         }
       }
     },
+    "controllerConnected" : {
+      "comment" : "Message shown briefly when a game controller connects. The argument is the controller's name, such as \"DualSense Wireless Controller\".",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ erkannt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ connected"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ conectado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ connecté"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ connesso"
+          }
+        }
+      }
+    },
     "fullScreenDetail" : {
       "comment" : "Explanation under the Mac full-screen setting.",
       "extractionState" : "manual",

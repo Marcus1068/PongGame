@@ -21,6 +21,9 @@ struct ContentView: View {
     @State private var activeSheet: ActiveSheet?
     @State private var resumeAfterSheet = false
     @State private var gamepad = GamepadMenuInput()
+    #if os(tvOS) || os(macOS)
+    @State private var controllerMonitor = ControllerConnectionMonitor()
+    #endif
     @Environment(\.scenePhase) private var scenePhase
 
     /// Builds the top-level loading flow, game scene, overlays, and modal sheets.
@@ -49,6 +52,27 @@ struct ContentView: View {
                 }
             }
         }
+        #if os(tvOS) || os(macOS)
+        // Tell the player which controller was recognized. An open sheet
+        // covers the message, which then shows only behind it.
+        .overlay(alignment: .top) {
+            if let notice = controllerMonitor.notice {
+                ControllerConnectedToast(notice: notice)
+                    .padding(.top, Self.toastTopPadding)
+                    .transition(.move(edge: .top).combined(with: .opacity))
+                    .allowsHitTesting(false)
+                    .task(id: notice.id) {
+                        AccessibilityNotification.Announcement(
+                            String(localized: .controllerConnected(notice.name))
+                        ).post()
+                        try? await Task.sleep(for: ControllerConnectionMonitor.noticeDuration)
+                        controllerMonitor.dismiss(notice)
+                    }
+            }
+        }
+        .animation(.spring(response: 0.4, dampingFraction: 0.8), value: controllerMonitor.notice)
+        .task { await controllerMonitor.run() }
+        #endif
         .publishesScreenReservations()
         // A sheet in front takes the controller; the screens behind it wait.
         .environment(\.gamepadEventsEnabled, activeSheet == nil)
@@ -96,6 +120,13 @@ struct ContentView: View {
         .frame(minWidth: 900, minHeight: 640)
         #endif
     }
+
+    #if os(macOS)
+    /// Below the Mac toolbar, so the message doesn't cover its buttons.
+    private static let toastTopPadding: CGFloat = 84
+    #else
+    private static let toastTopPadding: CGFloat = 40
+    #endif
 
     /// Presents a sheet and pauses live gameplay so background simulation does not continue off-screen.
     private func present(sheet: ActiveSheet) {

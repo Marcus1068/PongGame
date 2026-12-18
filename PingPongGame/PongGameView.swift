@@ -73,7 +73,11 @@ struct PongGameView: View {
                 .font(.caption)
                 .foregroundStyle(.white.opacity(0.5))
             #else
-            Text(gameState.gameMode == .twoPlayers ? String(localized: "Left side controls Player 2   •   Right side controls Player 1") : String(localized: "Touch and drag to move"))
+            Text(
+                gameState.gameMode == .twoPlayers
+                    ? String(localized: "Left side controls Player 2   •   Right side controls Player 1")
+                    : String(localized: "Touch and drag to move")
+            )
                 .font(.caption)
                 .foregroundStyle(.white.opacity(0.5))
             #endif

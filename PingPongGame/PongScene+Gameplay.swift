@@ -9,7 +9,9 @@ import SpriteKit
 extension PongScene {
     /// Advances the ball for one frame and reflects it off the top/bottom walls.
     func updateBallPosition(deltaTime: CGFloat) {
-        let slowMotionMultiplier: CGFloat = activePowerUpOwner != nil && gameState?.activePowerUp == .slowMotion ? GameConfig.slowMotionMultiplier : 1
+        let slowMotionMultiplier: CGFloat = activePowerUpOwner != nil && gameState?.activePowerUp == .slowMotion
+            ? GameConfig.slowMotionMultiplier
+            : 1
         let speedMultiplier = currentSpeedMultiplier * slowMotionMultiplier
         ballPositionBeforeMove = ball.position
         ball.position.x += ballVelocity.dx * deltaTime * speedMultiplier
@@ -52,7 +54,8 @@ extension PongScene {
 
         // Reaction bias lets lower difficulties drift partway back toward center
         // instead of perfectly chasing the computed target.
-        let adjustedTarget = targetY * gameState.difficulty.reactionBias + frame.midY * (1 - gameState.difficulty.reactionBias)
+        let reactionBias = gameState.difficulty.reactionBias
+        let adjustedTarget = targetY * reactionBias + frame.midY * (1 - reactionBias)
         if opponentPaddle.position.y < adjustedTarget - 4 {
             opponentPaddle.position.y += speed
         } else if opponentPaddle.position.y > adjustedTarget + 4 {
@@ -73,12 +76,22 @@ extension PongScene {
             // Rewind to where the ball met the paddle, so a fast ball that has
             // already moved past it in this frame bounces off the right spot.
             ball.position = contact
-            handlePaddleCollision(with: .playerOne, paddle: playerPaddle, paddleHeight: playerPaddleHeight, paddleColor: currentVisualTheme.scenePlayerColor)
+            handlePaddleCollision(
+                with: .playerOne,
+                paddle: playerPaddle,
+                paddleHeight: playerPaddleHeight,
+                paddleColor: currentVisualTheme.scenePlayerColor
+            )
             lastCollisionTime = currentTime
         } else if ballVelocity.dx < 0,
                   let contact = contactPoint(with: opponentPaddle, paddleHeight: opponentPaddleHeight) {
             ball.position = contact
-            handlePaddleCollision(with: .playerTwo, paddle: opponentPaddle, paddleHeight: opponentPaddleHeight, paddleColor: currentVisualTheme.sceneOpponentColor)
+            handlePaddleCollision(
+                with: .playerTwo,
+                paddle: opponentPaddle,
+                paddleHeight: opponentPaddleHeight,
+                paddleColor: currentVisualTheme.sceneOpponentColor
+            )
             lastCollisionTime = currentTime
         }
     }
@@ -101,7 +114,12 @@ extension PongScene {
 
     /// Reflects the ball off a paddle, choosing a new vertical component from the
     /// hit offset and applying any pending curve-shot or rally-speed effects.
-    func handlePaddleCollision(with side: WinnerSide, paddle: SKShapeNode, paddleHeight: CGFloat, paddleColor: SKColor) {
+    func handlePaddleCollision(
+        with side: WinnerSide,
+        paddle: SKShapeNode,
+        paddleHeight: CGFloat,
+        paddleColor: SKColor
+    ) {
         let paddleHalfHeight = paddleHeight / 2
         // Map the contact point to -1...1 so hits near the paddle tips launch at
         // steeper angles than hits near the center.
@@ -127,7 +145,8 @@ extension PongScene {
         ballVelocity.dy = verticalComponent * scale
         // Snap the ball just outside the paddle face so the next frame does not
         // start with the ball still intersecting the same paddle.
-        ball.position.x = paddle.position.x + (side == .playerOne ? -(basePaddleWidth / 2 + ballRadius) : (basePaddleWidth / 2 + ballRadius))
+        let faceOffset = basePaddleWidth / 2 + ballRadius
+        ball.position.x = paddle.position.x + (side == .playerOne ? -faceOffset : faceOffset)
 
         rallyHitCount += 1
         lastHitter = side
@@ -136,7 +155,10 @@ extension PongScene {
 
         if gameState?.isSpeedBoostEnabled == true,
            rallyHitCount % GameConfig.speedBoostEveryHits == 0 {
-            currentSpeedMultiplier = min(GameConfig.maxRallySpeedMultiplier, currentSpeedMultiplier * GameConfig.speedBoostStep)
+            currentSpeedMultiplier = min(
+                GameConfig.maxRallySpeedMultiplier,
+                currentSpeedMultiplier * GameConfig.speedBoostStep
+            )
             gameState?.registerSpeedBoost()
             let multiplier = Double(currentSpeedMultiplier).formatted(.number.precision(.fractionLength(1)))
             gameState?.showHighlight(String(localized: "Speed boost x\(multiplier)"))
@@ -177,8 +199,18 @@ extension PongScene {
         addChild(background)
         addChild(label)
 
-        background.run(.sequence([.fadeAlpha(to: 0.9, duration: 0.1), .wait(forDuration: 0.5), .fadeOut(withDuration: 0.2), .removeFromParent()]))
-        label.run(.sequence([.fadeIn(withDuration: 0.1), .wait(forDuration: 0.5), .fadeOut(withDuration: 0.2), .removeFromParent()]))
+        background.run(.sequence([
+            .fadeAlpha(to: 0.9, duration: 0.1),
+            .wait(forDuration: 0.5),
+            .fadeOut(withDuration: 0.2),
+            .removeFromParent()
+        ]))
+        label.run(.sequence([
+            .fadeIn(withDuration: 0.1),
+            .wait(forDuration: 0.5),
+            .fadeOut(withDuration: 0.2),
+            .removeFromParent()
+        ]))
     }
 
     /// Detects when the ball has fully crossed either goal line.

@@ -12,17 +12,9 @@ import Testing
 
 @MainActor
 struct GameStatePersistenceTests {
-    /// Creates a state backed by an isolated `UserDefaults` suite and no iCloud sync,
-    /// so tests never touch the developer's real settings or progress.
-    private func makeState(suite: String) -> (state: GameState, defaults: UserDefaults) {
-        let defaults = UserDefaults(suiteName: suite)!
-        defaults.removePersistentDomain(forName: suite)
-        return (GameState(defaults: defaults, syncsToCloud: false), defaults)
-    }
-
     @Test func progressSurvivesRecreatingTheState() {
         let suite = UUID().uuidString
-        let (first, defaults) = makeState(suite: suite)
+        let (first, defaults) = TestStates.state(suite: suite)
         first.maxScore = 1
         first.startMatch(mode: .onePlayer)
         first.registerPoint(for: .playerOne)
@@ -37,7 +29,7 @@ struct GameStatePersistenceTests {
 
     @Test func preferencesPersistAfterTheDebounce() async throws {
         let suite = UUID().uuidString
-        let (first, defaults) = makeState(suite: suite)
+        let (first, defaults) = TestStates.state(suite: suite)
         first.visualTheme = .minimalMono
         first.difficulty = .hard
         first.maxScore = 9
@@ -90,5 +82,14 @@ struct GameStatePersistenceTests {
 
         #expect(decoded == stats)
         #expect(decoded.favoriteMode == .twoPlayers)
+    }
+
+    @Test func savedLongRallyAchievementStillDecodes() throws {
+        // Older versions saved this achievement as "rallyMaster"; the raw value must stay.
+        let saved = Data(#"["rallyMaster"]"#.utf8)
+
+        let achievements = try JSONDecoder().decode([AchievementID].self, from: saved)
+
+        #expect(achievements == [.longRally])
     }
 }

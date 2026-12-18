@@ -26,7 +26,10 @@ struct GameHUDView: View {
 
                     // Only live gameplay can be paused or resumed; other phases
                     // already own their own overlays and transitions.
-                    hudButton(title: gameState.isPaused ? String(localized: "Resume") : String(localized: "Pause"), systemImage: gameState.isPaused ? "play.fill" : "pause.fill") {
+                    hudButton(
+                        title: gameState.isPaused ? String(localized: "Resume") : String(localized: "Pause"),
+                        systemImage: gameState.isPaused ? "play.fill" : "pause.fill"
+                    ) {
                         gameState.togglePause()
                     }
                     .disabled(!(gameState.gamePhase == .playing || gameState.gamePhase == .paused))

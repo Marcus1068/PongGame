@@ -37,7 +37,8 @@ extension PongScene {
         var yPosition = frame.minY
         while yPosition < frame.maxY {
             let dash = SKShapeNode(rectOf: CGSize(width: 3, height: dashLength), cornerRadius: 1.5)
-            dash.fillColor = currentVisualTheme.sceneCenterLineColor.withAlphaComponent(currentVisualTheme.centerLineOpacity)
+            dash.fillColor = currentVisualTheme.sceneCenterLineColor
+                .withAlphaComponent(currentVisualTheme.centerLineOpacity)
             dash.strokeColor = .clear
             dash.position = CGPoint(x: frame.midX, y: yPosition + dashLength / 2)
             centerLineContainer.addChild(dash)
@@ -228,7 +229,9 @@ extension PongScene {
             if frame.width > frame.height {
                 // On landscape phones, keep paddles clear of the notch / Dynamic
                 // Island and rounded corners instead of hugging the literal edge.
-                let safeAreaDrivenInset = horizontalSafeAreaInset + basePaddleWidth / 2 + GameConfig.phoneSafeAreaPaddlePadding
+                let safeAreaDrivenInset = horizontalSafeAreaInset
+                    + basePaddleWidth / 2
+                    + GameConfig.phoneSafeAreaPaddlePadding
                 return max(GameConfig.compactPhonePaddleEdgeInset, safeAreaDrivenInset)
             }
 
@@ -249,8 +252,16 @@ extension PongScene {
 
     /// Clamps both paddles so they stay entirely inside the visible court.
     func clampPaddlesToBounds() {
-        playerPaddle.position.y = clamp(playerPaddle.position.y, min: frame.minY + playerPaddleHeight / 2, max: frame.maxY - playerPaddleHeight / 2)
-        opponentPaddle.position.y = clamp(opponentPaddle.position.y, min: frame.minY + opponentPaddleHeight / 2, max: frame.maxY - opponentPaddleHeight / 2)
+        playerPaddle.position.y = clamp(
+            playerPaddle.position.y,
+            min: frame.minY + playerPaddleHeight / 2,
+            max: frame.maxY - playerPaddleHeight / 2
+        )
+        opponentPaddle.position.y = clamp(
+            opponentPaddle.position.y,
+            min: frame.minY + opponentPaddleHeight / 2,
+            max: frame.maxY - opponentPaddleHeight / 2
+        )
     }
 
     /// Clamps the ball back inside the court after a size change.

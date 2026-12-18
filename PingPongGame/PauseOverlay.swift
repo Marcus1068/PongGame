@@ -50,7 +50,10 @@ struct PauseOverlay: View {
                         .foregroundStyle(.black)
                         .padding(.horizontal, 40)
                         .padding(.vertical, 14)
-                        .background(LinearGradient(colors: [.cyan, .purple], startPoint: .leading, endPoint: .trailing), in: Capsule())
+                        .background(
+                            LinearGradient(colors: [.cyan, .purple], startPoint: .leading, endPoint: .trailing),
+                            in: Capsule()
+                        )
                 }
                 .buttonStyle(.plain)
             }

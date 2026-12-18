@@ -33,7 +33,7 @@ struct OptionsView: View {
                     visualsCard
                     matchRulesCard
                     gameplayCard
-                    powerUpsCard
+                    PowerUpsOptionsCard(gameState: gameState)
                     audioCard
                 }
                 .padding(20)
@@ -62,8 +62,16 @@ struct OptionsView: View {
 
             HStack(spacing: 10) {
                 tag(text: gameState.visualTheme.title, symbol: "paintpalette.fill")
-                tag(text: gameState.isSpeedBoostEnabled ? String(localized: "Boosts On") : String(localized: "Boosts Off"), symbol: "bolt")
-                tag(text: gameState.isSoundEnabled ? String(localized: "Sound On") : String(localized: "Muted"), symbol: "speaker.wave.2.fill")
+                tag(
+                    text: gameState.isSpeedBoostEnabled
+                        ? String(localized: "Boosts On")
+                        : String(localized: "Boosts Off"),
+                    symbol: "bolt"
+                )
+                tag(
+                    text: gameState.isSoundEnabled ? String(localized: "Sound On") : String(localized: "Muted"),
+                    symbol: "speaker.wave.2.fill"
+                )
             }
         }
         .padding(20)
@@ -71,7 +79,7 @@ struct OptionsView: View {
     }
 
     private var visualsCard: some View {
-        infoSection(title: "Visuals") {
+        OptionsSection(title: "Visuals") {
             VStack(alignment: .leading, spacing: 14) {
                 pickerRow(title: "Theme") {
                     Picker("Theme", selection: $gameState.visualTheme) {
@@ -85,7 +93,11 @@ struct OptionsView: View {
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
-                settingsToggle(title: "Enable Haptics", subtitle: "Use tactile feedback on supported devices.", isOn: $gameState.isHapticsEnabled)
+                SettingsToggleRow(
+                    title: "Enable Haptics",
+                    subtitle: "Use tactile feedback on supported devices.",
+                    isOn: $gameState.isHapticsEnabled
+                )
                 #if os(macOS)
                 FullScreenToggleRow()
                 #endif
@@ -94,7 +106,7 @@ struct OptionsView: View {
     }
 
     private var matchRulesCard: some View {
-        infoSection(title: "Match Rules") {
+        OptionsSection(title: "Match Rules") {
             VStack(alignment: .leading, spacing: 16) {
                 pickerRow(title: "End Score") {
                     Picker("End Score", selection: $gameState.maxScore) {
@@ -113,13 +125,17 @@ struct OptionsView: View {
                     }
                 }
 
-                settingsToggle(title: "Rally Speed Boosts", subtitle: "Increase rally intensity every few alternating hits.", isOn: $gameState.isSpeedBoostEnabled)
+                SettingsToggleRow(
+                    title: "Rally Speed Boosts",
+                    subtitle: "Increase rally intensity every few alternating hits.",
+                    isOn: $gameState.isSpeedBoostEnabled
+                )
             }
         }
     }
 
     private var gameplayCard: some View {
-        infoSection(title: "Gameplay") {
+        OptionsSection(title: "Gameplay") {
             VStack(alignment: .leading, spacing: 16) {
                 pickerRow(title: "Difficulty") {
                     Picker("Difficulty", selection: $gameState.difficulty) {
@@ -163,28 +179,14 @@ struct OptionsView: View {
         }
     }
 
-    private var powerUpsCard: some View {
-        infoSection(title: "Power-Ups") {
-            VStack(alignment: .leading, spacing: 14) {
-                ForEach(PowerUpType.allCases) { powerUp in
-                    Toggle(isOn: binding(for: powerUp)) {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Label(powerUp.title, systemImage: powerUp.symbolName)
-                                .font(.headline)
-                            Text(powerUp.detail)
-                                .font(.footnote)
-                                .foregroundStyle(.secondary)
-                        }
-                    }
-                }
-            }
-        }
-    }
-
     private var audioCard: some View {
-        infoSection(title: "Audio") {
+        OptionsSection(title: "Audio") {
             VStack(alignment: .leading, spacing: 14) {
-                settingsToggle(title: "Sound Effects", subtitle: "Enable synthesized paddle hits, wall bounces, and celebration sounds.", isOn: $gameState.isSoundEnabled)
+                SettingsToggleRow(
+                    title: "Sound Effects",
+                    subtitle: "Enable synthesized paddle hits, wall bounces, and celebration sounds.",
+                    isOn: $gameState.isSoundEnabled
+                )
 
                 VStack(alignment: .leading, spacing: 10) {
                     Text("Volume")
@@ -193,7 +195,11 @@ struct OptionsView: View {
                     Slider(value: $gameState.soundVolume, in: 0 ... 1)
                         .disabled(!gameState.isSoundEnabled)
 
-                    Text(gameState.isSoundEnabled ? "\(Int((gameState.soundVolume * 100).rounded()))%" : String(localized: "Muted"))
+                    Text(
+                        gameState.isSoundEnabled
+                            ? "\(Int((gameState.soundVolume * 100).rounded()))%"
+                            : String(localized: "Muted")
+                    )
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
@@ -220,30 +226,6 @@ struct OptionsView: View {
         .background(RetroCardBackground(colors: [.white.opacity(0.14), .white.opacity(0.08)]))
     }
 
-    private func infoSection<Content: View>(title: LocalizedStringKey, @ViewBuilder content: () -> Content) -> some View {
-        VStack(alignment: .leading, spacing: 14) {
-            Text(title)
-                .font(.title3.bold())
-                .foregroundStyle(.white)
-
-            content()
-        }
-        .padding(18)
-        .background(RetroCardBackground(colors: [.white.opacity(0.1), .black.opacity(0.18)]))
-    }
-
-    private func settingsToggle(title: LocalizedStringKey, subtitle: LocalizedStringKey, isOn: Binding<Bool>) -> some View {
-        Toggle(isOn: isOn) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(title)
-                    .font(.headline)
-                Text(subtitle)
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-            }
-        }
-    }
-
     private func pickerRow<Content: View>(title: LocalizedStringKey, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(title)
@@ -265,24 +247,6 @@ struct OptionsView: View {
         .foregroundStyle(.white)
     }
 
-
-
-    /// Creates a Boolean binding for one power-up inside the enabled-power-up
-    /// set so each toggle can edit a single option independently.
-    private func binding(for powerUp: PowerUpType) -> Binding<Bool> {
-        // `GameState` stores enabled power-ups as a set, so each toggle needs a
-        // tiny adapter that translates between Set membership and on/off UI.
-        Binding(
-            get: { gameState.enabledPowerUps.contains(powerUp) },
-            set: { isEnabled in
-                if isEnabled {
-                    gameState.enabledPowerUps.insert(powerUp)
-                } else {
-                    gameState.enabledPowerUps.remove(powerUp)
-                }
-            }
-        )
-    }
 }
 
 #Preview {

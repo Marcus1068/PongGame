@@ -30,10 +30,22 @@ struct StatsView: View {
                     headerCard
 
                     LazyVGrid(columns: summaryColumns, spacing: 12) {
-                        summaryCard(title: "Games Played", value: "\(gameState.lifetimeStats.gamesPlayed)", symbol: "gamecontroller.fill")
+                        summaryCard(
+                            title: "Games Played",
+                            value: "\(gameState.lifetimeStats.gamesPlayed)",
+                            symbol: "gamecontroller.fill"
+                        )
                         summaryCard(title: "Wins", value: "\(gameState.lifetimeStats.wins)", symbol: "trophy.fill")
-                        summaryCard(title: "Longest Rally", value: "\(gameState.lifetimeStats.longestRally)", symbol: "bolt.fill")
-                        summaryCard(title: "Replays Viewed", value: "\(gameState.lifetimeStats.totalReplaysViewed)", symbol: "gobackward")
+                        summaryCard(
+                            title: "Longest Rally",
+                            value: "\(gameState.lifetimeStats.longestRally)",
+                            symbol: "bolt.fill"
+                        )
+                        summaryCard(
+                            title: "Replays Viewed",
+                            value: "\(gameState.lifetimeStats.totalReplaysViewed)",
+                            symbol: "gobackward"
+                        )
                     }
 
                     if hasHistory {
@@ -70,11 +82,7 @@ struct StatsView: View {
                 .font(.title2.bold())
                 .foregroundStyle(.white)
 
-            Text(
-                hasHistory
-                    ? "Your recent matches, achievements, and milestone progress all live here."
-                    : "Play your first match to unlock achievements, populate the leaderboard, and build a stat history."
-            )
+            Text(hasHistory ? LocalizedStringResource.statsIntro : .statsIntroEmpty)
                 .foregroundStyle(.retroBodyText)
 
             HStack(spacing: 10) {
@@ -156,7 +164,7 @@ struct StatsView: View {
                                 .foregroundStyle(.secondary)
                         }
 
-                        Text(String(localized: "Score \(entry.scoreLine)  •  Longest Rally \(entry.longestRally)  •  Boosts \(entry.speedBoosts)"))
+                        Text(entry.summary)
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
 
@@ -180,7 +188,10 @@ struct StatsView: View {
                     .foregroundStyle(.secondary)
 
                 Label("Complete a match to save it to the local leaderboard", systemImage: "list.number")
-                Label("Unlock achievements by reaching longer rallies and different rule combinations", systemImage: "sparkles")
+                Label(
+                    "Unlock achievements by reaching longer rallies and different rule combinations",
+                    systemImage: "sparkles"
+                )
                 Label("Use the replay button after a point to review highlights", systemImage: "gobackward")
             }
             .font(.subheadline)
@@ -195,8 +206,16 @@ struct StatsView: View {
                 statRow(title: "Match Duration", value: gameState.matchDuration.title)
                 statRow(title: "Difficulty", value: gameState.difficulty.title)
                 statRow(title: "AI Style", value: gameState.aiStyle.title)
-                statRow(title: "Speed Boosts", value: gameState.isSpeedBoostEnabled ? String(localized: "On") : String(localized: "Off"))
-                statRow(title: "Power-Ups", value: gameState.enabledPowerUps.isEmpty ? String(localized: "Off") : String(localized: "\(gameState.enabledPowerUps.count) active"))
+                statRow(
+                    title: "Speed Boosts",
+                    value: gameState.isSpeedBoostEnabled ? String(localized: "On") : String(localized: "Off")
+                )
+                statRow(
+                    title: "Power-Ups",
+                    value: gameState.enabledPowerUps.isEmpty
+                        ? String(localized: "Off")
+                        : String(localized: "\(gameState.enabledPowerUps.count) active")
+                )
             }
         }
     }
@@ -219,7 +238,10 @@ struct StatsView: View {
         .background(RetroCardBackground(colors: [.white.opacity(0.14), .white.opacity(0.08)]))
     }
 
-    private func infoSection<Content: View>(title: LocalizedStringKey, @ViewBuilder content: () -> Content) -> some View {
+    private func infoSection<Content: View>(
+        title: LocalizedStringKey,
+        @ViewBuilder content: () -> Content
+    ) -> some View {
         VStack(alignment: .leading, spacing: 14) {
             Text(title)
                 .font(.title3.bold())
@@ -254,7 +276,6 @@ struct StatsView: View {
         .background(.white.opacity(0.14), in: Capsule())
         .foregroundStyle(.white)
     }
-
 
 }
 

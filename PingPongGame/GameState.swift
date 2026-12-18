@@ -103,10 +103,18 @@ final class GameState {
         self.syncsToCloud = syncsToCloud
         // Prefer the current Codable preferences payload when available, but keep
         // supporting the older standalone `endScore` value as a migration fallback.
-        let preferences = Self.load(GamePreferences.self, key: "PingPongRetro.preferences", defaults: defaults, syncsToCloud: syncsToCloud) ?? GamePreferences(
-            maxScore: defaults.object(forKey: "endScore") as? Int ?? 5
-        )
-        let progress = Self.load(PlayerProgress.self, key: "PingPongRetro.progress", defaults: defaults, syncsToCloud: syncsToCloud) ?? PlayerProgress()
+        let preferences = Self.load(
+            GamePreferences.self,
+            key: "PingPongRetro.preferences",
+            defaults: defaults,
+            syncsToCloud: syncsToCloud
+        ) ?? GamePreferences(maxScore: defaults.object(forKey: "endScore") as? Int ?? 5)
+        let progress = Self.load(
+            PlayerProgress.self,
+            key: "PingPongRetro.progress",
+            defaults: defaults,
+            syncsToCloud: syncsToCloud
+        ) ?? PlayerProgress()
 
         visualTheme = preferences.visualTheme
         ballSpeed = preferences.baseBallSpeed
@@ -133,62 +141,6 @@ final class GameState {
         if let cloudChangeObserver {
             NotificationCenter.default.removeObserver(cloudChangeObserver)
         }
-    }
-
-    var isPaused: Bool {
-        gamePhase == .paused
-    }
-
-    /// Convenience flag for code that still needs a simple mono-vs-color theme check.
-    var isBlackAndWhite: Bool {
-        visualTheme == .minimalMono
-    }
-
-    /// Indicates whether the app has moved beyond loading and mode selection into a match flow.
-    var hasStarted: Bool {
-        switch gamePhase {
-        case .loading, .modeSelection:
-            false
-        default:
-            true
-        }
-    }
-
-    /// True while a match exists in a state that can be played, paused, or replayed.
-    var isGameActive: Bool {
-        switch gamePhase {
-        case .playing, .paused, .replaying:
-            true
-        case .loading, .modeSelection, .winner:
-            false
-        }
-    }
-
-    var opponentDisplayName: String {
-        gameMode.displayName(for: .playerTwo)
-    }
-
-    var playerDisplayName: String {
-        gameMode.displayName(for: .playerOne)
-    }
-
-    /// Localized winner label derived from the active mode and winning side.
-    var winnerText: String? {
-        guard let winningSide else { return nil }
-        return gameMode.displayName(for: winningSide)
-    }
-
-    /// Formats the match clock and switches to `OT` once a tied timed match enters sudden death.
-    var formattedTimer: String? {
-        guard let remainingMatchTime else { return nil }
-        if remainingMatchTime <= 0, currentMatchStats.reachedOvertime {
-            return "OT"
-        }
-
-        let totalSeconds = max(Int(remainingMatchTime.rounded(.down)), 0)
-        let minutes = totalSeconds / 60
-        let seconds = totalSeconds % 60
-        return String(format: "%d:%02d", minutes, seconds)
     }
 
     /// Advances from the loading screen to the mode-selection menu.
@@ -374,64 +326,5 @@ final class GameState {
         } else {
             self.highlightTimeRemaining = updated
         }
-    }
-
-    /// Moves the state machine into the winner phase and triggers persistence for the finished match.
-    private func completeMatch(winner: WinnerSide) {
-        winningSide = winner
-        gamePhase = .winner(winner)
-        showHighlight(String(localized: "\(gameMode.displayName(for: winner)) Wins!"), duration: nil)
-        finalizeProgress(winner: winner)
-    }
-
-    /// Folds the completed match into lifetime stats, achievements, and the local leaderboard.
-    private func finalizeProgress(winner: WinnerSide) {
-        // `matchDurationPlayed` is accumulated per live frame via `registerPlayTime`,
-        // so paused time is excluded.
-        lifetimeStats.gamesPlayed += 1
-        lifetimeStats.totalHits += currentMatchStats.totalHits
-        lifetimeStats.longestRally = max(lifetimeStats.longestRally, currentMatchStats.longestRally)
-        lifetimeStats.gamesPlayedByMode[gameMode.rawValue, default: 0] += 1
-
-        // Wins, losses, and victory achievements only count against the computer.
-        // In local multiplayer "Player 1" is not necessarily the profile owner, so
-        // those matches would otherwise inflate wins and record Player 2 wins as losses.
-        if gameMode == .onePlayer {
-            if winner == .playerOne {
-                lifetimeStats.wins += 1
-                unlock(.firstVictory)
-                if !isSpeedBoostEnabled && enabledPowerUps.isEmpty {
-                    unlock(.tactician)
-                }
-            } else {
-                lifetimeStats.losses += 1
-            }
-        }
-
-        if currentMatchStats.longestRally >= 12 {
-            unlock(.rallyMaster)
-        }
-        if currentMatchStats.speedBoostsTriggered >= 3 {
-            unlock(.speedJunkie)
-        }
-        if currentMatchStats.reachedOvertime {
-            unlock(.marathon)
-        }
-
-        let entry = LeaderboardEntry(
-            mode: gameMode,
-            winner: winner,
-            scoreLine: "\(playerScore)-\(opponentScore)",
-            longestRally: currentMatchStats.longestRally,
-            speedBoosts: currentMatchStats.speedBoostsTriggered
-        )
-        leaderboard.insert(entry, at: 0)
-        // Keep only the most recent/highest-priority local history entries.
-        leaderboard = Array(leaderboard.prefix(GameConfig.leaderboardLimit))
-        persistProgress()
-    }
-
-    private func unlock(_ achievement: AchievementID) {
-        achievements.insert(achievement)
     }
 }

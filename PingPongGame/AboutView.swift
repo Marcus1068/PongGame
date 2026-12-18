@@ -39,7 +39,14 @@ struct AboutView: View {
     private var heroCard: some View {
         HStack(alignment: .center, spacing: 18) {
             Circle()
-                .fill(RadialGradient(colors: [.white, .cyan.opacity(0.82)], center: .topLeading, startRadius: 5, endRadius: 42))
+                .fill(
+                    RadialGradient(
+                        colors: [.white, .cyan.opacity(0.82)],
+                        center: .topLeading,
+                        startRadius: 5,
+                        endRadius: 42
+                    )
+                )
                 .frame(width: 74, height: 74)
                 .shadow(color: .cyan.opacity(0.45), radius: 16)
                 .accessibilityHidden(true)
@@ -47,9 +54,11 @@ struct AboutView: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text("PingPong Retro")
                     .font(.system(.title, design: .rounded, weight: .bold))
-                    .foregroundStyle(LinearGradient(colors: [.cyan, .purple], startPoint: .leading, endPoint: .trailing))
+                    .foregroundStyle(
+                        LinearGradient(colors: [.cyan, .purple], startPoint: .leading, endPoint: .trailing)
+                    )
 
-                Text("Retro arcade Pong rebuilt with SwiftUI, SpriteKit, replay highlights, power-ups, and long-term progression.")
+                Text(.aboutTagline)
                     .font(.body)
                     .foregroundStyle(.retroBodyText)
 
@@ -67,10 +76,26 @@ struct AboutView: View {
     private var highlightsCard: some View {
         infoSection(title: "Highlights") {
             VStack(alignment: .leading, spacing: 12) {
-                featureRow(title: "Flexible matches", detail: "One-player and local two-player modes with score targets, timers, and optional speed boosts.", symbol: "gamecontroller.fill")
-                featureRow(title: "Distinct opponents", detail: "Choose both AI difficulty and play style for more varied matches.", symbol: "brain")
-                featureRow(title: "Moment-to-moment variety", detail: "Collect paddle boost, slow motion, and curve shot power-ups during rallies.", symbol: "bolt.fill")
-                featureRow(title: "Progression", detail: "Track lifetime stats, unlock achievements, and build a local leaderboard history.", symbol: "chart.bar.fill")
+                featureRow(
+                    title: "Flexible matches",
+                    detail: .aboutMatchesDetail,
+                    symbol: "gamecontroller.fill"
+                )
+                featureRow(
+                    title: "Distinct opponents",
+                    detail: "Choose both AI difficulty and play style for more varied matches.",
+                    symbol: "brain"
+                )
+                featureRow(
+                    title: "Moment-to-moment variety",
+                    detail: "Collect paddle boost, slow motion, and curve shot power-ups during rallies.",
+                    symbol: "bolt.fill"
+                )
+                featureRow(
+                    title: "Progression",
+                    detail: "Track lifetime stats, unlock achievements, and build a local leaderboard history.",
+                    symbol: "chart.bar.fill"
+                )
             }
         }
     }
@@ -97,7 +122,7 @@ struct AboutView: View {
         infoSection(title: "Technology") {
             VStack(alignment: .leading, spacing: 10) {
                 Text("Built with SwiftUI, SpriteKit, Observation, and AVFoundation.")
-                Text("Player settings, stats, achievements, and leaderboard entries are stored locally and mirrored through Apple’s ubiquitous key-value store when available.")
+                Text(.aboutStorageNote)
                     .foregroundStyle(.secondary)
             }
             .font(.subheadline)
@@ -117,7 +142,10 @@ struct AboutView: View {
 
     /// Reusable builder helpers below give each informational section the same
     /// card framing while allowing the content rows to stay lightweight.
-    private func infoSection<Content: View>(title: LocalizedStringKey, @ViewBuilder content: () -> Content) -> some View {
+    private func infoSection<Content: View>(
+        title: LocalizedStringKey,
+        @ViewBuilder content: () -> Content
+    ) -> some View {
         VStack(alignment: .leading, spacing: 14) {
             Text(title)
                 .font(.title3.bold())
@@ -128,7 +156,7 @@ struct AboutView: View {
         .background(RetroCardBackground(colors: [.white.opacity(0.1), .black.opacity(0.18)]))
     }
 
-    private func featureRow(title: LocalizedStringKey, detail: LocalizedStringKey, symbol: String) -> some View {
+    private func featureRow(title: LocalizedStringKey, detail: LocalizedStringResource, symbol: String) -> some View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: symbol)
                 .frame(width: 24)
@@ -174,7 +202,6 @@ struct AboutView: View {
         .background(.white.opacity(0.14), in: Capsule())
         .foregroundStyle(.white)
     }
-
 
 }
 

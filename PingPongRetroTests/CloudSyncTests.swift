@@ -55,11 +55,11 @@ struct CloudSyncTests {
         let onlyLocal = entry(daysAgo: 1)
         let onlyRemote = entry(daysAgo: 2)
         let local = PlayerProgress(leaderboard: [onlyLocal, shared], achievements: [.firstVictory])
-        let remote = PlayerProgress(leaderboard: [onlyRemote, shared], achievements: [.rallyMaster])
+        let remote = PlayerProgress(leaderboard: [onlyRemote, shared], achievements: [.longRally])
 
         let merged = local.merged(with: remote)
 
-        #expect(merged.achievements == [.firstVictory, .rallyMaster])
+        #expect(merged.achievements == [.firstVictory, .longRally])
         #expect(merged.leaderboard.map(\.id) == [onlyLocal.id, onlyRemote.id, shared.id])
     }
 

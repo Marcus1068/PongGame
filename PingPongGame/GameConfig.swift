@@ -1,0 +1,41 @@
+// GameConfig.swift
+//
+// Gameplay constants.
+
+import Foundation
+import CoreGraphics
+
+/// Tunable gameplay constants shared by the SpriteKit scene and supporting UI.
+enum GameConfig {
+    static let defaultBallRadius: CGFloat = 10
+    static let baseBallSpeed: CGFloat = 420
+    /// Court width at which `baseBallSpeed` applies unscaled (a landscape iPhone).
+    static let referenceCourtWidth: CGFloat = 852
+    /// Limits how far court width may speed up or slow down the ball.
+    static let courtSpeedScaleRange: ClosedRange<CGFloat> = 0.8...1.6
+    static let maxRallySpeedMultiplier: CGFloat = 2.35
+    static let speedBoostStep: CGFloat = 1.10
+    static let speedBoostEveryHits = 3
+    static let replayFrameLimit = 480
+    static let replayPlaybackFramesPerSecond: Double = 60
+    static let paddleCollisionCooldown: TimeInterval = 0.08
+    static let powerUpSpawnEveryHits = 6
+    static let powerUpDuration: TimeInterval = 6
+    static let expandedPaddleMultiplier: CGFloat = 1.35
+    static let slowMotionMultiplier: CGFloat = 0.82
+    static let curveShotStrength: CGFloat = 0.22
+    static let leaderboardLimit = 10
+    /// Seconds of live play a passing event message stays in the footer.
+    static let highlightDuration: TimeInterval = 2.5
+    static let defaultPaddleEdgeInset: CGFloat = 40
+    static let compactPhonePaddleEdgeInset: CGFloat = 56
+    static let phoneSafeAreaPaddlePadding: CGFloat = 16
+
+    /// Factor applied to ball and computer-paddle speed so a ball crosses a wide
+    /// court in about the same time as a narrow one.
+    static func courtSpeedScale(forWidth width: CGFloat) -> CGFloat {
+        guard width > 0 else { return 1 }
+        let scale = width / referenceCourtWidth
+        return min(max(scale, courtSpeedScaleRange.lowerBound), courtSpeedScaleRange.upperBound)
+    }
+}

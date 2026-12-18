@@ -22,7 +22,11 @@ struct LoadingScreenView: View {
 
     var body: some View {
         ZStack {
-            LinearGradient(colors: [.black, .purple.opacity(0.3), .cyan.opacity(0.3), .black], startPoint: .topLeading, endPoint: .bottomTrailing)
+            LinearGradient(
+                colors: [.black, .purple.opacity(0.3), .cyan.opacity(0.3), .black],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
                 .ignoresSafeArea()
 
             VStack(spacing: 40) {
@@ -30,15 +34,27 @@ struct LoadingScreenView: View {
 
                 VStack(spacing: 20) {
                     Circle()
-                        .fill(RadialGradient(colors: [.white, .cyan.opacity(0.8)], center: .topLeading, startRadius: 5, endRadius: 40))
+                        .fill(
+                            RadialGradient(
+                                colors: [.white, .cyan.opacity(0.8)],
+                                center: .topLeading,
+                                startRadius: 5,
+                                endRadius: 40
+                            )
+                        )
                         .frame(width: 60, height: 60)
                         .shadow(color: .cyan.opacity(0.6), radius: 20)
                         .offset(x: ballOffset)
-                        .animation(reduceMotion ? nil : .easeInOut(duration: 1.4).repeatForever(autoreverses: true), value: ballOffset)
+                        .animation(
+                            reduceMotion ? nil : .easeInOut(duration: 1.4).repeatForever(autoreverses: true),
+                            value: ballOffset
+                        )
 
                     Text("PingPong Retro")
                         .font(.system(.largeTitle, design: .rounded, weight: .bold))
-                        .foregroundStyle(LinearGradient(colors: [.cyan, .purple], startPoint: .leading, endPoint: .trailing))
+                        .foregroundStyle(
+                            LinearGradient(colors: [.cyan, .purple], startPoint: .leading, endPoint: .trailing)
+                        )
                         .shadow(color: .cyan.opacity(0.5), radius: 10)
 
                     HStack(spacing: 8) {
@@ -47,7 +63,14 @@ struct LoadingScreenView: View {
                                 .fill(.white.opacity(0.8))
                                 .frame(width: 10, height: 10)
                                 .scaleEffect(showContent ? 1 : 0.5)
-                                .animation(reduceMotion ? nil : .easeInOut(duration: 0.6).repeatForever(autoreverses: true).delay(Double(index) * 0.2), value: showContent)
+                                .animation(
+                                    reduceMotion
+                                        ? nil
+                                        : .easeInOut(duration: 0.6)
+                                            .repeatForever(autoreverses: true)
+                                            .delay(Double(index) * 0.2),
+                                    value: showContent
+                                )
                         }
                     }
                     .padding(.top, 20)
@@ -115,7 +138,10 @@ struct LoadingScreenView: View {
 
         guard let format = AVAudioFormat(standardFormatWithSampleRate: sampleRate, channels: 1) else { return }
         let totalFrames = AVAudioFrameCount(notes.reduce(0.0) { $0 + $1.dur } * sampleRate)
-        guard let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: totalFrames), let data = buffer.floatChannelData?[0] else { return }
+        guard
+            let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: totalFrames),
+            let data = buffer.floatChannelData?[0]
+        else { return }
         buffer.frameLength = totalFrames
 
         var frameOffset = 0

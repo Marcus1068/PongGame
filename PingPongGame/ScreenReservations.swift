@@ -92,7 +92,13 @@ nonisolated struct ScreenReservations: Equatable, Sendable {
     ///   - divisions: Frames of active dividing regions (folds).
     ///   - safeLeading: Safe-area inset on the leading side.
     ///   - safeTrailing: Safe-area inset on the trailing side.
-    init(width: CGFloat, occlusions: [CGRect], divisions: [CGRect], safeLeading: CGFloat = 0, safeTrailing: CGFloat = 0) {
+    init(
+        width: CGFloat,
+        occlusions: [CGRect],
+        divisions: [CGRect],
+        safeLeading: CGFloat = 0,
+        safeTrailing: CGFloat = 0
+    ) {
         self.width = width
         self.safeLeading = safeLeading
         self.safeTrailing = safeTrailing

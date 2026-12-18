@@ -30,8 +30,13 @@ All app sources live in `PingPongGame/`; the Xcode project picks up new files in
 **App and state**
 - `PongGameApp.swift` - app entry point; sets the iOS audio session
 - `ContentView.swift` - app root, loading flow, sheet presentation, and auto-pause
-- `GameState.swift` - observable state, match flow, status messages, persistence, iCloud sync, achievements, and leaderboard
-- `GameSupport.swift` - shared enums, settings and stats models, and gameplay constants (`GameConfig`)
+- `GameState.swift` - observable state, match flow, and status messages
+- `GameState+Display.swift` - derived values for the HUD and overlays, such as the formatted timer
+- `GameState+Progress.swift` - match end: lifetime stats, achievements, and leaderboard
+- `GameState+Persistence.swift`, `GameState+CloudSync.swift` - saving and loading, and applying changes from other devices
+- `GameMode.swift`, `Difficulty.swift`, `AIStyle.swift`, `MatchDuration.swift`, `VisualTheme.swift`, `PowerUpType.swift`, `AchievementID.swift`, `WinnerSide.swift`, `GamePhase.swift` - game options and states
+- `GamePreferences.swift`, `PlayerProgress.swift`, `LifetimeStatistics.swift`, `MatchStatistics.swift`, `LeaderboardEntry.swift` - saved settings and stats
+- `GameConfig.swift` - gameplay constants
 - `PlayerProgress+Merge.swift`, `LifetimeStatistics+Merge.swift` - merge progress arriving from another device
 
 **Gameplay (SpriteKit)**
@@ -48,8 +53,10 @@ All app sources live in `PingPongGame/`; the Xcode project picks up new files in
 - `PongGameView.swift` - SpriteKit host view with score header, HUD, and overlays
 - `ScoreHeaderView.swift`, `GameHUDView.swift` - live score, timer, power-up chip, and toolbar
 - `ModeSelectionOverlay.swift`, `ModeSelectionParts.swift`, `GameModeCard.swift` - start screen
-- `PauseOverlay.swift`, `WinnerOverlay.swift`, `WinnerOverlayParts.swift` - pause and end-of-match screens
-- `OptionsView.swift`, `StatsView.swift`, `AboutView.swift` - settings, stats, and about sheets
+- `PauseOverlay.swift`, `WinnerOverlay.swift`, `WinnerOverlayParts.swift`, `WinnerCapsuleButtonStyle.swift` - pause and end-of-match screens
+- `CrowdCheer.swift` - synthesized crowd cheer and fanfare for the winner screen
+- `OptionsView.swift`, `OptionsSection.swift`, `SettingsToggleRow.swift`, `PowerUpsOptionsCard.swift` - settings sheet
+- `StatsView.swift`, `AboutView.swift` - stats and about sheets
 - `LoadingScreenView.swift` - animated launch screen with a synthesized jingle
 - `ScreenReservations.swift` - reserved display regions shared with the SwiftUI layout
 - `RetroSheetStyle.swift`, `PressScaleButtonStyle.swift`, `FullScreenToggleRow.swift` - shared styling and the macOS full-screen setting

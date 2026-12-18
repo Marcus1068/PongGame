@@ -50,7 +50,12 @@ struct MatchRulesSummary: View {
             Label(String(localized: "First to \(gameState.maxScore)"), systemImage: "target")
             Label(gameState.matchDuration.title, systemImage: "timer")
             Label(String(localized: "AI: \(gameState.aiStyle.title)"), systemImage: "brain")
-            Label(gameState.isSpeedBoostEnabled ? String(localized: "Speed boosts enabled") : String(localized: "Speed boosts disabled"), systemImage: "bolt")
+            Label(
+                gameState.isSpeedBoostEnabled
+                    ? String(localized: "Speed boosts enabled")
+                    : String(localized: "Speed boosts disabled"),
+                systemImage: "bolt"
+            )
         }
         .font(.subheadline)
         .foregroundStyle(.white.opacity(0.75))

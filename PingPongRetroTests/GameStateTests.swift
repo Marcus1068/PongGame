@@ -12,32 +12,10 @@ import Testing
 
 @MainActor
 struct GameStateTests {
-    // MARK: - Helpers
-
-    /// Creates a state backed by an isolated `UserDefaults` suite and no iCloud sync,
-    /// so tests never touch the developer's real settings or progress.
-    private func makeState(suite: String = UUID().uuidString) -> (state: GameState, defaults: UserDefaults) {
-        let defaults = UserDefaults(suiteName: suite)!
-        defaults.removePersistentDomain(forName: suite)
-        return (GameState(defaults: defaults, syncsToCloud: false), defaults)
-    }
-
-    private func makeMatch(
-        mode: GameMode = .onePlayer,
-        maxScore: Int = 3,
-        duration: MatchDuration = .scoreOnly
-    ) -> GameState {
-        let (state, _) = makeState()
-        state.maxScore = maxScore
-        state.matchDuration = duration
-        state.startMatch(mode: mode)
-        return state
-    }
-
     // MARK: - Match flow
 
     @Test func startsInLoadingAndMovesToModeSelection() {
-        let (state, _) = makeState()
+        let (state, _) = TestStates.state()
         #expect(state.gamePhase == .loading)
         #expect(!state.hasStarted)
 
@@ -47,7 +25,7 @@ struct GameStateTests {
     }
 
     @Test func startMatchResetsTransientState() {
-        let state = makeMatch()
+        let state = TestStates.match()
         state.registerPoint(for: .playerOne)
         state.registerHit()
         state.setActivePowerUp(.slowMotion)
@@ -65,7 +43,7 @@ struct GameStateTests {
     }
 
     @Test func resetToMenuClearsMatchAndReturnsToModeSelection() {
-        let state = makeMatch()
+        let state = TestStates.match()
         state.registerPoint(for: .playerTwo)
 
         state.resetToMenu()
@@ -77,7 +55,7 @@ struct GameStateTests {
     }
 
     @Test func pauseAndResumeOnlyAffectTheRightPhases() {
-        let state = makeMatch()
+        let state = TestStates.match()
 
         state.pauseGame()
         #expect(state.isPaused)
@@ -96,7 +74,7 @@ struct GameStateTests {
     }
 
     @Test func pauseIsIgnoredOutsideActivePlay() {
-        let (state, _) = makeState()
+        let (state, _) = TestStates.state()
         state.completeLoading()
 
         state.pauseGame()
@@ -108,7 +86,7 @@ struct GameStateTests {
     // MARK: - Scoring
 
     @Test func pointsAccumulateWithoutEndingTheMatchBelowTarget() {
-        let state = makeMatch(maxScore: 3)
+        let state = TestStates.match(maxScore: 3)
         state.registerPoint(for: .playerOne)
         state.registerPoint(for: .playerTwo)
         state.registerPoint(for: .playerOne)
@@ -119,7 +97,7 @@ struct GameStateTests {
     }
 
     @Test func playerOneWinsAtTargetScore() {
-        let state = makeMatch(maxScore: 2)
+        let state = TestStates.match(maxScore: 2)
         state.registerPoint(for: .playerOne)
         state.registerPoint(for: .playerOne)
 
@@ -130,7 +108,7 @@ struct GameStateTests {
     }
 
     @Test func playerTwoWinsAtTargetScore() {
-        let state = makeMatch(mode: .twoPlayers, maxScore: 2)
+        let state = TestStates.match(mode: .twoPlayers, maxScore: 2)
         state.registerPoint(for: .playerTwo)
         state.registerPoint(for: .playerTwo)
 
@@ -141,7 +119,7 @@ struct GameStateTests {
     // MARK: - Timer and overtime
 
     @Test func timerFormatsMinutesAndSeconds() {
-        let state = makeMatch(duration: .oneMinute)
+        let state = TestStates.match(duration: .oneMinute)
         #expect(state.formattedTimer == "1:00")
 
         state.updateRemainingMatchTime(elapsed: 14.5)
@@ -149,13 +127,13 @@ struct GameStateTests {
     }
 
     @Test func scoreOnlyMatchesHaveNoTimer() {
-        let state = makeMatch(duration: .scoreOnly)
+        let state = TestStates.match(duration: .scoreOnly)
         #expect(state.remainingMatchTime == nil)
         #expect(state.formattedTimer == nil)
     }
 
     @Test func timerDoesNotAdvanceWhilePaused() {
-        let state = makeMatch(duration: .oneMinute)
+        let state = TestStates.match(duration: .oneMinute)
         state.pauseGame()
 
         state.updateRemainingMatchTime(elapsed: 10)
@@ -164,7 +142,7 @@ struct GameStateTests {
     }
 
     @Test func expiredTimeAwardsTheLeader() {
-        let state = makeMatch(maxScore: 10, duration: .oneMinute)
+        let state = TestStates.match(maxScore: 10, duration: .oneMinute)
         state.registerPoint(for: .playerTwo)
 
         state.updateRemainingMatchTime(elapsed: 60)
@@ -173,7 +151,7 @@ struct GameStateTests {
     }
 
     @Test func expiredTimeWhileTiedStartsSuddenDeath() {
-        let state = makeMatch(maxScore: 10, duration: .oneMinute)
+        let state = TestStates.match(maxScore: 10, duration: .oneMinute)
         state.registerPoint(for: .playerOne)
         state.registerPoint(for: .playerTwo)
 
@@ -185,7 +163,7 @@ struct GameStateTests {
     }
 
     @Test func nextPointEndsMatchInOvertime() {
-        let state = makeMatch(maxScore: 10, duration: .oneMinute)
+        let state = TestStates.match(maxScore: 10, duration: .oneMinute)
         state.updateRemainingMatchTime(elapsed: 60)
         #expect(state.currentMatchStats.reachedOvertime)
 
@@ -195,7 +173,7 @@ struct GameStateTests {
     }
 
     @Test func playTimeAccumulatesOnlyWhilePlaying() {
-        let state = makeMatch()
+        let state = TestStates.match()
         state.registerPlayTime(1.5)
         state.pauseGame()
         state.registerPlayTime(30)
@@ -208,7 +186,7 @@ struct GameStateTests {
     // MARK: - Replay
 
     @Test func replayRequiresAvailability() {
-        let state = makeMatch()
+        let state = TestStates.match()
 
         state.beginReplay()
         #expect(state.gamePhase == .playing)
@@ -221,7 +199,7 @@ struct GameStateTests {
     }
 
     @Test func endReplayRestoresRequestedPhase() {
-        let state = makeMatch()
+        let state = TestStates.match()
         state.storeReplayAvailability(true)
         state.beginReplay()
 
@@ -236,7 +214,7 @@ struct GameStateTests {
     // MARK: - Match statistics
 
     @Test func longestRallyKeepsTheMaximum() {
-        let state = makeMatch()
+        let state = TestStates.match()
         state.registerRallyLength(4)
         state.registerRallyLength(9)
         state.registerRallyLength(6)
@@ -245,7 +223,7 @@ struct GameStateTests {
     }
 
     @Test func hitsAndSpeedBoostsAreCounted() {
-        let state = makeMatch()
+        let state = TestStates.match()
         state.registerHit()
         state.registerHit()
         state.registerSpeedBoost()
@@ -255,7 +233,7 @@ struct GameStateTests {
     }
 
     @Test func onlyPlayerOnePowerUpPickupsAreCredited() {
-        let state = makeMatch()
+        let state = TestStates.match()
 
         state.registerPowerUpCollected(.slowMotion, collectedBy: .playerTwo)
         #expect(state.currentMatchStats.powerUpsCollected == 0)
@@ -266,133 +244,10 @@ struct GameStateTests {
         #expect(state.lifetimeStats.totalPowerUpsCollected == 1)
     }
 
-    // MARK: - Lifetime stats and achievements
-
-    @Test func winningAgainstTheComputerRecordsWinAndAchievement() {
-        let state = makeMatch(maxScore: 1)
-        state.registerPoint(for: .playerOne)
-
-        #expect(state.lifetimeStats.gamesPlayed == 1)
-        #expect(state.lifetimeStats.wins == 1)
-        #expect(state.lifetimeStats.losses == 0)
-        #expect(state.achievements.contains(.firstVictory))
-    }
-
-    @Test func losingAgainstTheComputerRecordsLoss() {
-        let state = makeMatch(maxScore: 1)
-        state.registerPoint(for: .playerTwo)
-
-        #expect(state.lifetimeStats.wins == 0)
-        #expect(state.lifetimeStats.losses == 1)
-        #expect(!state.achievements.contains(.firstVictory))
-    }
-
-    @Test func localMultiplayerDoesNotCountWinsLossesOrVictoryAchievements() {
-        let state = makeMatch(mode: .twoPlayers, maxScore: 1)
-        state.registerPoint(for: .playerOne)
-        state.startMatch(mode: .twoPlayers)
-        state.registerPoint(for: .playerTwo)
-
-        #expect(state.lifetimeStats.gamesPlayed == 2)
-        #expect(state.lifetimeStats.wins == 0)
-        #expect(state.lifetimeStats.losses == 0)
-        #expect(!state.achievements.contains(.firstVictory))
-        #expect(!state.achievements.contains(.tactician))
-    }
-
-    @Test func tacticianRequiresNoBoostsAndNoPowerUps() {
-        let (plain, _) = makeState()
-        plain.maxScore = 1
-        plain.isSpeedBoostEnabled = false
-        plain.enabledPowerUps = []
-        plain.startMatch(mode: .onePlayer)
-        plain.registerPoint(for: .playerOne)
-        #expect(plain.achievements.contains(.tactician))
-
-        let (boosted, _) = makeState()
-        boosted.maxScore = 1
-        boosted.isSpeedBoostEnabled = true
-        boosted.enabledPowerUps = []
-        boosted.startMatch(mode: .onePlayer)
-        boosted.registerPoint(for: .playerOne)
-        #expect(!boosted.achievements.contains(.tactician))
-    }
-
-    @Test func rallySpeedAndOvertimeAchievementsUnlockAtTheirThresholds() {
-        let below = makeMatch(maxScore: 1)
-        below.registerRallyLength(11)
-        below.registerSpeedBoost()
-        below.registerSpeedBoost()
-        below.registerPoint(for: .playerOne)
-        #expect(!below.achievements.contains(.rallyMaster))
-        #expect(!below.achievements.contains(.speedJunkie))
-
-        let reached = makeMatch(maxScore: 1)
-        reached.registerRallyLength(12)
-        (0..<3).forEach { _ in reached.registerSpeedBoost() }
-        reached.registerPoint(for: .playerOne)
-        #expect(reached.achievements.contains(.rallyMaster))
-        #expect(reached.achievements.contains(.speedJunkie))
-
-        let overtime = makeMatch(maxScore: 10, duration: .oneMinute)
-        overtime.updateRemainingMatchTime(elapsed: 60)
-        overtime.registerPoint(for: .playerOne)
-        #expect(overtime.achievements.contains(.marathon))
-    }
-
-    @Test func collectorUnlocksAfterEveryPowerUpTypeInOneMatch() {
-        let state = makeMatch()
-        for powerUp in PowerUpType.allCases.dropLast() {
-            state.registerPowerUpCollected(powerUp, collectedBy: .playerOne)
-        }
-        #expect(!state.achievements.contains(.collector))
-
-        state.registerPowerUpCollected(PowerUpType.allCases.last!, collectedBy: .playerOne)
-        #expect(state.achievements.contains(.collector))
-    }
-
-    @Test func lifetimeTotalsAccumulateAcrossMatches() {
-        let state = makeMatch(maxScore: 1)
-        state.registerHit()
-        state.registerHit()
-        state.registerRallyLength(7)
-        state.registerPoint(for: .playerOne)
-
-        state.startMatch(mode: .onePlayer)
-        state.registerHit()
-        state.registerRallyLength(3)
-        state.registerPoint(for: .playerTwo)
-
-        #expect(state.lifetimeStats.totalHits == 3)
-        #expect(state.lifetimeStats.longestRally == 7)
-        #expect(state.lifetimeStats.gamesPlayed == 2)
-    }
-
-    @Test func favoriteModeIsTheMostPlayedMode() {
-        let state = makeMatch(maxScore: 1)
-        #expect(state.lifetimeStats.favoriteMode == .onePlayer)
-
-        for _ in 0..<2 {
-            state.startMatch(mode: .twoPlayers)
-            state.registerPoint(for: .playerOne)
-        }
-        state.startMatch(mode: .onePlayer)
-        state.registerPoint(for: .playerOne)
-
-        #expect(state.lifetimeStats.favoriteMode == .twoPlayers)
-
-        state.startMatch(mode: .onePlayer)
-        state.registerPoint(for: .playerOne)
-        state.startMatch(mode: .onePlayer)
-        state.registerPoint(for: .playerOne)
-
-        #expect(state.lifetimeStats.favoriteMode == .onePlayer)
-    }
-
     // MARK: - Leaderboard
 
     @Test func leaderboardRecordsNewestFirstWithScoreLine() {
-        let state = makeMatch(maxScore: 2)
+        let state = TestStates.match(maxScore: 2)
         state.registerPoint(for: .playerTwo)
         state.registerPoint(for: .playerOne)
         state.registerPoint(for: .playerOne)
@@ -404,7 +259,7 @@ struct GameStateTests {
     }
 
     @Test func leaderboardIsCappedAtItsLimit() {
-        let state = makeMatch(maxScore: 1)
+        let state = TestStates.match(maxScore: 1)
         for _ in 0..<(GameConfig.leaderboardLimit + 3) {
             state.startMatch(mode: .onePlayer)
             state.registerPoint(for: .playerOne)

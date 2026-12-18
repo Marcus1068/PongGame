@@ -16,13 +16,25 @@ struct WinnerHeadline: View {
         VStack(spacing: 24) {
             Image(systemName: "trophy.fill")
                 .font(.system(size: 74))
-                .foregroundStyle(LinearGradient(colors: winner == .playerOne ? [.cyan, .blue] : [.purple, .pink], startPoint: .top, endPoint: .bottom))
+                .foregroundStyle(
+                    LinearGradient(
+                        colors: winner == .playerOne ? [.cyan, .blue] : [.purple, .pink],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                )
                 .accessibilityHidden(true)
 
             Text(String(localized: "\(gameState.gameMode.displayName(for: winner)) Wins!"))
                 .font(.system(size: winnerFontSize, weight: .bold, design: .rounded))
                 .multilineTextAlignment(.center)
-                .foregroundStyle(LinearGradient(colors: winner == .playerOne ? [.cyan, .blue] : [.purple, .pink], startPoint: .leading, endPoint: .trailing))
+                .foregroundStyle(
+                    LinearGradient(
+                        colors: winner == .playerOne ? [.cyan, .blue] : [.purple, .pink],
+                        startPoint: .leading,
+                        endPoint: .trailing
+                    )
+                )
         }
     }
 }
@@ -33,13 +45,19 @@ struct WinnerActions: View {
     let onReplay: () -> Void
     let onShowStats: () -> Void
 
+    /// Longest rally and speed boosts of the finished match.
+    private var matchHighlights: String {
+        let stats = gameState.currentMatchStats
+        return String(localized: "Longest Rally: \(stats.longestRally)   •   Boosts: \(stats.speedBoostsTriggered)")
+    }
+
     var body: some View {
         VStack(spacing: 24) {
             VStack(spacing: 8) {
                 Text(String(localized: "Final Score: \(gameState.playerScore) - \(gameState.opponentScore)"))
                     .font(.title2)
                     .foregroundStyle(.white.opacity(0.95))
-                Text(String(localized: "Longest Rally: \(gameState.currentMatchStats.longestRally)   •   Boosts: \(gameState.currentMatchStats.speedBoostsTriggered)"))
+                Text(matchHighlights)
                     .font(.headline)
                     .foregroundStyle(.white.opacity(0.72))
             }
@@ -53,7 +71,12 @@ struct WinnerActions: View {
                 .buttonStyle(WinnerCapsuleButtonStyle(colors: [.cyan, .purple], foreground: .white))
 
                 Button("Stats", action: onShowStats)
-                    .buttonStyle(WinnerCapsuleButtonStyle(colors: [.white.opacity(0.16), .white.opacity(0.08)], foreground: .white))
+                    .buttonStyle(
+                        WinnerCapsuleButtonStyle(
+                            colors: [.white.opacity(0.16), .white.opacity(0.08)],
+                            foreground: .white
+                        )
+                    )
             }
 
             if gameState.canReplayLastPoint {

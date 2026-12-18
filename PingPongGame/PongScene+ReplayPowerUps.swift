@@ -59,7 +59,10 @@ extension PongScene {
         node.strokeColor = currentVisualTheme.sceneBallStrokeColor
         node.lineWidth = 2
         node.glowWidth = currentVisualTheme.showsGlow ? 6 : 0
-        node.position = CGPoint(x: positionAvoidingFold(frame.midX), y: CGFloat.random(in: frame.minY + 80 ... frame.maxY - 80))
+        node.position = CGPoint(
+            x: positionAvoidingFold(frame.midX),
+            y: CGFloat.random(in: frame.minY + 80 ... frame.maxY - 80)
+        )
         node.zPosition = 3
         addChild(node)
         powerUpNode = node
@@ -146,7 +149,13 @@ extension PongScene {
     /// configured frame limit.
     func captureReplayFrame() {
         guard !isReplayingLastPoint else { return }
-        replayBuffer.append(SceneReplayFrame(ballPosition: ball.position, playerPaddleY: playerPaddle.position.y, opponentPaddleY: opponentPaddle.position.y))
+        replayBuffer.append(
+            SceneReplayFrame(
+                ballPosition: ball.position,
+                playerPaddleY: playerPaddle.position.y,
+                opponentPaddleY: opponentPaddle.position.y
+            )
+        )
         if replayBuffer.count > GameConfig.replayFrameLimit {
             // Drop the oldest frames so the buffer behaves like a ring and always
             // keeps the most recent few seconds of gameplay.

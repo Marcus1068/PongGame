@@ -24,6 +24,13 @@ struct ScoreHeaderView: View {
         #endif
     }
 
+    /// VoiceOver summary of both scores.
+    private var scoreAccessibilityLabel: String {
+        let opponent = gameState.opponentDisplayName
+        let player = gameState.playerDisplayName
+        return String(localized: "Score \(opponent) \(gameState.opponentScore), \(player) \(gameState.playerScore)")
+    }
+
     var body: some View {
         Group {
             if let leadingWidth = reservations.leadingHalfWidth,
@@ -34,20 +41,30 @@ struct ScoreHeaderView: View {
             }
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel(String(localized: "Score \(gameState.opponentDisplayName) \(gameState.opponentScore), \(gameState.playerDisplayName) \(gameState.playerScore)"))
+        .accessibilityLabel(scoreAccessibilityLabel)
     }
 
     /// Scores at the edges with the timer and power-up chip in the middle.
     private var flatLayout: some View {
         HStack {
-            ScoreCardView(title: gameState.opponentDisplayName, score: gameState.opponentScore, color: gameState.visualTheme.opponentColor, font: scoreFont)
+            ScoreCardView(
+                title: gameState.opponentDisplayName,
+                score: gameState.opponentScore,
+                color: gameState.visualTheme.opponentColor,
+                font: scoreFont
+            )
             Spacer()
             VStack(spacing: 6) {
                 TimerLabel(text: gameState.formattedTimer)
                 PowerUpChip(powerUp: gameState.activePowerUp)
             }
             Spacer()
-            ScoreCardView(title: gameState.playerDisplayName, score: gameState.playerScore, color: gameState.visualTheme.playerColor, font: scoreFont)
+            ScoreCardView(
+                title: gameState.playerDisplayName,
+                score: gameState.playerScore,
+                color: gameState.visualTheme.playerColor,
+                font: scoreFont
+            )
         }
         .centeredOnDisplay()
     }
@@ -56,7 +73,12 @@ struct ScoreHeaderView: View {
     private func foldedLayout(leadingWidth: CGFloat, trailingWidth: CGFloat) -> some View {
         HStack(alignment: .top, spacing: 0) {
             VStack(spacing: 6) {
-                ScoreCardView(title: gameState.opponentDisplayName, score: gameState.opponentScore, color: gameState.visualTheme.opponentColor, font: scoreFont)
+                ScoreCardView(
+                    title: gameState.opponentDisplayName,
+                    score: gameState.opponentScore,
+                    color: gameState.visualTheme.opponentColor,
+                    font: scoreFont
+                )
                 TimerLabel(text: gameState.formattedTimer)
             }
             .frame(width: leadingWidth)
@@ -64,7 +86,12 @@ struct ScoreHeaderView: View {
             Spacer(minLength: 0)
 
             VStack(spacing: 6) {
-                ScoreCardView(title: gameState.playerDisplayName, score: gameState.playerScore, color: gameState.visualTheme.playerColor, font: scoreFont)
+                ScoreCardView(
+                    title: gameState.playerDisplayName,
+                    score: gameState.playerScore,
+                    color: gameState.visualTheme.playerColor,
+                    font: scoreFont
+                )
                 PowerUpChip(powerUp: gameState.activePowerUp)
             }
             .frame(width: trailingWidth)

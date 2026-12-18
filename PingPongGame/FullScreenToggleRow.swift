@@ -43,7 +43,7 @@ struct FullScreenToggleRow: View {
     }
 
     /// The main game window (the sheet itself is a separate child window).
-    private static var gameWindow: NSWindow? {
+    static var gameWindow: NSWindow? {
         NSApp.mainWindow ?? NSApp.windows.first { $0.styleMask.contains(.titled) }
     }
 }

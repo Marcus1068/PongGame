@@ -67,6 +67,7 @@ struct WinnerActions: View {
             if gameState.canReplayLastPoint {
                 Button("Replay Last Point", action: onReplay)
                     .buttonStyle(WinnerCapsuleButtonStyle(colors: [.orange, .pink], foreground: .white))
+                    .gamepadTarget(WinnerTarget.replay)
             }
         }
     }

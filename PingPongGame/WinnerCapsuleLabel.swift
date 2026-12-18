@@ -13,6 +13,7 @@ struct WinnerCapsuleLabel<Label: View>: View {
     let foreground: Color
 
     @Environment(\.isFocused) private var isFocused
+    @Environment(\.isGamepadHighlighted) private var isGamepadHighlighted
 
     var body: some View {
         label
@@ -35,13 +36,13 @@ struct WinnerCapsuleLabel<Label: View>: View {
             .animation(.easeOut(duration: 0.2), value: isHighlighted)
     }
 
-    /// Whether to draw the focus look. Only on Apple TV; iPad and Mac keep
-    /// their own keyboard focus ring.
+    /// Whether to draw the focus look: for Apple TV focus, and for the Mac's
+    /// controller selection. iPad and Mac keep their own keyboard focus ring.
     private var isHighlighted: Bool {
         #if os(tvOS)
-        isFocused
+        isFocused || isGamepadHighlighted
         #else
-        false
+        isGamepadHighlighted
         #endif
     }
 }

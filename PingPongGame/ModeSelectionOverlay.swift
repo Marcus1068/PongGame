@@ -12,6 +12,9 @@ struct ModeSelectionOverlay: View {
     let onShowOptions: () -> Void
 
     @Environment(\.screenReservations) private var reservations
+    @Environment(GamepadMenuInput.self) private var gamepad: GamepadMenuInput?
+    /// The controller selection, once the player has moved it.
+    @State private var gamepadSelection: StartScreenTarget?
 
     var body: some View {
         ZStack {
@@ -37,6 +40,36 @@ struct ModeSelectionOverlay: View {
             .padding(.vertical, 24)
         }
         .transition(.opacity)
+        .environment(\.gamepadSelection, shownSelection)
+        .onGamepadCommand(perform: handle)
+    }
+
+    /// The highlighted item: 1 Player until the player moves, and nothing
+    /// without a controller.
+    private var shownSelection: StartScreenTarget? {
+        guard gamepad?.isConnected == true else { return nil }
+        return gamepadSelection ?? .initial
+    }
+
+    /// A moves into the selected item, Menu opens the settings.
+    private func handle(_ command: GamepadMenuCommand) {
+        switch command {
+        case .moveUp, .moveDown, .moveLeft, .moveRight:
+            gamepadSelection = StartScreenTarget.moved(from: shownSelection, by: command)
+        case .activate:
+            switch shownSelection ?? .initial {
+            case .settings:
+                onShowOptions()
+            case .mode(let mode):
+                withAnimation(.easeIn(duration: 0.25)) {
+                    gameState.startMatch(mode: mode)
+                }
+            }
+        case .menu:
+            onShowOptions()
+        case .back:
+            break
+        }
     }
 
     private func content(_ arrangement: ModeSelectionContent.Arrangement) -> ModeSelectionContent {

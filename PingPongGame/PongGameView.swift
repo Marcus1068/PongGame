@@ -15,6 +15,9 @@ struct PongGameView: View {
     let onShowStats: () -> Void
 
     @State private var scene: PongScene?
+    @Environment(GamepadMenuInput.self) private var gamepad: GamepadMenuInput?
+    /// The controller selection on the pause screen, once the player has moved it.
+    @State private var pauseSelection: PauseMenuTarget?
     #if os(tvOS)
     /// On Apple TV the court takes focus during play, so remote swipes and
     /// clicks don't move focus to, or trigger, any button.
@@ -70,6 +73,12 @@ struct PongGameView: View {
                 PauseOverlay(gameState: gameState)
             }
         }
+        .environment(\.gamepadSelection, shownPauseSelection)
+        .onGamepadCommand(perform: handleGamepadCommand)
+        .onChange(of: gameState.gamePhase) { _, phase in
+            // Each pause starts on Resume.
+            if phase != .paused { pauseSelection = nil }
+        }
         .onAppear(perform: setupScene)
         #if os(tvOS)
         .onChange(of: gameState.gamePhase, initial: true) { _, phase in
@@ -90,6 +99,49 @@ struct PongGameView: View {
         #else
         true
         #endif
+    }
+
+    /// The highlighted pause-screen item: Resume until the player moves, and
+    /// nothing without a controller or outside the pause screen.
+    private var shownPauseSelection: PauseMenuTarget? {
+        guard gamepad?.isConnected == true, gameState.gamePhase == .paused else { return nil }
+        return pauseSelection ?? .resume
+    }
+
+    /// Menu pauses and resumes play. While paused, the controller moves
+    /// between Resume and the toolbar, and B resumes like closing a menu.
+    private func handleGamepadCommand(_ command: GamepadMenuCommand) {
+        switch gameState.gamePhase {
+        case .playing:
+            if command == .menu { gameState.pauseGame() }
+        case .paused:
+            switch command {
+            case .moveUp, .moveDown, .moveLeft, .moveRight:
+                pauseSelection = PauseMenuTarget.moved(
+                    from: shownPauseSelection, by: command, canReplay: gameState.canReplayLastPoint
+                )
+            case .activate:
+                perform(shownPauseSelection ?? .resume)
+            case .back, .menu:
+                perform(.resume)
+            }
+        default:
+            break
+        }
+    }
+
+    private func perform(_ target: PauseMenuTarget) {
+        switch target {
+        case .resume:
+            withAnimation(.easeIn(duration: 0.15)) {
+                gameState.resumeGame()
+            }
+        case .newMatch: gameState.resetToMenu()
+        case .replay: replayLastPoint()
+        case .stats: onShowStats()
+        case .about: onShowAbout()
+        case .settings: onShowOptions()
+        }
     }
 
     /// Shows contextual status text near the bottom, including rally

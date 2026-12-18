@@ -20,7 +20,11 @@ struct GameHUDView: View {
         VStack {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
-                    hudButton(title: String(localized: "New Match"), systemImage: "arrow.counterclockwise") {
+                    hudButton(
+                        title: String(localized: "New Match"),
+                        systemImage: "arrow.counterclockwise",
+                        gamepadTarget: .newMatch
+                    ) {
                         gameState.resetToMenu()
                     }
 
@@ -36,14 +40,29 @@ struct GameHUDView: View {
 
                     // Replay becomes available only after the scene records the
                     // last scored point for playback.
-                    hudButton(title: String(localized: "Replay"), systemImage: "gobackward") {
+                    hudButton(title: String(localized: "Replay"), systemImage: "gobackward", gamepadTarget: .replay) {
                         onReplay()
                     }
                     .disabled(!gameState.canReplayLastPoint)
 
-                    hudButton(title: String(localized: "Stats"), systemImage: "chart.bar.fill", action: onShowStats)
-                    hudButton(title: String(localized: "About"), systemImage: "info.circle", action: onShowAbout)
-                    hudButton(title: String(localized: "Settings"), systemImage: "gearshape", action: onShowOptions)
+                    hudButton(
+                        title: String(localized: "Stats"),
+                        systemImage: "chart.bar.fill",
+                        gamepadTarget: .stats,
+                        action: onShowStats
+                    )
+                    hudButton(
+                        title: String(localized: "About"),
+                        systemImage: "info.circle",
+                        gamepadTarget: .about,
+                        action: onShowAbout
+                    )
+                    hudButton(
+                        title: String(localized: "Settings"),
+                        systemImage: "gearshape",
+                        gamepadTarget: .settings,
+                        action: onShowOptions
+                    )
                 }
                 .padding(.horizontal, 12)
                 .padding(.vertical, 6)
@@ -68,8 +87,14 @@ struct GameHUDView: View {
     }
 
     /// Creates a consistently styled icon button for the HUD, while leaving
-    /// the action behavior to the caller.
-    private func hudButton(title: String, systemImage: String, action: @escaping () -> Void) -> some View {
+    /// the action behavior to the caller. `gamepadTarget` names the button for
+    /// controller selection on the pause screen.
+    private func hudButton(
+        title: String,
+        systemImage: String,
+        gamepadTarget: PauseMenuTarget? = nil,
+        action: @escaping () -> Void
+    ) -> some View {
         Button(action: action) {
             Label(title, systemImage: systemImage)
                 .labelStyle(.iconOnly)
@@ -79,5 +104,6 @@ struct GameHUDView: View {
         .buttonStyle(.plain)
         .foregroundStyle(.white.opacity(0.75))
         .accessibilityLabel(title)
+        .gamepadTarget(gamepadTarget, ring: .circle, ringOutset: 0)
     }
 }

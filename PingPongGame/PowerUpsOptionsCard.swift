@@ -21,6 +21,7 @@ struct PowerUpsOptionsCard: View {
                                 .foregroundStyle(.secondary)
                         }
                     }
+                    .optionsGamepadRow(.powerUp(powerUp))
                 }
             }
         }

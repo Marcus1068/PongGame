@@ -17,6 +17,7 @@ struct WinnerMainButtons: View {
             }
         }
         .buttonStyle(WinnerCapsuleButtonStyle(colors: [.cyan, .purple], foreground: .white))
+        .gamepadTarget(WinnerTarget.playAgain)
 
         Button("Stats", action: onShowStats)
             .buttonStyle(
@@ -25,5 +26,6 @@ struct WinnerMainButtons: View {
                     foreground: .white
                 )
             )
+            .gamepadTarget(WinnerTarget.stats)
     }
 }

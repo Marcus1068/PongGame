@@ -20,6 +20,7 @@ struct ContentView: View {
     @State private var gameState = GameState()
     @State private var activeSheet: ActiveSheet?
     @State private var resumeAfterSheet = false
+    @State private var gamepad = GamepadMenuInput()
     @Environment(\.scenePhase) private var scenePhase
 
     /// Builds the top-level loading flow, game scene, overlays, and modal sheets.
@@ -49,16 +50,29 @@ struct ContentView: View {
             }
         }
         .publishesScreenReservations()
+        // A sheet in front takes the controller; the screens behind it wait.
+        .environment(\.gamepadEventsEnabled, activeSheet == nil)
         .sheet(item: $activeSheet, onDismiss: dismissSheet) { sheet in
-            switch sheet {
-            case .about:
-                AboutView(onDismiss: dismissSheet)
-            case .options:
-                OptionsView(gameState: gameState, onDismiss: dismissSheet)
-            case .stats:
-                StatsView(gameState: gameState, onDismiss: dismissSheet)
+            Group {
+                switch sheet {
+                case .about:
+                    AboutView(onDismiss: dismissSheet)
+                case .options:
+                    OptionsView(gameState: gameState, onDismiss: dismissSheet)
+                case .stats:
+                    StatsView(gameState: gameState, onDismiss: dismissSheet)
+                }
             }
+            .environment(gamepad)
+            .environment(\.gamepadEventsEnabled, true)
         }
+        .environment(gamepad)
+        #if os(macOS)
+        // The Mac has no system navigation of app screens with a controller,
+        // so the app reads the controller itself. Apple TV moves its focus
+        // with controllers on its own.
+        .task { await gamepad.run() }
+        #endif
         // Pause a live rally when the player leaves, so they don't come back to
         // points scored while they were away. The match stays paused on return.
         .onChange(of: scenePhase) { _, newPhase in

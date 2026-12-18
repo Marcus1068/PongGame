@@ -11,6 +11,8 @@ import SwiftUI
 struct AboutView: View {
     let onDismiss: () -> Void
 
+    @State private var scrollPosition = ScrollPosition()
+
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -26,6 +28,7 @@ struct AboutView: View {
                 .frame(maxWidth: 760, alignment: .leading)
                 .frame(maxWidth: .infinity)
             }
+            .scrollPosition($scrollPosition)
             .background(RetroSheetBackground())
             .navigationTitle("About")
             .toolbar {
@@ -35,6 +38,16 @@ struct AboutView: View {
             }
         }
         .preferredColorScheme(.dark)
+        // With a controller, up and down jump to the top and the end of the
+        // page, and every button closes it.
+        .onGamepadCommand { command in
+            switch command {
+            case .moveUp: withAnimation { scrollPosition.scrollTo(edge: .top) }
+            case .moveDown: withAnimation { scrollPosition.scrollTo(edge: .bottom) }
+            case .activate, .back, .menu: onDismiss()
+            case .moveLeft, .moveRight: break
+            }
+        }
     }
 
     private var heroCard: some View {

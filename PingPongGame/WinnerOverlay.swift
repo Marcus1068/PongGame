@@ -18,6 +18,9 @@ struct WinnerOverlay: View {
     @State private var cheerPlayer = AVAudioPlayerNode()
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.screenReservations) private var reservations
+    @Environment(GamepadMenuInput.self) private var gamepad: GamepadMenuInput?
+    /// The controller selection, once the player has moved it.
+    @State private var gamepadSelection: WinnerTarget?
 
     var body: some View {
         ZStack {
@@ -43,6 +46,45 @@ struct WinnerOverlay: View {
         .transition(reduceMotion ? .opacity : .opacity.combined(with: .scale))
         .onAppear { playCrowdCheer() }
         .onDisappear(perform: stopCrowdCheer)
+        .environment(\.gamepadSelection, shownSelection)
+        .onGamepadCommand(perform: handle)
+    }
+
+    /// The highlighted button: Play Again until the player moves, and nothing
+    /// without a controller.
+    private var shownSelection: WinnerTarget? {
+        guard gamepad?.isConnected == true else { return nil }
+        let items = WinnerTarget.items(canReplay: gameState.canReplayLastPoint)
+        if let gamepadSelection, items.contains(gamepadSelection) { return gamepadSelection }
+        return .playAgain
+    }
+
+    /// Directions move through the buttons in reading order, A presses the
+    /// selected one, and B returns to the start screen like Play Again.
+    private func handle(_ command: GamepadMenuCommand) {
+        let items = WinnerTarget.items(canReplay: gameState.canReplayLastPoint)
+        switch command {
+        case .moveUp, .moveLeft:
+            gamepadSelection = MenuNavigation.moved(from: shownSelection, by: -1, in: items)
+        case .moveDown, .moveRight:
+            gamepadSelection = MenuNavigation.moved(from: shownSelection, by: 1, in: items)
+        case .activate:
+            switch shownSelection ?? .playAgain {
+            case .playAgain: playAgain()
+            case .stats: onShowStats()
+            case .replay: onReplay()
+            }
+        case .back:
+            playAgain()
+        case .menu:
+            break
+        }
+    }
+
+    private func playAgain() {
+        withAnimation {
+            gameState.resetToMenu()
+        }
     }
 
     private func content(_ arrangement: WinnerContent.Arrangement) -> WinnerContent {

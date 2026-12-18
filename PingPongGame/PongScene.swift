@@ -108,9 +108,11 @@ final class PongScene: SKScene {
     var opponentTouch: UITouch?
     #endif
 
-    #if os(tvOS)
+    #if os(tvOS) || os(macOS)
     /// Per-remote touch tracking for trackpad-style paddle movement.
     var remoteTouchTrackers: [ObjectIdentifier: TouchSurfaceTracker] = [:]
+    #endif
+    #if os(tvOS)
     /// Whether Space was down last frame, so holding it toggles pause only once.
     var keyboardPauseKeyWasPressed = false
     /// Paddle travel still to play out from up and down move commands.
@@ -188,6 +190,15 @@ final class PongScene: SKScene {
         layoutPowerUpIfNeeded()
     }
 
+    /// Checks pause keys that are read every frame rather than delivered as
+    /// events: Space on an Apple TV keyboard. On the Mac a gamepad's Menu
+    /// button pauses through `GamepadMenuInput`, together with its pause menu.
+    private func handlePolledPauseInput() {
+        #if os(tvOS)
+        handleKeyboardPauseKey()
+        #endif
+    }
+
     /// Main frame loop. It keeps settings in sync, advances gameplay while the
     /// match is live, and records frames for the replay system.
     override func update(_ currentTime: TimeInterval) {
@@ -219,9 +230,7 @@ final class PongScene: SKScene {
 
         ballTrail.isPaused = gameState.gamePhase != .playing
 
-        #if os(tvOS)
-        handleKeyboardPauseKey()
-        #endif
+        handlePolledPauseInput()
 
         guard case .playing = gameState.gamePhase else {
             return
@@ -247,7 +256,7 @@ final class PongScene: SKScene {
         #if os(macOS)
         updatePlayerPaddleForKeyboard(deltaTime: CGFloat(deltaTime))
         #endif
-        #if os(tvOS)
+        #if os(tvOS) || os(macOS)
         updatePaddlesForControllers(deltaTime: CGFloat(deltaTime))
         #endif
 

@@ -12,6 +12,11 @@ struct OptionsView: View {
     @Bindable var gameState: GameState
     let onDismiss: () -> Void
 
+    @Environment(GamepadMenuInput.self) private var gamepad: GamepadMenuInput?
+    /// The controller selection, once the player has moved it.
+    @State private var gamepadSelection: OptionsGamepadItem?
+    @State private var scrollPosition = ScrollPosition(idType: OptionsGamepadItem.Section.self)
+
     private let summaryColumns = [
         GridItem(.flexible(), spacing: 12),
         GridItem(.flexible(), spacing: 12)
@@ -31,15 +36,22 @@ struct OptionsView: View {
                     }
 
                     visualsCard
+                        .id(OptionsGamepadItem.Section.visuals)
                     matchRulesCard
+                        .id(OptionsGamepadItem.Section.matchRules)
                     gameplayCard
+                        .id(OptionsGamepadItem.Section.gameplay)
                     PowerUpsOptionsCard(gameState: gameState)
+                        .id(OptionsGamepadItem.Section.powerUps)
                     audioCard
+                        .id(OptionsGamepadItem.Section.audio)
                 }
+                .scrollTargetLayout()
                 .padding(20)
                 .frame(maxWidth: 760, alignment: .leading)
                 .frame(maxWidth: .infinity)
             }
+            .scrollPosition($scrollPosition)
             .background(RetroSheetBackground())
             .navigationTitle("Settings")
             .toolbar {
@@ -49,6 +61,8 @@ struct OptionsView: View {
             }
         }
         .preferredColorScheme(.dark)
+        .environment(\.gamepadSelection, shownSelection)
+        .onGamepadCommand(perform: handle)
     }
 
     private var heroCard: some View {
@@ -93,13 +107,16 @@ struct OptionsView: View {
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
+                .optionsGamepadRow(.theme)
                 SettingsToggleRow(
                     title: "Enable Haptics",
                     subtitle: "Use tactile feedback on supported devices.",
                     isOn: $gameState.isHapticsEnabled
                 )
+                .optionsGamepadRow(.haptics)
                 #if os(macOS)
                 FullScreenToggleRow()
+                    .optionsGamepadRow(.fullScreen)
                 #endif
             }
         }
@@ -110,12 +127,13 @@ struct OptionsView: View {
             VStack(alignment: .leading, spacing: 16) {
                 pickerRow(title: "End Score") {
                     Picker("End Score", selection: $gameState.maxScore) {
-                        ForEach([3, 5, 7, 10, 15, 21], id: \.self) { score in
+                        ForEach(OptionsGamepadControl.endScores, id: \.self) { score in
                             Text("\(score)").tag(score)
                         }
                     }
                     .pickerStyle(.segmented)
                 }
+                .optionsGamepadRow(.endScore)
 
                 pickerRow(title: "Match Duration") {
                     Picker("Match Duration", selection: $gameState.matchDuration) {
@@ -124,12 +142,14 @@ struct OptionsView: View {
                         }
                     }
                 }
+                .optionsGamepadRow(.matchDuration)
 
                 SettingsToggleRow(
                     title: "Rally Speed Boosts",
                     subtitle: "Increase rally intensity every few alternating hits.",
                     isOn: $gameState.isSpeedBoostEnabled
                 )
+                .optionsGamepadRow(.speedBoosts)
             }
         }
     }
@@ -145,6 +165,7 @@ struct OptionsView: View {
                     }
                     .pickerStyle(.segmented)
                 }
+                .optionsGamepadRow(.difficulty)
 
                 pickerRow(title: "AI Style") {
                     Picker("AI Style", selection: $gameState.aiStyle) {
@@ -153,6 +174,7 @@ struct OptionsView: View {
                         }
                     }
                 }
+                .optionsGamepadRow(.aiStyle)
 
                 VStack(alignment: .leading, spacing: 10) {
                     Text("Base Ball Speed")
@@ -161,7 +183,12 @@ struct OptionsView: View {
                     HStack(spacing: 10) {
                         Image(systemName: "tortoise.fill")
                             .foregroundStyle(.secondary)
-                        ValueSlider(value: $gameState.ballSpeed, range: 0.5 ... 2.0, sliderStep: 0.1, buttonStep: 0.1)
+                        ValueSlider(
+                            value: $gameState.ballSpeed,
+                            range: OptionsGamepadControl.ballSpeedRange,
+                            sliderStep: OptionsGamepadControl.ballSpeedStep,
+                            buttonStep: OptionsGamepadControl.ballSpeedStep
+                        )
                             .accessibilityLabel("Base Ball Speed")
                         Image(systemName: "hare.fill")
                             .foregroundStyle(.secondary)
@@ -175,6 +202,7 @@ struct OptionsView: View {
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
+                .optionsGamepadRow(.ballSpeed)
             }
         }
     }
@@ -187,6 +215,7 @@ struct OptionsView: View {
                     subtitle: "Enable synthesized paddle hits, wall bounces, and celebration sounds.",
                     isOn: $gameState.isSoundEnabled
                 )
+                .optionsGamepadRow(.sound)
 
                 VStack(alignment: .leading, spacing: 10) {
                     Text("Volume")
@@ -204,6 +233,7 @@ struct OptionsView: View {
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
+                .optionsGamepadRow(.volume)
             }
         }
     }
@@ -235,6 +265,67 @@ struct OptionsView: View {
         }
     }
 
+}
+
+// MARK: - Game controller
+
+extension OptionsView {
+    /// The highlighted row: the first one until the player moves, and nothing
+    /// without a controller.
+    private var shownSelection: OptionsGamepadItem? {
+        guard gamepad?.isConnected == true else { return nil }
+        let items = OptionsGamepadControl.items(for: gameState)
+        if let gamepadSelection, items.contains(gamepadSelection) { return gamepadSelection }
+        return items.first
+    }
+
+    /// Up and down pick a row and scroll its card into view, left and right
+    /// change the value, A flips or advances it, and B or Menu closes.
+    private func handle(_ command: GamepadMenuCommand) {
+        let items = OptionsGamepadControl.items(for: gameState)
+        switch command {
+        case .moveUp, .moveDown:
+            let selection = MenuNavigation.moved(from: shownSelection, by: command == .moveUp ? -1 : 1, in: items)
+            gamepadSelection = selection
+            if let selection {
+                withAnimation(.easeOut(duration: 0.2)) {
+                    scrollPosition.scrollTo(id: selection.section, anchor: .center)
+                }
+            }
+        case .moveLeft, .moveRight:
+            guard let selection = shownSelection else { return }
+            let step = command == .moveLeft ? -1 : 1
+            if selection == .fullScreen {
+                setFullScreen(step > 0)
+            } else {
+                OptionsGamepadControl.adjust(selection, by: step, in: gameState)
+            }
+        case .activate:
+            guard let selection = shownSelection else { return }
+            if selection == .fullScreen {
+                toggleFullScreen()
+            } else {
+                OptionsGamepadControl.activate(selection, in: gameState)
+            }
+        case .back, .menu:
+            onDismiss()
+        }
+    }
+
+    /// Enters or leaves full screen; the Full Screen switch follows the window.
+    private func setFullScreen(_ isOn: Bool) {
+        #if os(macOS)
+        guard let window = FullScreenToggleRow.gameWindow,
+              window.styleMask.contains(.fullScreen) != isOn else { return }
+        window.toggleFullScreen(nil)
+        #endif
+    }
+
+    private func toggleFullScreen() {
+        #if os(macOS)
+        FullScreenToggleRow.gameWindow?.toggleFullScreen(nil)
+        #endif
+    }
 }
 
 #Preview {

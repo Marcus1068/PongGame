@@ -1,15 +1,13 @@
 // PongScene+Controllers.swift
 //
-// Game controller input on Apple TV. The Siri Remote's touch surface works like
-// a trackpad, and gamepads use the left thumbstick or the D-pad. In a
-// two-player match the first controller moves the right paddle and the second
-// moves the left one; in a one-player match every controller moves the player.
-// A connected keyboard works like on the Mac: W/S or the arrow keys for the
-// right paddle, I/K for the left one, and Space to pause. Up and down move
-// commands (remote swipes the system reports only as focus moves, such as
-// the Simulator's remote) nudge the right paddle.
+// Game controller input on Apple TV and the Mac. Gamepads use the left
+// thumbstick or the D-pad, and on Apple TV the Siri Remote's touch surface
+// works like a trackpad. In a two-player match the first controller moves the
+// right paddle and the second moves the left one; in a one-player match every
+// controller moves the player. On the Mac a gamepad's Menu button (Options on
+// a DualSense) pauses through `GamepadMenuInput`, which also runs the menus.
 
-#if os(tvOS)
+#if os(tvOS) || os(macOS)
 import GameController
 import SpriteKit
 
@@ -18,7 +16,9 @@ extension PongScene {
     func updatePaddlesForControllers(deltaTime: CGFloat) {
         guard let gameState, gameState.gamePhase == .playing else {
             remoteTouchTrackers.removeAll()
+            #if os(tvOS)
             pendingMoveCommandOffset = 0
+            #endif
             return
         }
 
@@ -32,75 +32,11 @@ extension PongScene {
                 playerPaddle.position.y += movement
             }
         }
+        #if os(tvOS)
         applyKeyboardMovement(isTwoPlayers: isTwoPlayers, deltaTime: deltaTime)
         applyPendingMoveCommands(deltaTime: deltaTime)
+        #endif
         clampPaddlesToBounds()
-    }
-
-    /// Queues a paddle nudge for an up or down move command. Ignored when a
-    /// Siri Remote or the keyboard already moves the paddle directly, so the
-    /// same swipe or key press doesn't count twice.
-    func handleMoveCommand(upward: Bool) {
-        guard gameState?.gamePhase == .playing else { return }
-        let remoteIsReadDirectly = GCController.controllers().contains { controller in
-            controller.microGamepad != nil && controller.extendedGamepad == nil
-        }
-        let keyboard = Self.keyboardInput()
-        let arrowIsHeld = [GCKeyCode.upArrow, .downArrow].contains { key in
-            keyboard?.button(forKeyCode: key)?.isPressed ?? false
-        }
-        guard !remoteIsReadDirectly, !arrowIsHeld else { return }
-        let step = PaddleInputMath.moveCommandCourtHeights * frame.height
-        pendingMoveCommandOffset += upward ? step : -step
-    }
-
-    /// Plays out queued move-command nudges a little each frame.
-    private func applyPendingMoveCommands(deltaTime: CGFloat) {
-        guard pendingMoveCommandOffset != 0 else { return }
-        let maxStep = PaddleInputMath.moveCommandCourtHeightsPerSecond * frame.height * deltaTime
-        let (movement, remaining) = PaddleInputMath.drainPendingMovement(pendingMoveCommandOffset, maxStep: maxStep)
-        playerPaddle.position.y += movement
-        pendingMoveCommandOffset = remaining
-    }
-
-    /// Toggles pause when Space is pressed. Called every frame, including
-    /// while paused, and reacts only to the moment the key goes down.
-    func handleKeyboardPauseKey() {
-        let isPressed = Self.keyboardInput()?.button(forKeyCode: .spacebar)?.isPressed ?? false
-        defer { keyboardPauseKeyWasPressed = isPressed }
-        guard isPressed, !keyboardPauseKeyWasPressed,
-              let gameState, gameState.gamePhase == .playing || gameState.gamePhase == .paused
-        else { return }
-        gameState.togglePause()
-    }
-
-    /// Moves the paddles with the keyboard, using the Mac's key layout.
-    private func applyKeyboardMovement(isTwoPlayers: Bool, deltaTime: CGFloat) {
-        guard let keyboard = Self.keyboardInput() else { return }
-        func isPressed(_ key: GCKeyCode) -> Bool {
-            keyboard.button(forKeyCode: key)?.isPressed ?? false
-        }
-        let courtHeight = frame.height
-
-        let playerAxis = PaddleInputMath.keyAxis(
-            upPressed: isPressed(.keyW) || isPressed(.upArrow),
-            downPressed: isPressed(.keyS) || isPressed(.downArrow)
-        )
-        playerPaddle.position.y += PaddleInputMath.stickMovement(
-            axis: playerAxis, courtHeight: courtHeight, deltaTime: deltaTime
-        )
-
-        if isTwoPlayers {
-            let opponentAxis = PaddleInputMath.keyAxis(upPressed: isPressed(.keyI), downPressed: isPressed(.keyK))
-            opponentPaddle.position.y += PaddleInputMath.stickMovement(
-                axis: opponentAxis, courtHeight: courtHeight, deltaTime: deltaTime
-            )
-        }
-    }
-
-    /// The keys of a connected keyboard, if there is one.
-    private static func keyboardInput() -> GCKeyboardInput? {
-        GCKeyboard.coalesced?.keyboardInput
     }
 
     /// Connected controllers with gamepads first, so a gamepad is player one

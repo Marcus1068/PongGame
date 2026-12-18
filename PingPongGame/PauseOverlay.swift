@@ -56,6 +56,7 @@ struct PauseOverlay: View {
                         )
                 }
                 .buttonStyle(.plain)
+                .gamepadTarget(PauseMenuTarget.resume, ring: .capsule)
             }
             // Stay on the net line, and out of the fold on a partially open device.
             .inPrimaryArea()

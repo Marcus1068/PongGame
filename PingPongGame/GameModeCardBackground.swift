@@ -28,14 +28,15 @@ struct GameModeCardBackground: View {
     let accentColors: [Color]
 
     @Environment(\.isFocused) private var isFocused
+    @Environment(\.isGamepadHighlighted) private var isGamepadHighlighted
 
-    /// Whether to draw the focus look. Only on Apple TV, where the remote has
-    /// no pointer; iPad and Mac keep their own keyboard focus ring.
+    /// Whether to draw the focus look: for Apple TV focus, and for the Mac's
+    /// controller selection. iPad and Mac keep their own keyboard focus ring.
     private var isHighlighted: Bool {
         #if os(tvOS)
-        isFocused
+        isFocused || isGamepadHighlighted
         #else
-        false
+        isGamepadHighlighted
         #endif
     }
 

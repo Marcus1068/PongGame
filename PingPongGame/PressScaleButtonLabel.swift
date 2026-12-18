@@ -28,12 +28,14 @@ struct PressScaleButtonLabel<Label: View>: View {
     let isPressed: Bool
 
     @Environment(\.isFocused) private var isFocused
+    @Environment(\.isGamepadHighlighted) private var isGamepadHighlighted
 
     var body: some View {
         label
             .scaleEffect(scale)
             .animation(.spring(response: 0.2, dampingFraction: 0.7), value: isPressed)
             .animation(.spring(response: 0.3, dampingFraction: 0.75), value: isFocused)
+            .animation(.spring(response: 0.3, dampingFraction: 0.75), value: isGamepadHighlighted)
     }
 
     private var scale: CGFloat {
@@ -41,6 +43,7 @@ struct PressScaleButtonLabel<Label: View>: View {
         #if os(tvOS)
         if isFocused { return 1.05 }
         #endif
+        if isGamepadHighlighted { return 1.05 }
         return 1
     }
 }

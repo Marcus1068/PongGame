@@ -61,6 +61,7 @@ struct SettingsCapsuleButton: View {
                 .background(.ultraThinMaterial, in: .capsule)
         }
         .buttonStyle(.plain)
+        .gamepadTarget(StartScreenTarget.settings, ring: .capsule)
     }
 }
 
@@ -128,6 +129,7 @@ struct ModeCardRow: View {
             start(.onePlayer)
         }
         .focused(focusedMode, equals: .onePlayer)
+        .gamepadTarget(StartScreenTarget.mode(.onePlayer))
 
         GameModeCard(
             icon: "person.2.fill",
@@ -139,6 +141,7 @@ struct ModeCardRow: View {
             start(.twoPlayers)
         }
         .focused(focusedMode, equals: .twoPlayers)
+        .gamepadTarget(StartScreenTarget.mode(.twoPlayers))
     }
 
     private func start(_ mode: GameMode) {

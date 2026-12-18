@@ -89,6 +89,18 @@
     .card h3 { margin: 0 0 6px; font-size: 1.1rem; }
     .card p { margin: 0; color: var(--muted); font-size: 0.97rem; }
 
+    .duo {
+      display: grid; grid-template-columns: 1.4fr 1fr; gap: 36px; align-items: center;
+      margin-bottom: 56px;
+    }
+    .duo img {
+      display: block; width: 100%; height: auto; border-radius: 28px; border: 1px solid var(--border);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55), 0 0 50px rgba(176, 92, 255, 0.14);
+    }
+    .duo h3 { font-size: 1.5rem; margin: 0 0 10px; }
+    .duo p { color: var(--muted); margin: 0 0 12px; }
+    @media (max-width: 800px) { .duo { grid-template-columns: 1fr; } }
+
     .shots { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; }
     .shots figure { margin: 0; text-align: center; }
     .shots img {
@@ -193,6 +205,15 @@
       <section id="screens" aria-labelledby="screens-title">
         <h2 id="screens-title">Made for every screen</h2>
         <p class="sub">Paddles keep clear of the camera, and on a partly folded dual-screen iPhone the fold becomes the net.</p>
+        <div class="duo">
+          <img src="images/iphone-duo.png" width="1200" height="844" loading="lazy"
+               alt="PingPong Retro on a partly opened iPhone Duo: the title and match settings on the left half, the 1 Player and 2 Players buttons on the right half, and nothing across the fold">
+          <div>
+            <h3>The fold is the net</h3>
+            <p>Open an iPhone Duo partway and PingPong Retro turns the fold into the net. Each player gets a half of the screen, menus split neatly to either side, and nothing important sits on the crease.</p>
+            <p>On every other iPhone and iPad, paddles and scores keep clear of the camera.</p>
+          </div>
+        </div>
         <div class="shots">
           <figure>
             <img src="images/settings.png" width="413" height="900" loading="lazy"

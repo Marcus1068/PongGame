@@ -19,6 +19,8 @@ A retro-styled arcade table tennis game built with SwiftUI, SpriteKit, and AVFou
 - **Audio and haptics controls** - toggle sound effects, adjust volume, and enable haptics. All sounds are synthesized in code; on iPhone and iPad they mix with music that is already playing and respect the Silent switch
 - **Retro presentation** - choose between `Synthwave`, `Retro Green CRT`, `Amber Monitor`, and `Minimal Mono` themes with matching gameplay colors, particle effects, and arcade presentation
 - **Game controllers** - play with a gamepad such as a PlayStation DualSense or an Xbox controller on Apple TV and the Mac, including the menus; a short message names each controller as it connects
+- **Pause and End Match** - the pause screen offers Resume and End Match, which leaves the match early without recording a result
+- **Made for Apple TV** - Settings, Stats, and About open full screen and scroll with the remote or a controller, buttons show a neon ring when selected, and the score sits large at the top of the screen, readable from the couch
 - **Auto-pause** - a live match pauses when the app goes to the background or, on macOS, when another app takes focus
 - **Display-aware layout** - paddles stay clear of the camera area, and on a partially folded dual-screen iPhone the fold becomes the net
 - **Localization** - English, German, Spanish, French, and Italian
@@ -29,7 +31,7 @@ A retro-styled arcade table tennis game built with SwiftUI, SpriteKit, and AVFou
 |----------|----------|
 | macOS | Player 1: **W / S** or **↑ / ↓**. Player 2: **I / K**. Press **Space** or **Esc** to pause. Full screen can be toggled in Settings. |
 | iOS / iPadOS | Drag on the **right side** for Player 1. In 2-player mode, drag on the **left side** for Player 2. |
-| tvOS | Swipe up and down on the Siri Remote's touch surface, like on a trackpad. **Play/Pause** pauses; **Back** pauses and resumes, and leaves the winner screen. Menus use the system focus, so they work with the remote and with any controller. |
+| tvOS | Swipe up and down on the Siri Remote's touch surface, like on a trackpad. **Play/Pause** pauses; **Back** pauses and resumes, and leaves the winner screen. Menus use the system focus, so they work with the remote and with any controller. In Settings, up and down pick a setting, left and right change its value, and select switches it. |
 | Game controller (tvOS, macOS) | Left stick or D-pad moves the paddle; **Menu** (Options on a DualSense) pauses. In a 2-player match the first controller plays on the right and the second on the left. |
 | Keyboard on Apple TV | Same keys as on the Mac: **W / S** or **↑ / ↓**, **I / K** for Player 2, **Space** to pause. |
 
@@ -69,16 +71,20 @@ All app sources live in `PingPongGame/`; the Xcode project picks up new files in
 - `PongGameView.swift` - SpriteKit host view with score header, HUD, and overlays
 - `ScoreHeaderView.swift`, `GameHUDView.swift` - live score, timer, power-up chip, and toolbar
 - `ModeSelectionOverlay.swift`, `ModeSelectionParts.swift`, `GameModeCard.swift` - start screen
-- `PauseOverlay.swift`, `WinnerOverlay.swift`, `WinnerOverlayParts.swift`, `WinnerCapsuleButtonStyle.swift` - pause and end-of-match screens
+- `PauseOverlay.swift`, `PauseEndMatchLabel.swift`, `WinnerOverlay.swift`, `WinnerOverlayParts.swift`, `WinnerCapsuleButtonStyle.swift` - pause and end-of-match screens
 - `CrowdCheer.swift` - synthesized crowd cheer and fanfare for the winner screen
 - `OptionsView.swift`, `OptionsSection.swift`, `SettingsToggleRow.swift`, `PowerUpsOptionsCard.swift` - settings sheet
 - `StatsView.swift`, `AboutView.swift` - stats and about sheets
+- `ActiveSheet.swift`, `ActiveSheetContent.swift` - which sheet is open; on Apple TV it covers the full screen
 - `LoadingScreenView.swift` - animated launch screen with a synthesized jingle
 - `ScreenReservations.swift` - reserved display regions shared with the SwiftUI layout
 - `RetroSheetStyle.swift`, `PressScaleButtonStyle.swift`, `FullScreenToggleRow.swift` - shared styling and the macOS full-screen setting
 - `InfoChip.swift`, `ChipFlowLayout.swift` - summary chips that move to the next line instead of breaking mid-word
 - `ValueSlider.swift`, `ValueStepper.swift` - sliders, replaced by minus and plus buttons on Apple TV, which has no slider
 - `TVRemoteCommands.swift` - what Back and Play/Pause do on each screen of the Apple TV app
+- `TVOptionsView.swift`, `TVOptionsRow.swift`, `TVOptionsRowLabel.swift`, `TVOptionsRowButtonStyle.swift`, `OptionsGamepadItem+Display.swift` - the full-screen settings list on Apple TV
+- `TVScrollStop.swift`, `TVScreenTitle.swift` - focusable cards that let Stats and About scroll on Apple TV, and their page titles
+- `SettingsCapsuleLabel.swift`, `HUDButtonLabel.swift` - the Settings and toolbar buttons, with a neon focus ring on Apple TV
 
 **Controller menus and notices**
 - `GamepadMenuInput.swift`, `GamepadMenuReader.swift`, `GamepadMenuCommand.swift`, `GamepadMenuEvent.swift` - read the controller on the Mac and turn it into menu commands with key repeat

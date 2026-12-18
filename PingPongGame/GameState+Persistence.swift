@@ -19,6 +19,7 @@ extension GameState {
             maxScore: maxScore,
             matchDuration: matchDuration,
             speedBoostEnabled: isSpeedBoostEnabled,
+            freeMovementEnabled: isFreeMovementEnabled,
             soundEnabled: isSoundEnabled,
             soundVolume: soundVolume,
             hapticsEnabled: isHapticsEnabled,

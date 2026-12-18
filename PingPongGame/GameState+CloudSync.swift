@@ -48,6 +48,7 @@ extension GameState {
             maxScore = preferences.maxScore
             matchDuration = preferences.matchDuration
             isSpeedBoostEnabled = preferences.speedBoostEnabled
+            isFreeMovementEnabled = preferences.freeMovementEnabled
             isSoundEnabled = preferences.soundEnabled
             soundVolume = preferences.soundVolume
             isHapticsEnabled = preferences.hapticsEnabled

@@ -18,6 +18,7 @@ extension OptionsGamepadItem {
         case .difficulty: String(localized: "Difficulty")
         case .aiStyle: String(localized: "AI Style")
         case .ballSpeed: String(localized: "Base Ball Speed")
+        case .freeMovement: String(localized: .freeMovementTitle)
         case .powerUp(let powerUp): powerUp.title
         case .sound: String(localized: "Sound Effects")
         case .volume: String(localized: "Volume")
@@ -31,6 +32,7 @@ extension OptionsGamepadItem {
         case .haptics: String(localized: "Use tactile feedback on supported devices.")
         case .speedBoosts: String(localized: "Increase rally intensity every few alternating hits.")
         case .ballSpeed: String(localized: "Sets the baseline pace before boosts and power-ups kick in.")
+        case .freeMovement: String(localized: .freeMovementDetail)
         case .powerUp(let powerUp): powerUp.detail
         case .sound: String(localized: "Enable synthesized paddle hits, wall bounces, and celebration sounds.")
         case .fullScreen, .endScore, .matchDuration, .difficulty, .aiStyle, .volume: nil

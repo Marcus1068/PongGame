@@ -1,13 +1,14 @@
 // PongScene+Controllers.swift
 //
-// Game controller input on Apple TV and the Mac. Gamepads use the left
-// thumbstick or the D-pad, and on Apple TV the Siri Remote's touch surface
-// works like a trackpad. In a two-player match the first controller moves the
-// right paddle and the second moves the left one; in a one-player match every
-// controller moves the player. On the Mac a gamepad's Menu button (Options on
-// a DualSense) pauses through `GamepadMenuInput`, which also runs the menus.
+// Game controller input on every platform. Gamepads use the left thumbstick
+// or the D-pad, and on Apple TV the Siri Remote's touch surface works like a
+// trackpad. Up and down always move the paddle; left and right do when free
+// movement is on. In a two-player match the first controller moves the right
+// paddle and the second moves the left one; in a one-player match every
+// controller moves the player. Outside Apple TV a gamepad's Menu button
+// (Options on a DualSense) pauses through `GamepadMenuInput`, which also runs
+// the menus.
 
-#if os(tvOS) || os(macOS)
 import GameController
 import SpriteKit
 
@@ -17,7 +18,7 @@ extension PongScene {
         guard let gameState, gameState.gamePhase == .playing else {
             remoteTouchTrackers.removeAll()
             #if os(tvOS)
-            pendingMoveCommandOffset = 0
+            pendingMoveCommandOffset = .zero
             #endif
             return
         }
@@ -26,11 +27,7 @@ extension PongScene {
         for (index, controller) in Self.orderedControllers().enumerated() {
             if isTwoPlayers && index > 1 { break }
             let movement = paddleMovement(for: controller, deltaTime: deltaTime)
-            if isTwoPlayers && index == 1 {
-                opponentPaddle.position.y += movement
-            } else {
-                playerPaddle.position.y += movement
-            }
+            movePaddle(isTwoPlayers && index == 1 ? .playerTwo : .playerOne, by: movement)
         }
         #if os(tvOS)
         applyKeyboardMovement(isTwoPlayers: isTwoPlayers, deltaTime: deltaTime)
@@ -49,15 +46,23 @@ extension PongScene {
     }
 
     /// How far one controller moves its paddle this frame.
-    private func paddleMovement(for controller: GCController, deltaTime: CGFloat) -> CGFloat {
+    private func paddleMovement(for controller: GCController, deltaTime: CGFloat) -> CGVector {
         let courtHeight = frame.height
 
         if let gamepad = controller.extendedGamepad {
-            var axis = PaddleInputMath.stickAxis(gamepad.leftThumbstick.yAxis.value)
+            var axis = CGVector(
+                dx: PaddleInputMath.stickAxis(gamepad.leftThumbstick.xAxis.value),
+                dy: PaddleInputMath.stickAxis(gamepad.leftThumbstick.yAxis.value)
+            )
             if gamepad.dpad.up.isPressed {
-                axis = 1
+                axis.dy = 1
             } else if gamepad.dpad.down.isPressed {
-                axis = -1
+                axis.dy = -1
+            }
+            if gamepad.dpad.right.isPressed {
+                axis.dx = 1
+            } else if gamepad.dpad.left.isPressed {
+                axis.dx = -1
             }
             return PaddleInputMath.stickMovement(axis: axis, courtHeight: courtHeight, deltaTime: deltaTime)
         }
@@ -72,12 +77,14 @@ extension PongScene {
 
             let key = ObjectIdentifier(controller)
             var tracker = remoteTouchTrackers[key] ?? TouchSurfaceTracker()
-            let delta = tracker.movement(isTouching: isTouching, positionY: remote.dpad.yAxis.value)
+            let delta = tracker.movement(
+                isTouching: isTouching,
+                position: SIMD2(remote.dpad.xAxis.value, remote.dpad.yAxis.value)
+            )
             remoteTouchTrackers[key] = tracker
             return PaddleInputMath.touchMovement(delta: delta, courtHeight: courtHeight)
         }
 
-        return 0
+        return .zero
     }
 }
-#endif

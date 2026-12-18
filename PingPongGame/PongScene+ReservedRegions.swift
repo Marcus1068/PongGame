@@ -88,6 +88,7 @@ extension PongScene {
             appliedPaddleInset = inset
             playerPaddle.position.x = frame.maxX - inset
             opponentPaddle.position.x = frame.minX + inset
+            recordPaddlePositions()
         }
 
         let fold = activeFoldRange

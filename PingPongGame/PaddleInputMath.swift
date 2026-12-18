@@ -52,13 +52,39 @@ enum PaddleInputMath {
         }
     }
 
+    /// Direction from four keys, each axis from -1 to 1. Up and right are
+    /// positive, as in the scene's coordinates.
+    static func keyDirection(upPressed: Bool, downPressed: Bool, leftPressed: Bool, rightPressed: Bool) -> CGVector {
+        CGVector(
+            dx: keyAxis(upPressed: rightPressed, downPressed: leftPressed),
+            dy: keyAxis(upPressed: upPressed, downPressed: downPressed)
+        )
+    }
+
     /// Paddle movement for one frame of stick input.
     static func stickMovement(axis: CGFloat, courtHeight: CGFloat, deltaTime: CGFloat) -> CGFloat {
         axis * stickCourtHeightsPerSecond * courtHeight * deltaTime
     }
 
+    /// Paddle movement for one frame of stick input on both axes. Sideways
+    /// movement uses the same speed as up and down.
+    static func stickMovement(axis: CGVector, courtHeight: CGFloat, deltaTime: CGFloat) -> CGVector {
+        CGVector(
+            dx: stickMovement(axis: axis.dx, courtHeight: courtHeight, deltaTime: deltaTime),
+            dy: stickMovement(axis: axis.dy, courtHeight: courtHeight, deltaTime: deltaTime)
+        )
+    }
+
     /// Paddle movement for a change in touch position on the remote.
     static func touchMovement(delta: Float, courtHeight: CGFloat) -> CGFloat {
         CGFloat(delta) * touchCourtHeightsPerUnit * courtHeight
+    }
+
+    /// Paddle movement for a change in touch position on the remote, on both axes.
+    static func touchMovement(delta: SIMD2<Float>, courtHeight: CGFloat) -> CGVector {
+        CGVector(
+            dx: touchMovement(delta: delta.x, courtHeight: courtHeight),
+            dy: touchMovement(delta: delta.y, courtHeight: courtHeight)
+        )
     }
 }

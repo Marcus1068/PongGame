@@ -48,4 +48,58 @@ struct PaddleCollisionTests {
     @Test func purelyVerticalMovementOutsideThePaddleMisses() {
         #expect(contact(from: CGPoint(x: 700, y: 100), to: CGPoint(x: 700, y: 300)) == nil)
     }
+
+    // MARK: - Moving paddles
+
+    /// Runs the moving-paddle test for the right paddle (20×100) and a ball
+    /// of radius 10.
+    private func contact(
+        ball: (start: CGPoint, end: CGPoint),
+        paddle: (start: CGPoint, end: CGPoint),
+        faceDirection: CGFloat = -1
+    ) -> CGPoint? {
+        PaddleCollision.contactPoint(
+            ball: ball,
+            paddle: paddle,
+            paddleSize: CGSize(width: 20, height: 100),
+            ballRadius: 10,
+            faceDirection: faceDirection
+        )
+    }
+
+    @Test func paddlePushedOntoAStillBallHitsIt() throws {
+        let still = CGPoint(x: 700, y: 200)
+        // The paddle jumps from well in front of the ball to past it in one frame.
+        let point = try #require(contact(
+            ball: (still, still),
+            paddle: (CGPoint(x: 830, y: 200), CGPoint(x: 690, y: 200))
+        ))
+        // The ball ends up just in front of the paddle's face.
+        #expect(abs(point.x - 670) < 0.001)
+        #expect(abs(point.y - 200) < 0.001)
+    }
+
+    @Test func ballAlreadyBehindThePaddleIsNotHit() {
+        // The ball's center is past the paddle's middle, heading for the goal.
+        #expect(contact(
+            ball: (CGPoint(x: 805, y: 200), CGPoint(x: 815, y: 200)),
+            paddle: (CGPoint(x: 800, y: 200), CGPoint(x: 800, y: 200))
+        ) == nil)
+    }
+
+    @Test func leftPaddleFacesTheOtherWay() {
+        let paddle = (CGPoint(x: 100, y: 200), CGPoint(x: 100, y: 200))
+        // A ball coming from the right hits the left paddle's face...
+        #expect(contact(
+            ball: (CGPoint(x: 160, y: 200), CGPoint(x: 100, y: 200)),
+            paddle: paddle,
+            faceDirection: 1
+        ) != nil)
+        // ...but one already past its middle does not.
+        #expect(contact(
+            ball: (CGPoint(x: 95, y: 200), CGPoint(x: 80, y: 200)),
+            paddle: paddle,
+            faceDirection: 1
+        ) == nil)
+    }
 }

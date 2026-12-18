@@ -12,9 +12,7 @@ struct ContentView: View {
     @State private var activeSheet: ActiveSheet?
     @State private var resumeAfterSheet = false
     @State private var gamepad = GamepadMenuInput()
-    #if os(tvOS) || os(macOS)
     @State private var controllerMonitor = ControllerConnectionMonitor()
-    #endif
     @Environment(\.scenePhase) private var scenePhase
 
     /// Builds the top-level loading flow, game scene, overlays, and modal sheets.
@@ -43,7 +41,6 @@ struct ContentView: View {
                 }
             }
         }
-        #if os(tvOS) || os(macOS)
         // Tell the player which controller was recognized. An open sheet
         // covers the message, which then shows only behind it.
         .overlay(alignment: .top) {
@@ -63,7 +60,6 @@ struct ContentView: View {
         }
         .animation(.spring(response: 0.4, dampingFraction: 0.8), value: controllerMonitor.notice)
         .task { await controllerMonitor.run() }
-        #endif
         .publishesScreenReservations()
         // A sheet in front takes the controller; the screens behind it wait.
         .environment(\.gamepadEventsEnabled, activeSheet == nil)
@@ -83,10 +79,10 @@ struct ContentView: View {
         }
         #endif
         .environment(gamepad)
-        #if os(macOS)
-        // The Mac has no system navigation of app screens with a controller,
-        // so the app reads the controller itself. Apple TV moves its focus
-        // with controllers on its own.
+        #if !os(tvOS)
+        // The Mac, iPhone and iPad have no system navigation of app screens
+        // with a controller, so the app reads the controller itself. Apple TV
+        // moves its focus with controllers on its own.
         .task { await gamepad.run() }
         #endif
         // Pause a live rally when the player leaves, so they don't come back to

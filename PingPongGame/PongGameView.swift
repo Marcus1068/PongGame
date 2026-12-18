@@ -34,9 +34,11 @@ struct PongGameView: View {
                     .focused($isCourtFocused)
                     .onMoveCommand { direction in
                         switch direction {
-                        case .up: scene.handleMoveCommand(upward: true)
-                        case .down: scene.handleMoveCommand(upward: false)
-                        default: break
+                        case .up: scene.handleMoveCommand(CGVector(dx: 0, dy: 1))
+                        case .down: scene.handleMoveCommand(CGVector(dx: 0, dy: -1))
+                        case .left: scene.handleMoveCommand(CGVector(dx: -1, dy: 0))
+                        case .right: scene.handleMoveCommand(CGVector(dx: 1, dy: 0))
+                        @unknown default: break
                         }
                     }
                     #endif
@@ -162,28 +164,10 @@ struct PongGameView: View {
                     .background(.ultraThinMaterial.opacity(0.75), in: Capsule())
             }
 
-            #if os(macOS)
-            Text(
-                gameState.gameMode == .twoPlayers
-                    ? String(localized: "Player 1: W/S or ↑↓   •   Player 2: I/K   •   Space pauses")
-                    : String(localized: "Use W/S or Arrow Keys to move   •   Space pauses")
+            ControlsHint(
+                isTwoPlayers: gameState.gameMode == .twoPlayers,
+                isFreeMovementEnabled: gameState.isFreeMovementEnabled
             )
-                .font(.caption)
-                .foregroundStyle(.white.opacity(0.5))
-            #elseif os(tvOS)
-            // Fainter than elsewhere: it stays on screen for the whole match.
-            Text(gameState.gameMode == .twoPlayers ? .tvControlsHintTwoPlayers : .tvControlsHint)
-                .font(.caption)
-                .foregroundStyle(.white.opacity(0.3))
-            #else
-            Text(
-                gameState.gameMode == .twoPlayers
-                    ? String(localized: "Left side controls Player 2   •   Right side controls Player 1")
-                    : String(localized: "Touch and drag to move")
-            )
-                .font(.caption)
-                .foregroundStyle(.white.opacity(0.5))
-            #endif
         }
     }
 

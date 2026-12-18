@@ -77,7 +77,7 @@ extension PongScene {
         guard currentTime - lastCollisionTime > GameConfig.paddleCollisionCooldown else { return }
 
         if ballVelocity.dx > 0,
-           let contact = contactPoint(with: playerPaddle, paddleHeight: playerPaddleHeight) {
+           let contact = contactPoint(with: .playerOne) {
             // Rewind to where the ball met the paddle, so a fast ball that has
             // already moved past it in this frame bounces off the right spot.
             ball.position = contact
@@ -89,7 +89,7 @@ extension PongScene {
             )
             lastCollisionTime = currentTime
         } else if ballVelocity.dx < 0,
-                  let contact = contactPoint(with: opponentPaddle, paddleHeight: opponentPaddleHeight) {
+                  let contact = contactPoint(with: .playerTwo) {
             ball.position = contact
             handlePaddleCollision(
                 with: .playerTwo,
@@ -101,19 +101,17 @@ extension PongScene {
         }
     }
 
-    /// Where the ball first touched `paddle` on its way through this frame, if it did.
-    func contactPoint(with paddle: SKShapeNode, paddleHeight: CGFloat) -> CGPoint? {
-        let paddleFrame = CGRect(
-            x: paddle.position.x - basePaddleWidth / 2,
-            y: paddle.position.y - paddleHeight / 2,
-            width: basePaddleWidth,
-            height: paddleHeight
-        )
+    /// Where the ball touched `side`'s paddle during this frame, if it did,
+    /// taking into account how far the paddle itself moved.
+    func contactPoint(with side: WinnerSide) -> CGPoint? {
+        let isPlayer = side == .playerOne
+        let paddle: SKShapeNode = isPlayer ? playerPaddle : opponentPaddle
         return PaddleCollision.contactPoint(
-            from: ballPositionBeforeMove,
-            to: ball.position,
+            ball: (ballPositionBeforeMove, ball.position),
+            paddle: (isPlayer ? playerPaddleLastPosition : opponentPaddleLastPosition, paddle.position),
+            paddleSize: CGSize(width: basePaddleWidth, height: isPlayer ? playerPaddleHeight : opponentPaddleHeight),
             ballRadius: ballRadius,
-            paddleFrame: paddleFrame
+            faceDirection: isPlayer ? -1 : 1
         )
     }
 

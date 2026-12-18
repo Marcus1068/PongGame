@@ -203,6 +203,13 @@ struct OptionsView: View {
                         .foregroundStyle(.secondary)
                 }
                 .optionsGamepadRow(.ballSpeed)
+
+                SettingsToggleRow(
+                    title: .freeMovementTitle,
+                    detail: .freeMovementDetail,
+                    isOn: $gameState.isFreeMovementEnabled
+                )
+                .optionsGamepadRow(.freeMovement)
             }
         }
     }

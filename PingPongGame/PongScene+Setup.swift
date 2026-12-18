@@ -78,6 +78,7 @@ extension PongScene {
     /// Creates and positions both paddles using the current edge inset rules.
     func setupPaddles() {
         let paddleInset = paddleEdgeInset
+        appliedPaddleInset = paddleInset
 
         playerPaddle = makePaddle(color: currentVisualTheme.scenePlayerColor, height: playerPaddleHeight)
         playerPaddle.position = CGPoint(x: frame.maxX - paddleInset, y: frame.midY)
@@ -86,6 +87,7 @@ extension PongScene {
         opponentPaddle = makePaddle(color: currentVisualTheme.sceneOpponentColor, height: opponentPaddleHeight)
         opponentPaddle.position = CGPoint(x: frame.minX + paddleInset, y: frame.midY)
         addChild(opponentPaddle)
+        recordPaddlePositions()
     }
 
     /// Creates a paddle shape using the shared width and a caller-supplied height.
@@ -111,6 +113,7 @@ extension PongScene {
     /// randomized angle so the rally starts quickly.
     func resetBall() {
         ball.position = CGPoint(x: frame.midX, y: frame.midY)
+        returnPaddlesToBaseline()
         rallyHitCount = 0
         lastHitter = nil
         currentSpeedMultiplier = 1
@@ -250,8 +253,21 @@ extension PongScene {
         label.position.x = node.position.x
     }
 
-    /// Clamps both paddles so they stay entirely inside the visible court.
+    /// Clamps both paddles so they stay entirely inside the visible court and,
+    /// across it, inside their own zone.
     func clampPaddlesToBounds() {
+        let playerRange = paddleXRange(for: .playerOne)
+        let opponentRange = paddleXRange(for: .playerTwo)
+        playerPaddle.position.x = clamp(
+            playerPaddle.position.x,
+            min: playerRange.lowerBound,
+            max: playerRange.upperBound
+        )
+        opponentPaddle.position.x = clamp(
+            opponentPaddle.position.x,
+            min: opponentRange.lowerBound,
+            max: opponentRange.upperBound
+        )
         playerPaddle.position.y = clamp(
             playerPaddle.position.y,
             min: frame.minY + playerPaddleHeight / 2,

@@ -18,8 +18,8 @@ extension PongScene {
         // copy of what the player just saw during the live point.
         let frame = lastPointReplay[replayIndex]
         ball.position = frame.ballPosition
-        playerPaddle.position.y = frame.playerPaddleY
-        opponentPaddle.position.y = frame.opponentPaddleY
+        playerPaddle.position = frame.playerPaddlePosition
+        opponentPaddle.position = frame.opponentPaddlePosition
         replayIndex += 1
     }
 
@@ -40,8 +40,8 @@ extension PongScene {
         replayIndex = 0
         if let liveFrameBeforeReplay {
             ball.position = liveFrameBeforeReplay.ballPosition
-            playerPaddle.position.y = liveFrameBeforeReplay.playerPaddleY
-            opponentPaddle.position.y = liveFrameBeforeReplay.opponentPaddleY
+            playerPaddle.position = liveFrameBeforeReplay.playerPaddlePosition
+            opponentPaddle.position = liveFrameBeforeReplay.opponentPaddlePosition
         }
         liveFrameBeforeReplay = nil
     }
@@ -152,8 +152,8 @@ extension PongScene {
         replayBuffer.append(
             SceneReplayFrame(
                 ballPosition: ball.position,
-                playerPaddleY: playerPaddle.position.y,
-                opponentPaddleY: opponentPaddle.position.y
+                playerPaddlePosition: playerPaddle.position,
+                opponentPaddlePosition: opponentPaddle.position
             )
         )
         if replayBuffer.count > GameConfig.replayFrameLimit {

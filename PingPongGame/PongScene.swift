@@ -15,8 +15,8 @@ import UIKit
 /// to show the previous point without re-running live game logic.
 struct SceneReplayFrame {
     let ballPosition: CGPoint
-    let playerPaddleY: CGFloat
-    let opponentPaddleY: CGFloat
+    let playerPaddlePosition: CGPoint
+    let opponentPaddlePosition: CGPoint
 }
 
 /// Main SpriteKit scene for PingPong Retro.
@@ -94,6 +94,10 @@ final class PongScene: SKScene {
     var appliedFoldRange: ClosedRange<CGFloat>?
     /// Court speed factor the current ball velocity was computed with.
     var appliedSpeedScale: CGFloat = 1
+    /// Where each paddle was at the end of the previous frame, so collisions
+    /// can account for a paddle that moved toward the ball.
+    var playerPaddleLastPosition = CGPoint.zero
+    var opponentPaddleLastPosition = CGPoint.zero
 
     // MARK: - Audio
 
@@ -112,17 +116,19 @@ final class PongScene: SKScene {
     var opponentTouch: UITouch?
     #endif
 
-    #if os(tvOS) || os(macOS)
     /// Per-remote touch tracking for trackpad-style paddle movement.
     var remoteTouchTrackers: [ObjectIdentifier: TouchSurfaceTracker] = [:]
+    #if os(macOS)
+    /// The paddle a mouse or trackpad drag moves, if one is in progress.
+    var mouseDraggedSide: WinnerSide?
     #endif
     #if os(tvOS)
     /// Whether Space was down last frame, so holding it toggles pause only once.
     var keyboardPauseKeyWasPressed = false
     /// Whether a gamepad's Menu button was down last frame.
     var controllerMenuButtonWasPressed = false
-    /// Paddle travel still to play out from up and down move commands.
-    var pendingMoveCommandOffset: CGFloat = 0
+    /// Paddle travel still to play out from remote swipes and arrow presses.
+    var pendingMoveCommandOffset = CGVector.zero
     #endif
 
     init(gameState: GameState) {
@@ -195,6 +201,7 @@ final class PongScene: SKScene {
         opponentPaddle.position.x = frame.minX + appliedPaddleInset
         updateCenterLineVisibility()
         clampPaddlesToBounds()
+        recordPaddlePositions()
         clampBallToBounds()
         layoutPowerUpIfNeeded()
     }
@@ -267,12 +274,11 @@ final class PongScene: SKScene {
         #if os(macOS)
         updatePlayerPaddleForKeyboard(deltaTime: CGFloat(deltaTime))
         #endif
-        #if os(tvOS) || os(macOS)
         updatePaddlesForControllers(deltaTime: CGFloat(deltaTime))
-        #endif
 
         checkPowerUpCollection(currentTime: playTime)
         checkCollisions(currentTime: currentTime)
+        recordPaddlePositions()
         checkScore()
         captureReplayFrame()
     }
@@ -284,8 +290,8 @@ final class PongScene: SKScene {
         replayReturnPhase = gameState.gamePhase
         liveFrameBeforeReplay = SceneReplayFrame(
             ballPosition: ball.position,
-            playerPaddleY: playerPaddle.position.y,
-            opponentPaddleY: opponentPaddle.position.y
+            playerPaddlePosition: playerPaddle.position,
+            opponentPaddlePosition: opponentPaddle.position
         )
         isReplayingLastPoint = true
         replayIndex = 0

@@ -25,7 +25,7 @@ enum OptionsGamepadControl {
         #if os(macOS)
         items.append(.fullScreen)
         #endif
-        items += [.endScore, .matchDuration, .speedBoosts, .difficulty, .aiStyle, .ballSpeed]
+        items += [.endScore, .matchDuration, .speedBoosts, .difficulty, .aiStyle, .ballSpeed, .freeMovement]
         items += PowerUpType.allCases.map(OptionsGamepadItem.powerUp)
         items.append(.sound)
         if gameState.isSoundEnabled {
@@ -69,6 +69,7 @@ enum OptionsGamepadControl {
         switch item {
         case .haptics: gameState.isHapticsEnabled
         case .speedBoosts: gameState.isSpeedBoostEnabled
+        case .freeMovement: gameState.isFreeMovementEnabled
         case .powerUp(let powerUp): gameState.enabledPowerUps.contains(powerUp)
         case .sound: gameState.isSoundEnabled
         default: nil
@@ -79,6 +80,7 @@ enum OptionsGamepadControl {
         switch item {
         case .haptics: gameState.isHapticsEnabled = isOn
         case .speedBoosts: gameState.isSpeedBoostEnabled = isOn
+        case .freeMovement: gameState.isFreeMovementEnabled = isOn
         case .powerUp(let powerUp): setPowerUp(powerUp, enabled: isOn, in: gameState)
         case .sound: gameState.isSoundEnabled = isOn
         default: break

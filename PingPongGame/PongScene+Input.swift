@@ -2,7 +2,9 @@
 //
 // Handles platform-specific player input for PongScene.
 // iOS uses direct touch tracking, including separate touches for each paddle in
-// two-player mode, while macOS maps keyboard keys to paddle movement and pause.
+// two-player mode. The Mac maps keyboard keys to paddle movement and pause, and
+// a mouse or trackpad drag moves a paddle like a finger. With free movement on,
+// paddles also follow sideways, within their zone.
 
 import SpriteKit
 #if os(iOS)
@@ -22,14 +24,14 @@ extension PongScene {
                 // both paddles at the same time without stealing control.
                 if location.x >= frame.midX, playerTouch == nil {
                     playerTouch = touch
-                    movePaddle(&playerPaddle.position.y, to: location.y, paddleHeight: playerPaddleHeight)
+                    movePaddle(.playerOne, to: location)
                 } else if location.x < frame.midX, opponentTouch == nil {
                     opponentTouch = touch
-                    movePaddle(&opponentPaddle.position.y, to: location.y, paddleHeight: opponentPaddleHeight)
+                    movePaddle(.playerTwo, to: location)
                 }
             } else if playerTouch == nil {
                 playerTouch = touch
-                movePaddle(&playerPaddle.position.y, to: location.y, paddleHeight: playerPaddleHeight)
+                movePaddle(.playerOne, to: location)
             }
         }
     }
@@ -40,9 +42,9 @@ extension PongScene {
         for touch in touches {
             let location = touch.location(in: self)
             if touch === playerTouch {
-                movePaddle(&playerPaddle.position.y, to: location.y, paddleHeight: playerPaddleHeight)
+                movePaddle(.playerOne, to: location)
             } else if touch === opponentTouch {
-                movePaddle(&opponentPaddle.position.y, to: location.y, paddleHeight: opponentPaddleHeight)
+                movePaddle(.playerTwo, to: location)
             }
         }
     }
@@ -61,10 +63,6 @@ extension PongScene {
         touchesEnded(touches, with: event)
     }
 
-    /// Moves a paddle directly to a target y-position while keeping it on-screen.
-    func movePaddle(_ positionY: inout CGFloat, to targetY: CGFloat, paddleHeight: CGFloat) {
-        positionY = clamp(targetY, min: frame.minY + paddleHeight / 2, max: frame.maxY - paddleHeight / 2)
-    }
     #endif
 
     #if os(macOS)
@@ -86,36 +84,63 @@ extension PongScene {
         }
     }
 
-    /// Applies continuous keyboard movement for player one on macOS.
+    /// Applies continuous keyboard movement for player one on macOS: W/S or
+    /// the up and down arrows, and A/D or the left and right arrows.
     func updatePlayerPaddleForKeyboard(deltaTime: CGFloat) {
         guard gameState?.gamePhase == .playing else { return }
-        let speed = 520 * deltaTime
-        if keysPressed.contains("w") || keysPressed.contains("W") {
-            playerPaddle.position.y += speed
-        }
-        if keysPressed.contains("s") || keysPressed.contains("S") {
-            playerPaddle.position.y -= speed
-        }
-        if keysPressed.contains(String(UnicodeScalar(NSUpArrowFunctionKey)!)) {
-            playerPaddle.position.y += speed
-        }
-        if keysPressed.contains(String(UnicodeScalar(NSDownArrowFunctionKey)!)) {
-            playerPaddle.position.y -= speed
-        }
-        clampPaddlesToBounds()
+        let direction = PaddleInputMath.keyDirection(
+            upPressed: isAnyKeyPressed("w", "W", Self.arrowKey(NSUpArrowFunctionKey)),
+            downPressed: isAnyKeyPressed("s", "S", Self.arrowKey(NSDownArrowFunctionKey)),
+            leftPressed: isAnyKeyPressed("a", "A", Self.arrowKey(NSLeftArrowFunctionKey)),
+            rightPressed: isAnyKeyPressed("d", "D", Self.arrowKey(NSRightArrowFunctionKey))
+        )
+        movePaddle(.playerOne, by: direction * (Self.keyboardPaddleSpeed * deltaTime))
     }
 
-    /// Applies continuous keyboard movement for player two in macOS two-player mode.
+    /// Applies continuous keyboard movement for player two in macOS
+    /// two-player mode: I/K for up and down, J/L for left and right.
     func updateOpponentPaddleForKeyboard(deltaTime: CGFloat) {
         guard gameState?.gameMode == .twoPlayers, gameState?.gamePhase == .playing else { return }
-        let speed = 520 * deltaTime
-        if keysPressed.contains("i") || keysPressed.contains("I") {
-            opponentPaddle.position.y += speed
-        }
-        if keysPressed.contains("k") || keysPressed.contains("K") {
-            opponentPaddle.position.y -= speed
-        }
-        clampPaddlesToBounds()
+        let direction = PaddleInputMath.keyDirection(
+            upPressed: isAnyKeyPressed("i", "I"),
+            downPressed: isAnyKeyPressed("k", "K"),
+            leftPressed: isAnyKeyPressed("j", "J"),
+            rightPressed: isAnyKeyPressed("l", "L")
+        )
+        movePaddle(.playerTwo, by: direction * (Self.keyboardPaddleSpeed * deltaTime))
+    }
+
+    /// Paddle speed with the keyboard, in points per second.
+    private static let keyboardPaddleSpeed: CGFloat = 520
+
+    /// The character AppKit reports for an arrow key.
+    private static func arrowKey(_ functionKey: Int) -> String {
+        String(Character(UnicodeScalar(UInt16(functionKey)) ?? " "))
+    }
+
+    private func isAnyKeyPressed(_ keys: String...) -> Bool {
+        keys.contains { keysPressed.contains($0) }
+    }
+
+    /// Starts a drag of the paddle on the clicked side. In a one-player match
+    /// the click moves the player's paddle wherever it lands.
+    override func mouseDown(with event: NSEvent) {
+        guard gameState?.gamePhase == .playing else { return }
+        let location = event.location(in: self)
+        let side: WinnerSide = gameState?.gameMode == .twoPlayers && location.x < frame.midX ? .playerTwo : .playerOne
+        mouseDraggedSide = side
+        movePaddle(side, to: location)
+    }
+
+    /// Moves the dragged paddle with the pointer.
+    override func mouseDragged(with event: NSEvent) {
+        guard gameState?.gamePhase == .playing, let side = mouseDraggedSide else { return }
+        movePaddle(side, to: event.location(in: self))
+    }
+
+    /// Ends the drag.
+    override func mouseUp(with event: NSEvent) {
+        mouseDraggedSide = nil
     }
     #endif
 }

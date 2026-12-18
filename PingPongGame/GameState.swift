@@ -50,6 +50,12 @@ final class GameState {
         didSet { persistPreferences() }
     }
 
+    /// Whether paddles may also move toward the net, up to a safe distance
+    /// from the center line.
+    var isFreeMovementEnabled: Bool {
+        didSet { persistPreferences() }
+    }
+
     var isSoundEnabled: Bool {
         didSet { persistPreferences() }
     }
@@ -123,6 +129,7 @@ final class GameState {
         maxScore = preferences.maxScore
         matchDuration = preferences.matchDuration
         isSpeedBoostEnabled = preferences.speedBoostEnabled
+        isFreeMovementEnabled = preferences.freeMovementEnabled
         isSoundEnabled = preferences.soundEnabled
         soundVolume = preferences.soundVolume
         isHapticsEnabled = preferences.hapticsEnabled

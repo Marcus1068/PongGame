@@ -1,40 +1,46 @@
 // PongScene+TVInput.swift
 //
 // Apple TV input beyond paddle movement with game controllers. A connected
-// keyboard works like on the Mac: W/S or the arrow keys for the right paddle,
-// I/K for the left one, and Space to pause. A gamepad's Menu button pauses.
-// Up and down move commands (remote swipes the system reports only as focus
-// moves, such as the Simulator's remote) nudge the right paddle.
+// keyboard works like on the Mac: W/A/S/D or the arrow keys for the right
+// paddle, I/J/K/L for the left one, and Space to pause. A gamepad's Menu
+// button pauses. Move commands (remote swipes the system reports only as focus
+// moves, such as the Simulator's remote) nudge the right paddle; left and
+// right only do so with free movement on.
 
 #if os(tvOS)
 import GameController
 import SpriteKit
 
 extension PongScene {
-    /// Queues a paddle nudge for an up or down move command. Ignored when a
-    /// Siri Remote or the keyboard already moves the paddle directly, so the
-    /// same swipe or key press doesn't count twice.
-    func handleMoveCommand(upward: Bool) {
+    /// Queues a paddle nudge for a move command, given as a direction such as
+    /// (0, 1) for up. Ignored when a Siri Remote or the keyboard already moves
+    /// the paddle directly, so the same swipe or key press doesn't count twice.
+    func handleMoveCommand(_ direction: CGVector) {
         guard gameState?.gamePhase == .playing else { return }
         let remoteIsReadDirectly = GCController.controllers().contains { controller in
             controller.microGamepad != nil && controller.extendedGamepad == nil
         }
         let keyboard = Self.keyboardInput()
-        let arrowIsHeld = [GCKeyCode.upArrow, .downArrow].contains { key in
+        let arrowIsHeld = [GCKeyCode.upArrow, .downArrow, .leftArrow, .rightArrow].contains { key in
             keyboard?.button(forKeyCode: key)?.isPressed ?? false
         }
         guard !remoteIsReadDirectly, !arrowIsHeld else { return }
         let step = PaddleInputMath.moveCommandCourtHeights * frame.height
-        pendingMoveCommandOffset += upward ? step : -step
+        pendingMoveCommandOffset.dx += direction.dx * step
+        pendingMoveCommandOffset.dy += direction.dy * step
     }
 
     /// Plays out queued move-command nudges a little each frame.
     func applyPendingMoveCommands(deltaTime: CGFloat) {
-        guard pendingMoveCommandOffset != 0 else { return }
+        guard pendingMoveCommandOffset != .zero else { return }
         let maxStep = PaddleInputMath.moveCommandCourtHeightsPerSecond * frame.height * deltaTime
-        let (movement, remaining) = PaddleInputMath.drainPendingMovement(pendingMoveCommandOffset, maxStep: maxStep)
-        playerPaddle.position.y += movement
-        pendingMoveCommandOffset = remaining
+        let horizontal = PaddleInputMath.drainPendingMovement(pendingMoveCommandOffset.dx, maxStep: maxStep)
+        let vertical = PaddleInputMath.drainPendingMovement(pendingMoveCommandOffset.dy, maxStep: maxStep)
+        movePaddle(.playerOne, by: CGVector(dx: horizontal.movement, dy: vertical.movement))
+        // Sideways nudges are dropped while free movement is off, instead of
+        // waiting to be played out once it is turned on.
+        let canAdvance = gameState?.isFreeMovementEnabled ?? false
+        pendingMoveCommandOffset = CGVector(dx: canAdvance ? horizontal.remaining : 0, dy: vertical.remaining)
     }
 
     /// Toggles pause when Space is pressed. Called every frame, including
@@ -65,24 +71,31 @@ extension PongScene {
     /// Moves the paddles with the keyboard, using the Mac's key layout.
     func applyKeyboardMovement(isTwoPlayers: Bool, deltaTime: CGFloat) {
         guard let keyboard = Self.keyboardInput() else { return }
-        func isPressed(_ key: GCKeyCode) -> Bool {
-            keyboard.button(forKeyCode: key)?.isPressed ?? false
+        func isPressed(_ keys: GCKeyCode...) -> Bool {
+            keys.contains { keyboard.button(forKeyCode: $0)?.isPressed ?? false }
         }
         let courtHeight = frame.height
 
-        let playerAxis = PaddleInputMath.keyAxis(
-            upPressed: isPressed(.keyW) || isPressed(.upArrow),
-            downPressed: isPressed(.keyS) || isPressed(.downArrow)
+        let playerDirection = PaddleInputMath.keyDirection(
+            upPressed: isPressed(.keyW, .upArrow),
+            downPressed: isPressed(.keyS, .downArrow),
+            leftPressed: isPressed(.keyA, .leftArrow),
+            rightPressed: isPressed(.keyD, .rightArrow)
         )
-        playerPaddle.position.y += PaddleInputMath.stickMovement(
-            axis: playerAxis, courtHeight: courtHeight, deltaTime: deltaTime
-        )
+        movePaddle(.playerOne, by: PaddleInputMath.stickMovement(
+            axis: playerDirection, courtHeight: courtHeight, deltaTime: deltaTime
+        ))
 
         if isTwoPlayers {
-            let opponentAxis = PaddleInputMath.keyAxis(upPressed: isPressed(.keyI), downPressed: isPressed(.keyK))
-            opponentPaddle.position.y += PaddleInputMath.stickMovement(
-                axis: opponentAxis, courtHeight: courtHeight, deltaTime: deltaTime
+            let opponentDirection = PaddleInputMath.keyDirection(
+                upPressed: isPressed(.keyI),
+                downPressed: isPressed(.keyK),
+                leftPressed: isPressed(.keyJ),
+                rightPressed: isPressed(.keyL)
             )
+            movePaddle(.playerTwo, by: PaddleInputMath.stickMovement(
+                axis: opponentDirection, courtHeight: courtHeight, deltaTime: deltaTime
+            ))
         }
     }
 

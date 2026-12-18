@@ -1,6 +1,6 @@
 // PaddleInputTests.swift
 //
-// Checks how controller readings turn into paddle movement on Apple TV.
+// Checks how controller and keyboard readings turn into paddle movement.
 
 import CoreGraphics
 import Testing
@@ -42,22 +42,45 @@ struct PaddleInputTests {
 
     @Test func firstTouchDoesNotMoveThePaddle() {
         var tracker = TouchSurfaceTracker()
-        #expect(tracker.movement(isTouching: true, positionY: 0.8) == 0)
+        #expect(tracker.movement(isTouching: true, position: SIMD2(0.3, 0.8)) == .zero)
     }
 
     @Test func thumbMovementIsReportedRelativeToTheLastReading() {
         var tracker = TouchSurfaceTracker()
-        _ = tracker.movement(isTouching: true, positionY: 0.2)
-        #expect(abs(tracker.movement(isTouching: true, positionY: 0.5) - 0.3) < 0.0001)
-        #expect(abs(tracker.movement(isTouching: true, positionY: 0.4) + 0.1) < 0.0001)
+        _ = tracker.movement(isTouching: true, position: SIMD2(0, 0.2))
+        let first = tracker.movement(isTouching: true, position: SIMD2(0.25, 0.5))
+        #expect(abs(first.x - 0.25) < 0.0001)
+        #expect(abs(first.y - 0.3) < 0.0001)
+        let second = tracker.movement(isTouching: true, position: SIMD2(0.05, 0.4))
+        #expect(abs(second.x + 0.2) < 0.0001)
+        #expect(abs(second.y + 0.1) < 0.0001)
     }
 
     @Test func liftingTheThumbStartsANewTouch() {
         var tracker = TouchSurfaceTracker()
-        _ = tracker.movement(isTouching: true, positionY: -0.6)
-        #expect(tracker.movement(isTouching: false, positionY: 0) == 0)
+        _ = tracker.movement(isTouching: true, position: SIMD2(0.5, -0.6))
+        #expect(tracker.movement(isTouching: false, position: .zero) == .zero)
         // Landing elsewhere must not count as a jump from the old position.
-        #expect(tracker.movement(isTouching: true, positionY: 0.9) == 0)
+        #expect(tracker.movement(isTouching: true, position: SIMD2(-0.4, 0.9)) == .zero)
+    }
+
+    @Test func fourKeysGiveADirectionOnBothAxes() {
+        let upLeft = PaddleInputMath.keyDirection(
+            upPressed: true, downPressed: false, leftPressed: true, rightPressed: false
+        )
+        #expect(upLeft == CGVector(dx: -1, dy: 1))
+        let opposing = PaddleInputMath.keyDirection(
+            upPressed: true, downPressed: true, leftPressed: true, rightPressed: true
+        )
+        #expect(opposing == .zero)
+    }
+
+    @Test func sidewaysStickMovesAsFastAsVertical() {
+        let movement = PaddleInputMath.stickMovement(
+            axis: CGVector(dx: 1, dy: -1), courtHeight: 500, deltaTime: 0.5
+        )
+        #expect(movement.dx == -movement.dy)
+        #expect(movement.dx == PaddleInputMath.stickMovement(axis: 1, courtHeight: 500, deltaTime: 0.5))
     }
 
     @Test func touchMovementIsAFractionOfTheCourtHeight() {

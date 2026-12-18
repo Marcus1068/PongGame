@@ -13,6 +13,8 @@ struct GamePreferences: Codable, Hashable {
     var maxScore: Int = 5
     var matchDuration: MatchDuration = .scoreOnly
     var speedBoostEnabled: Bool = true
+    /// Whether paddles may also move toward the net, not only up and down.
+    var freeMovementEnabled: Bool = false
     var soundEnabled: Bool = true
     var soundVolume: Double = 0.8
     var hapticsEnabled: Bool = true
@@ -26,6 +28,7 @@ struct GamePreferences: Codable, Hashable {
         maxScore: Int = 5,
         matchDuration: MatchDuration = .scoreOnly,
         speedBoostEnabled: Bool = true,
+        freeMovementEnabled: Bool = false,
         soundEnabled: Bool = true,
         soundVolume: Double = 0.8,
         hapticsEnabled: Bool = true,
@@ -38,6 +41,7 @@ struct GamePreferences: Codable, Hashable {
         self.maxScore = maxScore
         self.matchDuration = matchDuration
         self.speedBoostEnabled = speedBoostEnabled
+        self.freeMovementEnabled = freeMovementEnabled
         self.soundEnabled = soundEnabled
         self.soundVolume = soundVolume
         self.hapticsEnabled = hapticsEnabled
@@ -53,6 +57,7 @@ struct GamePreferences: Codable, Hashable {
         case maxScore
         case matchDuration
         case speedBoostEnabled
+        case freeMovementEnabled
         case soundEnabled
         case soundVolume
         case hapticsEnabled
@@ -74,6 +79,7 @@ struct GamePreferences: Codable, Hashable {
         maxScore = try container.decodeIfPresent(Int.self, forKey: .maxScore) ?? 5
         matchDuration = try container.decodeIfPresent(MatchDuration.self, forKey: .matchDuration) ?? .scoreOnly
         speedBoostEnabled = try container.decodeIfPresent(Bool.self, forKey: .speedBoostEnabled) ?? true
+        freeMovementEnabled = try container.decodeIfPresent(Bool.self, forKey: .freeMovementEnabled) ?? false
         soundEnabled = try container.decodeIfPresent(Bool.self, forKey: .soundEnabled) ?? true
         soundVolume = try container.decodeIfPresent(Double.self, forKey: .soundVolume) ?? 0.8
         hapticsEnabled = try container.decodeIfPresent(Bool.self, forKey: .hapticsEnabled) ?? true
@@ -91,6 +97,7 @@ struct GamePreferences: Codable, Hashable {
         try container.encode(maxScore, forKey: .maxScore)
         try container.encode(matchDuration, forKey: .matchDuration)
         try container.encode(speedBoostEnabled, forKey: .speedBoostEnabled)
+        try container.encode(freeMovementEnabled, forKey: .freeMovementEnabled)
         try container.encode(soundEnabled, forKey: .soundEnabled)
         try container.encode(soundVolume, forKey: .soundVolume)
         try container.encode(hapticsEnabled, forKey: .hapticsEnabled)

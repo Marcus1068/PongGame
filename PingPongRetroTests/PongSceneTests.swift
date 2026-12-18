@@ -83,4 +83,52 @@ struct PongSceneTests {
         #expect(scene.ball.position.x < paddle.position.x)
         #expect(state.opponentScore == 0)
     }
+
+    @Test func paddleStaysOnItsBaselineWithoutFreeMovement() {
+        let (scene, _) = makeLiveScene()
+        let baseline = scene.playerPaddle.position.x
+        scene.movePaddle(.playerOne, to: CGPoint(x: scene.frame.midX, y: scene.frame.midY))
+        #expect(scene.playerPaddle.position.x == baseline)
+    }
+
+    @Test func freeMovementStopsShortOfTheNet() {
+        let (scene, state) = makeLiveScene(mode: .twoPlayers)
+        state.isFreeMovementEnabled = true
+        scene.movePaddle(.playerOne, to: CGPoint(x: scene.frame.midX, y: scene.frame.midY))
+        scene.movePaddle(.playerTwo, to: CGPoint(x: scene.frame.midX, y: scene.frame.midY))
+
+        let clearance = scene.frame.width * PaddleZone.netClearanceFraction
+        #expect(scene.playerPaddle.position.x >= scene.frame.midX + clearance)
+        #expect(scene.opponentPaddle.position.x <= scene.frame.midX - clearance)
+        // SpriteKit stores positions as Float, so allow for rounding.
+        let limit = scene.paddleXRange(for: .playerOne).lowerBound
+        #expect(abs(scene.playerPaddle.position.x - limit) < 0.001)
+    }
+
+    @Test func paddlesReturnToTheirBaselineAtTheNextServe() {
+        let (scene, state) = makeLiveScene()
+        state.isFreeMovementEnabled = true
+        let baseline = scene.playerPaddle.position.x
+        scene.movePaddle(.playerOne, by: CGVector(dx: -150, dy: 0))
+        #expect(scene.playerPaddle.position.x < baseline)
+
+        scene.resetBall()
+        #expect(scene.playerPaddle.position.x == baseline)
+    }
+
+    @Test func paddlePushedOntoTheBallReturnsIt() throws {
+        let (scene, state) = makeLiveScene(mode: .twoPlayers)
+        state.isFreeMovementEnabled = true
+        let paddle = try #require(scene.playerPaddle)
+        // A slow ball the paddle is pushed onto, right before the frame runs.
+        let target = scene.paddleXRange(for: .playerOne).lowerBound
+        scene.ball.position = CGPoint(x: target - 12, y: paddle.position.y)
+        scene.ballVelocity = CGVector(dx: 30, dy: 0)
+        scene.movePaddle(.playerOne, to: CGPoint(x: target, y: paddle.position.y))
+
+        scene.update(10 + 1.0 / 60.0)
+
+        #expect(scene.ballVelocity.dx < 0)
+        #expect(scene.ball.position.x < paddle.position.x)
+    }
 }

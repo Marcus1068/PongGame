@@ -252,6 +252,222 @@
         }
       }
     },
+    "aboutControlFreeMovementTitle" : {
+      "comment" : "About screen, controls: row title for free paddle movement.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Freie Bewegung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Free Movement"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Movimiento libre"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déplacement libre"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Movimento libero"
+          }
+        }
+      }
+    },
+    "aboutControlFreeMovementMac" : {
+      "comment" : "About screen, controls on the Mac: how to move paddles sideways.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In den Einstellungen einschalten, dann auch A / D oder ← → (Spieler 2: J / L)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn on in Settings, then also A / D or ← → (Player 2: J / L)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actívalo en Ajustes y usa también A / D o ← → (Jugador 2: J / L)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À activer dans Réglages, puis aussi A / D ou ← → (Joueur 2 : J / L)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attivalo nelle Impostazioni, poi anche A / D o ← → (Giocatore 2: J / L)"
+          }
+        }
+      }
+    },
+    "aboutControlFreeMovementTV" : {
+      "comment" : "About screen, controls on Apple TV: how to move paddles sideways.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In den Einstellungen einschalten, dann auch nach links und rechts wischen oder drücken"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn on in Settings, then also swipe or push left and right"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actívalo en Ajustes y desliza o empuja también a izquierda y derecha"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À activer dans Réglages, puis balayez ou poussez aussi à gauche et à droite"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attivalo nelle Impostazioni, poi scorri o spingi anche a sinistra e a destra"
+          }
+        }
+      }
+    },
+    "aboutControlFreeMovementTouch" : {
+      "comment" : "About screen, controls on iPhone and iPad: how to move paddles sideways.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In den Einstellungen einschalten, dann auch Richtung Netz ziehen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn on in Settings, then drag toward the net too"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actívalo en Ajustes y arrastra también hacia la red"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À activer dans Réglages, puis faites aussi glisser vers le filet"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attivalo nelle Impostazioni, poi trascina anche verso la rete"
+          }
+        }
+      }
+    },
+    "aboutControlControllerTitle" : {
+      "comment" : "About screen, controls: row title for game controllers.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controller"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controller"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controlador"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manette"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controller"
+          }
+        }
+      }
+    },
+    "aboutControlController" : {
+      "comment" : "About screen, controls on Mac, iPhone and iPad: how a game controller works.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linker Stick oder Steuerkreuz bewegt, Menü pausiert"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Left stick or D-pad moves, Menu pauses"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stick izquierdo o cruceta para mover, Menú pausa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stick gauche ou croix pour bouger, Menu met en pause"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Levetta sinistra o croce direzionale per muoverti, Menu mette in pausa"
+          }
+        }
+      }
+    },
     "aboutControlMoveTV" : {
       "comment" : "Apple TV About screen: how player 1 moves the paddle.",
       "extractionState" : "manual",
@@ -500,6 +716,78 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Schermo intero"
+          }
+        }
+      }
+    },
+    "freeMovementTitle" : {
+      "comment" : "Settings switch that lets paddles also move toward the net.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Freie Schlägerbewegung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Free Paddle Movement"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Movimiento libre de palas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déplacement libre des raquettes"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Movimento libero delle racchette"
+          }
+        }
+      }
+    },
+    "freeMovementDetail" : {
+      "comment" : "Explains the free paddle movement switch in Settings.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schläger auch nach vorne bewegen, bis kurz vor die Mittellinie."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move paddles toward the net too, up to a safe distance from the center line."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mueve las palas también hacia la red, hasta una distancia segura de la línea central."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avancez aussi les raquettes vers le filet, jusqu’à une distance sûre de la ligne centrale."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sposta le racchette anche verso la rete, fino a una distanza di sicurezza dalla linea centrale."
           }
         }
       }
@@ -5250,6 +5538,114 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Scorri su e giù sul telecomando o usa un controller   •   Play/Pausa mette in pausa"
+          }
+        }
+      }
+    },
+    "tvControlsHintFree" : {
+      "comment" : "Apple TV control hint under the court in a one-player match with free paddle movement.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf der Fernbedienung wischen oder Controller nutzen   •   Play/Pause pausiert"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Swipe on the remote or use a controller   •   Play/Pause pauses"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desliza en el mando o usa un controlador   •   Reproducir/Pausa pausa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Balayez sur la télécommande ou utilisez une manette   •   Lecture/Pause met en pause"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scorri sul telecomando o usa un controller   •   Play/Pausa mette in pausa"
+          }
+        }
+      }
+    },
+    "controlsHintMacFree" : {
+      "comment" : "Mac control hint under the court in a one-player match with free paddle movement.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit W/A/S/D oder Pfeiltasten bewegen   •   Leertaste pausiert"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use W/A/S/D or Arrow Keys to move   •   Space pauses"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa W/A/S/D o las flechas para moverte   •   Espacio pausa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "W/A/S/D ou flèches pour bouger   •   Espace met en pause"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa W/A/S/D o le frecce per muoverti   •   Spazio mette in pausa"
+          }
+        }
+      }
+    },
+    "controlsHintMacTwoPlayersFree" : {
+      "comment" : "Mac control hint under the court in a two-player match with free paddle movement.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spieler 1: W/A/S/D oder Pfeiltasten   •   Spieler 2: I/J/K/L   •   Leertaste pausiert"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Player 1: W/A/S/D or arrow keys   •   Player 2: I/J/K/L   •   Space pauses"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jugador 1: W/A/S/D o flechas   •   Jugador 2: I/J/K/L   •   Espacio pausa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Joueur 1 : W/A/S/D ou flèches   •   Joueur 2 : I/J/K/L   •   Espace met en pause"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giocatore 1: W/A/S/D o frecce   •   Giocatore 2: I/J/K/L   •   Spazio mette in pausa"
           }
         }
       }

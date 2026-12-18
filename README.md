@@ -1,6 +1,6 @@
 # PingPong Retro
 
-A retro-styled Pong game built with SwiftUI, SpriteKit, and AVFoundation for **macOS**, **iPhone**, and **iPad**.
+A retro-styled arcade table tennis game built with SwiftUI, SpriteKit, and AVFoundation for **macOS**, **iPhone**, and **iPad**.
 
 **Website:** [marcus1068.github.io/PongGame](https://marcus1068.github.io/PongGame/) · **Privacy:** [PRIVACY.md](PRIVACY.md)
 

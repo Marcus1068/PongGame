@@ -3388,31 +3388,31 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Retro-Arcade-Pong neu aufgebaut mit SwiftUI, SpriteKit, Replay-Highlights, Power-ups und langfristigem Fortschritt."
+            "value" : "Retro-Arcade-Tischtennis, entwickelt mit SwiftUI, SpriteKit, Replay-Highlights, Power-ups und langfristigem Fortschritt."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Retro arcade Pong rebuilt with SwiftUI, SpriteKit, replay highlights, power-ups, and long-term progression."
+            "value" : "Retro arcade table tennis built with SwiftUI, SpriteKit, replay highlights, power-ups, and long-term progression."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pong arcade retro recreado con SwiftUI, SpriteKit, repeticiones, potenciadores y progreso a largo plazo."
+            "value" : "Tenis de mesa arcade retro creado con SwiftUI, SpriteKit, repeticiones, potenciadores y progreso a largo plazo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Un Pong d'arcade rétro recréé avec SwiftUI, SpriteKit, ralentis, bonus et progression à long terme."
+            "value" : "Un tennis de table d'arcade rétro conçu avec SwiftUI, SpriteKit, ralentis, bonus et progression à long terme."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pong arcade retrò ricreato con SwiftUI, SpriteKit, replay, potenziamenti e progressi a lungo termine."
+            "value" : "Tennis da tavolo arcade retrò creato con SwiftUI, SpriteKit, replay, potenziamenti e progressi a lungo termine."
           }
         }
       }

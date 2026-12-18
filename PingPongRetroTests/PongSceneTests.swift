@@ -131,4 +131,27 @@ struct PongSceneTests {
         #expect(scene.ballVelocity.dx < 0)
         #expect(scene.ball.position.x < paddle.position.x)
     }
+
+    @Test func computerStaysOnItsBaselineWithoutFreeMovement() {
+        let (scene, _) = makeLiveScene()
+        let baseline = scene.opponentPaddle.position.x
+        scene.ball.position = CGPoint(x: scene.frame.midX, y: scene.frame.midY)
+        scene.ballVelocity = CGVector(dx: 200, dy: 0)
+        runFrames(scene, count: 20, from: 10)
+        #expect(scene.opponentPaddle.position.x == baseline)
+    }
+
+    @Test func computerMovesTowardTheNetWhileTheBallTravelsAway() {
+        let (scene, state) = makeLiveScene()
+        state.isFreeMovementEnabled = true
+        state.difficulty = .hard
+        state.aiStyle = .aggressive
+        let baseline = scene.opponentPaddle.position.x
+        scene.ball.position = CGPoint(x: scene.frame.midX, y: scene.frame.midY)
+        scene.ballVelocity = CGVector(dx: 200, dy: 0)
+        runFrames(scene, count: 20, from: 10)
+
+        #expect(scene.opponentPaddle.position.x > baseline)
+        #expect(scene.opponentPaddle.position.x <= scene.paddleXRange(for: .playerTwo).upperBound)
+    }
 }

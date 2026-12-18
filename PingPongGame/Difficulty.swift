@@ -42,4 +42,34 @@ enum Difficulty: String, CaseIterable, Codable, Identifiable {
         case .hard: 1.02
         }
     }
+
+    // MARK: - Free Movement
+
+    /// How far toward the net the computer may go with free movement on, as a
+    /// share of its zone. The play style scales it further.
+    var maxAdvanceShare: CGFloat {
+        switch self {
+        case .easy: 0.3
+        case .medium: 0.6
+        case .hard: 1
+        }
+    }
+
+    /// Sideways speed as a share of `trackingSpeed`.
+    var horizontalSpeedFactor: CGFloat {
+        switch self {
+        case .easy: 0.5
+        case .medium: 0.7
+        case .hard: 0.9
+        }
+    }
+
+    /// How the computer judges an incoming ball when it has moved forward.
+    var approachReading: AIApproachReading {
+        switch self {
+        case .easy: .holds
+        case .medium: .retreatsWhenSteep
+        case .hard: .checksReach
+        }
+    }
 }

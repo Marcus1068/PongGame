@@ -38,6 +38,8 @@ A retro-styled arcade table tennis game built with SwiftUI, SpriteKit, and AVFou
 
 **Free paddle movement** (Settings → Gameplay, off by default) adds sideways movement: drag toward the net, push the stick or D-pad left and right, swipe left and right on the Siri Remote, or use **A / D** or **← / →** (Player 2: **J / L**). Each paddle stops 12 % of the court width before the center line, or before the fold of a partially folded dual-screen iPhone, and returns to its baseline at every serve.
 
+With free movement on, the computer opponent moves toward the net as well. How far depends on difficulty and play style. When the ball comes back, Easy holds its position and can be caught out. Medium backs off from steep shots. Hard predicts where the ball will arrive, wall bounces included, and stays only as far forward as it can still reach it from. Defensive hangs back, Aggressive charges the net, and Mirror copies how far forward you stand.
+
 On the Mac, iPhone, and iPad, a controller also runs every screen: the D-pad or left stick moves the highlighted selection, **A** (Cross on a DualSense) activates it, and **B** (Circle) goes back. In Settings, up and down pick a row and left and right change its value. The highlight only appears while a controller is connected.
 
 ## Project Structure
@@ -70,6 +72,8 @@ All app sources live in `PingPongGame/`; the Xcode project picks up new files in
 - `PongScene+ReservedRegions.swift` - camera and fold avoidance
 - `PaddleCollision.swift` - swept ball-versus-paddle test, so fast balls cannot skip through a paddle, including one that moves toward the ball
 - `MirrorAI.swift` - target for the "Mirror" computer style: copies the player, then follows the incoming ball
+- `PongScene+ComputerAdvance.swift`, `ComputerAdvance.swift`, `ComputerAdvanceSituation.swift`, `AIApproachReading.swift` - how far toward the net the computer moves with free movement on
+- `BallPrediction.swift` - where the ball will cross a line, wall bounces included
 
 **Interface (SwiftUI)**
 - `PongGameView.swift` - SpriteKit host view with score header, HUD, and overlays
@@ -131,7 +135,7 @@ The app collects no personal data. It has no accounts, ads, analytics, or tracki
 Open `PingPongRetro.xcodeproj` in Xcode, choose a macOS, iPhone, iPad, or Apple TV destination, and press **Run**.
 
 - The `PongGame` scheme runs the app in English; `PongGameDeutsch` runs it in German.
-- Press **⌘U** to run the unit tests in `PingPongRetroTests/`. They use Swift Testing and cover match flow, scoring, timers, status messages, achievements, saved data from older versions, paddle collisions and zones, replays, the Mirror AI, cloud-sync merging, screen layout, controller and remote input, and controller menu navigation. The test target runs on iOS, so choose an iPhone or iPad simulator to run them.
+- Press **⌘U** to run the unit tests in `PingPongRetroTests/`. They use Swift Testing and cover match flow, scoring, timers, status messages, achievements, saved data from older versions, paddle collisions and zones, replays, the Mirror AI, the computer's free movement and ball prediction, cloud-sync merging, screen layout, controller and remote input, and controller menu navigation. The test target runs on iOS, so choose an iPhone or iPad simulator to run them.
 - The Apple TV Simulator doesn't pass a controller connected to the Mac through to the app. Test controllers on a real Apple TV, or on the Mac.
 - Run `swiftlint` in the project folder before committing. `.swiftlint.yml` limits it to the app and test sources; the project currently has no warnings.
 

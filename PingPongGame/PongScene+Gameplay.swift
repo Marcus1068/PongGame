@@ -9,10 +9,7 @@ import SpriteKit
 extension PongScene {
     /// Advances the ball for one frame and reflects it off the top/bottom walls.
     func updateBallPosition(deltaTime: CGFloat) {
-        let slowMotionMultiplier: CGFloat = activePowerUpOwner != nil && gameState?.activePowerUp == .slowMotion
-            ? GameConfig.slowMotionMultiplier
-            : 1
-        let speedMultiplier = currentSpeedMultiplier * slowMotionMultiplier
+        let speedMultiplier = ballSpeedMultiplier
         ballPositionBeforeMove = ball.position
         ball.position.x += ballVelocity.dx * deltaTime * speedMultiplier
         ball.position.y += ballVelocity.dy * deltaTime * speedMultiplier
@@ -24,6 +21,15 @@ extension PongScene {
             flashBall()
             triggerBounceHaptics()
         }
+    }
+
+    /// How much faster than `ballVelocity` the ball currently moves: rally
+    /// speed boosts, slowed by an active Slow Ball power-up.
+    var ballSpeedMultiplier: CGFloat {
+        let slowMotionMultiplier: CGFloat = activePowerUpOwner != nil && gameState?.activePowerUp == .slowMotion
+            ? GameConfig.slowMotionMultiplier
+            : 1
+        return currentSpeedMultiplier * slowMotionMultiplier
     }
 
     /// Moves the computer paddle toward a style-dependent target, then blends
@@ -67,6 +73,7 @@ extension PongScene {
             opponentPaddle.position.y -= speed
         }
 
+        updateComputerAdvance(deltaTime: deltaTime)
         clampPaddlesToBounds()
     }
 

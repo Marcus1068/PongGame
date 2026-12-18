@@ -20,6 +20,7 @@
 		2C0ED54E3077C63C0030D7D6 /* PingPongRetroTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PingPongRetroTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		2C8314FF30CD93B8003CC85C /* PingPongRetro.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PingPongRetro.entitlements; sourceTree = "<group>"; };
 		2CF727802F4F0C5400CE0E0C /* PingPongRetro.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PingPongRetro.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2CFB85B830D55A12001EDE79 /* PingPongRetro-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "PingPongRetro-Info.plist"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -56,6 +57,7 @@
 		2CF727772F4F0C5400CE0E0C = {
 			isa = PBXGroup;
 			children = (
+				2CFB85B830D55A12001EDE79 /* PingPongRetro-Info.plist */,
 				2C8314FF30CD93B8003CC85C /* PingPongRetro.entitlements */,
 				2CF727822F4F0C5400CE0E0C /* PingPongGame */,
 				2C0ED54F3077C63C0030D7D6 /* PingPongRetroTests */,
@@ -396,7 +398,9 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				"INFOPLIST_FILE[sdk=appletv*]" = "PingPongRetro-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "PingPong Retro";
+				"INFOPLIST_KEY_GCSupportsControllerUserInteraction[sdk=appletv*]" = YES;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.arcade-games";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
@@ -418,14 +422,15 @@
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTED_PLATFORMS = "appletvos appletvsimulator iphoneos iphonesimulator macosx";
 				SUPPORTS_MACCATALYST = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 6.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = "1,2,3";
+				TVOS_DEPLOYMENT_TARGET = 26.2;
 				XROS_DEPLOYMENT_TARGET = 26.2;
 			};
 			name = Debug;
@@ -445,7 +450,9 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				"INFOPLIST_FILE[sdk=appletv*]" = "PingPongRetro-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "PingPong Retro";
+				"INFOPLIST_KEY_GCSupportsControllerUserInteraction[sdk=appletv*]" = YES;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.arcade-games";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
@@ -467,14 +474,15 @@
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTED_PLATFORMS = "appletvos appletvsimulator iphoneos iphonesimulator macosx";
 				SUPPORTS_MACCATALYST = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 6.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = "1,2,3";
+				TVOS_DEPLOYMENT_TARGET = 26.2;
 				XROS_DEPLOYMENT_TARGET = 26.2;
 			};
 			name = Release;

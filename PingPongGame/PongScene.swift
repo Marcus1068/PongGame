@@ -108,6 +108,15 @@ final class PongScene: SKScene {
     var opponentTouch: UITouch?
     #endif
 
+    #if os(tvOS)
+    /// Per-remote touch tracking for trackpad-style paddle movement.
+    var remoteTouchTrackers: [ObjectIdentifier: TouchSurfaceTracker] = [:]
+    /// Whether Space was down last frame, so holding it toggles pause only once.
+    var keyboardPauseKeyWasPressed = false
+    /// Paddle travel still to play out from up and down move commands.
+    var pendingMoveCommandOffset: CGFloat = 0
+    #endif
+
     init(gameState: GameState) {
         self.gameState = gameState
         #if os(iOS)
@@ -210,6 +219,10 @@ final class PongScene: SKScene {
 
         ballTrail.isPaused = gameState.gamePhase != .playing
 
+        #if os(tvOS)
+        handleKeyboardPauseKey()
+        #endif
+
         guard case .playing = gameState.gamePhase else {
             return
         }
@@ -233,6 +246,9 @@ final class PongScene: SKScene {
 
         #if os(macOS)
         updatePlayerPaddleForKeyboard(deltaTime: CGFloat(deltaTime))
+        #endif
+        #if os(tvOS)
+        updatePaddlesForControllers(deltaTime: CGFloat(deltaTime))
         #endif
 
         checkPowerUpCollection(currentTime: playTime)

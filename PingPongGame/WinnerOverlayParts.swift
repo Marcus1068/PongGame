@@ -37,6 +37,14 @@ struct WinnerActions: View {
     let onReplay: () -> Void
     let onShowStats: () -> Void
 
+    /// Gap between the buttons. Apple TV enlarges and outlines the focused
+    /// button, so it needs more room to keep the buttons apart.
+    #if os(tvOS)
+    private static let buttonSpacing: CGFloat = 28
+    #else
+    private static let buttonSpacing: CGFloat = 12
+    #endif
+
     var body: some View {
         VStack(spacing: 24) {
             VStack(spacing: 8) {
@@ -48,10 +56,10 @@ struct WinnerActions: View {
 
             // Side by side when both buttons fit, otherwise one above the other.
             ViewThatFits(in: .horizontal) {
-                HStack(spacing: 12) {
+                HStack(spacing: Self.buttonSpacing) {
                     WinnerMainButtons(gameState: gameState, onShowStats: onShowStats)
                 }
-                VStack(spacing: 12) {
+                VStack(spacing: Self.buttonSpacing) {
                     WinnerMainButtons(gameState: gameState, onShowStats: onShowStats)
                 }
             }

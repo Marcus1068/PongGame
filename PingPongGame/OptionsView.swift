@@ -161,7 +161,7 @@ struct OptionsView: View {
                     HStack(spacing: 10) {
                         Image(systemName: "tortoise.fill")
                             .foregroundStyle(.secondary)
-                        Slider(value: $gameState.ballSpeed, in: 0.5 ... 2.0, step: 0.1)
+                        ValueSlider(value: $gameState.ballSpeed, range: 0.5 ... 2.0, sliderStep: 0.1, buttonStep: 0.1)
                             .accessibilityLabel("Base Ball Speed")
                         Image(systemName: "hare.fill")
                             .foregroundStyle(.secondary)
@@ -192,7 +192,8 @@ struct OptionsView: View {
                     Text("Volume")
                         .font(.headline)
 
-                    Slider(value: $gameState.soundVolume, in: 0 ... 1)
+                    ValueSlider(value: $gameState.soundVolume, range: 0 ... 1, buttonStep: 0.1)
+                        .accessibilityLabel("Volume")
                         .disabled(!gameState.isSoundEnabled)
 
                     Text(

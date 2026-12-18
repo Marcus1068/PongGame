@@ -15,12 +15,28 @@ struct PongGameView: View {
     let onShowStats: () -> Void
 
     @State private var scene: PongScene?
+    #if os(tvOS)
+    /// On Apple TV the court takes focus during play, so remote swipes and
+    /// clicks don't move focus to, or trigger, any button.
+    @FocusState private var isCourtFocused: Bool
+    #endif
 
     var body: some View {
         ZStack {
             if let scene {
                 SpriteView(scene: scene)
                     .ignoresSafeArea()
+                    #if os(tvOS)
+                    .focusable(gameState.gamePhase == .playing)
+                    .focused($isCourtFocused)
+                    .onMoveCommand { direction in
+                        switch direction {
+                        case .up: scene.handleMoveCommand(upward: true)
+                        case .down: scene.handleMoveCommand(upward: false)
+                        default: break
+                        }
+                    }
+                    #endif
             }
 
             VStack(spacing: 12) {
@@ -29,16 +45,22 @@ struct PongGameView: View {
                 Spacer()
                 footerOverlay
                     .inPrimaryArea()
+                    // The winner screen has its own headline and buttons, so
+                    // the highlight and controls hint would only show through
+                    // its dimmed backdrop as clutter.
+                    .opacity(gameState.gamePhase.isWinner ? 0 : 1)
             }
             .padding(.bottom)
 
-            GameHUDView(
-                gameState: gameState,
-                onReplay: replayLastPoint,
-                onShowStats: onShowStats,
-                onShowAbout: onShowAbout,
-                onShowOptions: onShowOptions
-            )
+            if showsHUD {
+                GameHUDView(
+                    gameState: gameState,
+                    onReplay: replayLastPoint,
+                    onShowStats: onShowStats,
+                    onShowAbout: onShowAbout,
+                    onShowOptions: onShowOptions
+                )
+            }
 
             if case let .winner(winner) = gameState.gamePhase {
                 WinnerOverlay(winner: winner, gameState: gameState, onReplay: replayLastPoint, onShowStats: onShowStats)
@@ -49,6 +71,25 @@ struct PongGameView: View {
             }
         }
         .onAppear(perform: setupScene)
+        #if os(tvOS)
+        .onChange(of: gameState.gamePhase, initial: true) { _, phase in
+            isCourtFocused = phase == .playing
+        }
+        // Back pauses and resumes play and leaves the winner screen; on the
+        // start screen it is left to the system, which returns to Home.
+        .onExitCommand(perform: TVRemoteCommands.exitAction(for: gameState))
+        .onPlayPauseCommand(perform: TVRemoteCommands.playPauseAction(for: gameState))
+        #endif
+    }
+
+    /// On Apple TV the toolbar would compete with the court for focus, so it
+    /// only appears while the match is paused.
+    private var showsHUD: Bool {
+        #if os(tvOS)
+        gameState.gamePhase == .paused
+        #else
+        true
+        #endif
     }
 
     /// Shows contextual status text near the bottom, including rally
@@ -70,6 +111,10 @@ struct PongGameView: View {
                     ? String(localized: "Player 1: W/S or ↑↓   •   Player 2: I/K   •   Space pauses")
                     : String(localized: "Use W/S or Arrow Keys to move   •   Space pauses")
             )
+                .font(.caption)
+                .foregroundStyle(.white.opacity(0.5))
+            #elseif os(tvOS)
+            Text(gameState.gameMode == .twoPlayers ? .tvControlsHintTwoPlayers : .tvControlsHint)
                 .font(.caption)
                 .foregroundStyle(.white.opacity(0.5))
             #else

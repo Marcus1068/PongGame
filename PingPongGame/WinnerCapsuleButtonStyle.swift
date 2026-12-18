@@ -12,18 +12,14 @@ struct WinnerCapsuleButtonStyle: PrimitiveButtonStyle {
 
     func makeBody(configuration: Configuration) -> some View {
         Button(action: configuration.trigger) {
-            configuration.label
-                .font(.headline)
-                .lineLimit(1)
-                .fixedSize()
-                .foregroundStyle(foreground)
-                .padding(.horizontal, 26)
-                .padding(.vertical, 14)
-                .background(
-                    LinearGradient(colors: colors, startPoint: .leading, endPoint: .trailing),
-                    in: Capsule()
-                )
+            WinnerCapsuleLabel(label: configuration.label, colors: colors, foreground: foreground)
         }
+        #if os(tvOS)
+        // The plain style would put the system's rectangular focus platter
+        // around the capsule; the label draws its own focus look instead.
+        .buttonStyle(PressScaleButtonStyle())
+        #else
         .buttonStyle(.plain)
+        #endif
     }
 }

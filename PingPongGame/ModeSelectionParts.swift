@@ -89,6 +89,8 @@ struct MatchRulesSummary: View {
 /// The one-player and two-player cards, with room for the fold between them.
 struct ModeCardRow: View {
     var gameState: GameState
+    /// Which card has focus, so the screen can pick the one that starts focused.
+    var focusedMode: FocusState<GameMode?>.Binding
 
     @Environment(\.screenReservations) private var reservations
 
@@ -100,11 +102,19 @@ struct ModeCardRow: View {
             // Side by side when both cards fit their titles, otherwise stacked
             // in a compact style so no title gets cut off.
             ViewThatFits(in: .horizontal) {
-                HStack(spacing: 20) { cards(.tall) }
+                HStack(spacing: Self.sideBySideSpacing) { cards(.tall) }
                 VStack(spacing: 14) { cards(.compact) }
             }
         }
     }
+
+    /// Gap between side-by-side cards. Apple TV enlarges the focused card, so
+    /// it needs a wider gap to keep the cards from touching.
+    #if os(tvOS)
+    private static let sideBySideSpacing: CGFloat = 60
+    #else
+    private static let sideBySideSpacing: CGFloat = 20
+    #endif
 
     @ViewBuilder
     private func cards(_ style: GameModeCard.Style) -> some View {
@@ -117,6 +127,7 @@ struct ModeCardRow: View {
         ) {
             start(.onePlayer)
         }
+        .focused(focusedMode, equals: .onePlayer)
 
         GameModeCard(
             icon: "person.2.fill",
@@ -127,6 +138,7 @@ struct ModeCardRow: View {
         ) {
             start(.twoPlayers)
         }
+        .focused(focusedMode, equals: .twoPlayers)
     }
 
     private func start(_ mode: GameMode) {
@@ -151,26 +163,37 @@ struct ModeSelectionContent: View {
     let onShowOptions: () -> Void
 
     @Environment(\.screenReservations) private var reservations
+    @FocusState private var focusedMode: GameMode?
 
     var body: some View {
-        switch arrangement {
-        case .stacked:
-            VStack(spacing: 28) {
-                ModeSelectionHeader(onShowOptions: onShowOptions)
-                MatchRulesSummary(gameState: gameState)
-                ModeCardRow(gameState: gameState)
-            }
-        case .sideBySide:
-            HStack(spacing: max(40, reservations.foldWidth)) {
-                VStack(spacing: 24) {
+        Group {
+            switch arrangement {
+            case .stacked:
+                VStack(spacing: 28) {
                     ModeSelectionHeader(onShowOptions: onShowOptions)
                     MatchRulesSummary(gameState: gameState)
+                    ModeCardRow(gameState: gameState, focusedMode: $focusedMode)
                 }
-                .frame(maxWidth: .infinity)
-
-                ModeCardRow(gameState: gameState)
+            case .sideBySide:
+                HStack(spacing: max(40, reservations.foldWidth)) {
+                    VStack(spacing: 24) {
+                        ModeSelectionHeader(onShowOptions: onShowOptions)
+                        MatchRulesSummary(gameState: gameState)
+                    }
                     .frame(maxWidth: .infinity)
+
+                    ModeCardRow(gameState: gameState, focusedMode: $focusedMode)
+                        .frame(maxWidth: .infinity)
+                }
             }
         }
+        #if os(tvOS)
+        // The remote has no pointer, so start on the most common choice and
+        // one click starts a match. The loading screen before this one has
+        // nothing to focus, so tvOS wouldn't pick a default until the first
+        // remote input; setting the focus on appear shows it right away.
+        .defaultFocus($focusedMode, .onePlayer)
+        .onAppear { focusedMode = .onePlayer }
+        #endif
     }
 }

@@ -25,10 +25,10 @@
 import SwiftUI
 
 /// Reusable `ButtonStyle` that adds a subtle press-down animation to buttons.
+/// On Apple TV the focused button also grows slightly, so it's clear which one
+/// the remote will select.
 struct PressScaleButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .scaleEffect(configuration.isPressed ? 0.95 : 1.0)
-            .animation(.spring(response: 0.2, dampingFraction: 0.7), value: configuration.isPressed)
+        PressScaleButtonLabel(label: configuration.label, isPressed: configuration.isPressed)
     }
 }

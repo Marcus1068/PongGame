@@ -12,4 +12,10 @@ enum GamePhase: Equatable {
     case paused
     case replaying
     case winner(WinnerSide)
+
+    /// Whether a match has just ended and the winner screen is showing.
+    var isWinner: Bool {
+        if case .winner = self { return true }
+        return false
+    }
 }

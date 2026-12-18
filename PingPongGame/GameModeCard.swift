@@ -68,18 +68,7 @@ struct GameModeCard: View {
             }
             .frame(maxWidth: .infinity)
             .padding(.horizontal, 16)
-            .background(
-                RoundedRectangle(cornerRadius: 20)
-                    .fill(.ultraThinMaterial)
-                    .overlay {
-                        RoundedRectangle(cornerRadius: 20)
-                            .stroke(
-                                LinearGradient(colors: accentColors.map { $0.opacity(0.6) },
-                                               startPoint: .topLeading, endPoint: .bottomTrailing),
-                                lineWidth: 1.5
-                            )
-                    }
-            )
+            .background(GameModeCardBackground(accentColors: accentColors))
         }
         .buttonStyle(PressScaleButtonStyle())
     }

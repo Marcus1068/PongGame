@@ -5317,6 +5317,136 @@
           }
         }
       }
+    },
+    "tvControlsHint" : {
+      "comment" : "Apple TV control hint under the court in a one-player match.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf der Fernbedienung nach oben und unten wischen oder Controller nutzen   •   Play/Pause pausiert"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Swipe up and down on the remote or use a controller   •   Play/Pause pauses"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desliza arriba y abajo en el mando o usa un controlador   •   Reproducir/Pausa pausa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Balayez vers le haut et le bas sur la télécommande ou utilisez une manette   •   Lecture/Pause met en pause"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scorri su e giù sul telecomando o usa un controller   •   Play/Pausa mette in pausa"
+          }
+        }
+      }
+    },
+    "tvControlsHintTwoPlayers" : {
+      "comment" : "Apple TV control hint under the court in a two-player match.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erster Controller: rechter Schläger   •   Zweiter Controller: linker Schläger   •   Play/Pause pausiert"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "First controller: right paddle   •   Second controller: left paddle   •   Play/Pause pauses"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Primer controlador: pala derecha   •   Segundo controlador: pala izquierda   •   Reproducir/Pausa pausa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Première manette : raquette droite   •   Deuxième manette : raquette gauche   •   Lecture/Pause met en pause"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Primo controller: racchetta destra   •   Secondo controller: racchetta sinistra   •   Play/Pausa mette in pausa"
+          }
+        }
+      }
+    },
+    "Decrease" : {
+      "comment" : "Button on Apple TV that lowers a setting such as volume or ball speed.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verringern"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disminuir"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diminuer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diminuisci"
+          }
+        }
+      }
+    },
+    "Increase" : {
+      "comment" : "Button on Apple TV that raises a setting such as volume or ball speed.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erhöhen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aumentar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Augmenter"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aumenta"
+          }
+        }
+      }
     }
   },
   "version" : "1.1"

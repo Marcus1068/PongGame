@@ -115,6 +115,8 @@ final class PongScene: SKScene {
     #if os(tvOS)
     /// Whether Space was down last frame, so holding it toggles pause only once.
     var keyboardPauseKeyWasPressed = false
+    /// Whether a gamepad's Menu button was down last frame.
+    var controllerMenuButtonWasPressed = false
     /// Paddle travel still to play out from up and down move commands.
     var pendingMoveCommandOffset: CGFloat = 0
     #endif
@@ -190,12 +192,14 @@ final class PongScene: SKScene {
         layoutPowerUpIfNeeded()
     }
 
-    /// Checks pause keys that are read every frame rather than delivered as
-    /// events: Space on an Apple TV keyboard. On the Mac a gamepad's Menu
-    /// button pauses through `GamepadMenuInput`, together with its pause menu.
+    /// Checks pause buttons that are read every frame rather than delivered
+    /// as events: Space on an Apple TV keyboard and a gamepad's Menu button,
+    /// which tvOS passes only to the game. On the Mac the Menu button pauses
+    /// through `GamepadMenuInput`, together with its pause menu.
     private func handlePolledPauseInput() {
         #if os(tvOS)
         handleKeyboardPauseKey()
+        handleControllerMenuButton()
         #endif
     }
 

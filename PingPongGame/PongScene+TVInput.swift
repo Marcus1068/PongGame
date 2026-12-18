@@ -1,10 +1,10 @@
 // PongScene+TVInput.swift
 //
-// Apple TV input beyond game controllers. A connected keyboard works like on
-// the Mac: W/S or the arrow keys for the right paddle, I/K for the left one,
-// and Space to pause. Up and down move commands (remote swipes the system
-// reports only as focus moves, such as the Simulator's remote) nudge the
-// right paddle.
+// Apple TV input beyond paddle movement with game controllers. A connected
+// keyboard works like on the Mac: W/S or the arrow keys for the right paddle,
+// I/K for the left one, and Space to pause. A gamepad's Menu button pauses.
+// Up and down move commands (remote swipes the system reports only as focus
+// moves, such as the Simulator's remote) nudge the right paddle.
 
 #if os(tvOS)
 import GameController
@@ -43,6 +43,20 @@ extension PongScene {
         let isPressed = Self.keyboardInput()?.button(forKeyCode: .spacebar)?.isPressed ?? false
         defer { keyboardPauseKeyWasPressed = isPressed }
         guard isPressed, !keyboardPauseKeyWasPressed,
+              let gameState, gameState.gamePhase == .playing || gameState.gamePhase == .paused
+        else { return }
+        gameState.togglePause()
+    }
+
+    /// Toggles pause when the Menu button of any gamepad is pressed (≡ on an
+    /// Xbox controller, Options on a DualSense). Like Space, it reacts only to
+    /// the moment the button goes down.
+    func handleControllerMenuButton() {
+        let isPressed = GCController.controllers().contains { controller in
+            controller.extendedGamepad?.buttonMenu.isPressed ?? false
+        }
+        defer { controllerMenuButtonWasPressed = isPressed }
+        guard isPressed, !controllerMenuButtonWasPressed,
               let gameState, gameState.gamePhase == .playing || gameState.gamePhase == .paused
         else { return }
         gameState.togglePause()

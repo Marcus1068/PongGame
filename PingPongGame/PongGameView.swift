@@ -171,9 +171,10 @@ struct PongGameView: View {
                 .font(.caption)
                 .foregroundStyle(.white.opacity(0.5))
             #elseif os(tvOS)
+            // Fainter than elsewhere: it stays on screen for the whole match.
             Text(gameState.gameMode == .twoPlayers ? .tvControlsHintTwoPlayers : .tvControlsHint)
                 .font(.caption)
-                .foregroundStyle(.white.opacity(0.5))
+                .foregroundStyle(.white.opacity(0.3))
             #else
             Text(
                 gameState.gameMode == .twoPlayers
@@ -191,6 +192,10 @@ struct PongGameView: View {
     private var headerTopPadding: CGFloat {
         #if os(macOS)
         92
+        #elseif os(tvOS)
+        // The toolbar only shows while paused, below the scores, so the
+        // header can sit right at the TV's safe area.
+        0
         #else
         76
         #endif

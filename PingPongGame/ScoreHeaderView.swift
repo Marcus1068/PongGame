@@ -14,11 +14,13 @@ struct ScoreHeaderView: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
     @ScaledMetric private var scoreFontSize: CGFloat = 48
 
-    /// Scales the large score digits so they stay prominent on iPad while
-    /// still fitting comfortably on smaller layouts.
+    /// Scales the large score digits so they stay prominent on iPad and on a
+    /// TV seen from the couch, while still fitting on smaller layouts.
     private var scoreFont: Font {
         #if os(iOS)
         .system(size: sizeClass == .regular ? scoreFontSize * 1.4 : scoreFontSize, weight: .bold, design: .rounded)
+        #elseif os(tvOS)
+        .system(size: scoreFontSize * 1.5, weight: .bold, design: .rounded)
         #else
         .system(size: scoreFontSize, weight: .bold, design: .rounded)
         #endif
@@ -111,7 +113,7 @@ private struct ScoreCardView: View {
     var body: some View {
         VStack(spacing: 4) {
             Text(title)
-                .font(.caption)
+                .font(Self.titleFont)
                 .foregroundStyle(.white.opacity(0.72))
             Text("\(score)")
                 .font(font)
@@ -120,6 +122,13 @@ private struct ScoreCardView: View {
         }
         .frame(maxWidth: .infinity)
     }
+
+    /// The player names grow with the digits on the TV.
+    #if os(tvOS)
+    private static let titleFont = Font.headline
+    #else
+    private static let titleFont = Font.caption
+    #endif
 }
 
 /// The remaining match time, shown only for timed matches.

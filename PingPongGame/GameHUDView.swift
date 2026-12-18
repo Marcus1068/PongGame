@@ -87,10 +87,14 @@ struct GameHUDView: View {
     }
 
     /// Lays the toolbar low enough to avoid colliding with macOS window chrome
-    /// while keeping it tucked near the top on iPhone and iPad.
+    /// while keeping it tucked near the top on iPhone and iPad. On Apple TV
+    /// it only shows while paused, beneath the scores.
     private var topPadding: CGFloat {
         #if os(macOS)
         30
+        #elseif os(tvOS)
+        // Below the score header, which sits at the top of the TV screen.
+        150
         #else
         8
         #endif

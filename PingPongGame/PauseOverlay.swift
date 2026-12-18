@@ -95,6 +95,12 @@ struct PauseOverlay: View {
                     .buttonStyle(.plain)
                     .gamepadTarget(PauseMenuTarget.endMatch, ring: .capsule)
                 }
+                #if os(tvOS)
+                // Spans the screen so down from the toolbar in the corner
+                // finds the buttons, though they sit nowhere below it.
+                .frame(maxWidth: .infinity)
+                .focusSection()
+                #endif
             }
             // Stay on the net line, and out of the fold on a partially open device.
             .inPrimaryArea()

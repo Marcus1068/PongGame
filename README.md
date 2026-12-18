@@ -2,6 +2,10 @@
 
 A retro-styled Pong game built with SwiftUI, SpriteKit, and AVFoundation for **macOS**, **iPhone**, and **iPad**.
 
+**Website:** [marcus1068.github.io/PongGame](https://marcus1068.github.io/PongGame/) · **Privacy:** [PRIVACY.md](PRIVACY.md)
+
+![PingPong Retro start screen](docs/images/start-screen.png)
+
 ## Features
 
 - **1-player and 2-player modes** - play against the computer or locally with a second player
@@ -14,7 +18,7 @@ A retro-styled Pong game built with SwiftUI, SpriteKit, and AVFoundation for **m
 - **Retro presentation** - choose between `Synthwave`, `Retro Green CRT`, `Amber Monitor`, and `Minimal Mono` themes with matching gameplay colors, particle effects, and arcade presentation
 - **Auto-pause** - a live match pauses when the app goes to the background or, on macOS, when another app takes focus
 - **Display-aware layout** - paddles stay clear of the camera area, and on a partially folded dual-screen iPhone the fold becomes the net
-- **Localization** - English and German
+- **Localization** - English, German, Spanish, French, and Italian
 
 ## Controls
 
@@ -63,6 +67,14 @@ All app sources live in `PingPongGame/`; the Xcode project picks up new files in
 - `RetroSheetStyle.swift`, `PressScaleButtonStyle.swift`, `FullScreenToggleRow.swift` - shared styling and the macOS full-screen setting
 - `InfoChip.swift`, `ChipFlowLayout.swift` - summary chips that move to the next line instead of breaking mid-word
 
+**Resources**
+- `Localizable.xcstrings` - all user-facing text in five languages
+- `PrivacyInfo.xcprivacy` - privacy manifest: no tracking, no collected data, `UserDefaults` used only for the app's own data
+
+**Outside the app**
+- `PingPongRetroTests/` - unit tests
+- `docs/` - the marketing website served by GitHub Pages, including the privacy policy page
+
 ## Persistence and iCloud Sync
 
 Settings, statistics, achievements, and leaderboard entries are saved locally in `UserDefaults` and mirrored to iCloud key-value storage (`NSUbiquitousKeyValueStore`).
@@ -71,6 +83,10 @@ Settings, statistics, achievements, and leaderboard entries are saved locally in
 - At launch the iCloud copy is preferred when one exists.
 - While the app runs, changes arriving from another device are applied immediately: settings take the other device's values, and progress is merged (achievements combined, matches combined by id, and the higher value of each lifetime total).
 - Without an iCloud account everything keeps working locally.
+
+## Privacy
+
+The app collects no personal data. It has no accounts, ads, analytics, or tracking, and no network code of its own; the only data that leaves the device is the iCloud key-value sync above. See [PRIVACY.md](PRIVACY.md) for the full policy.
 
 ## Requirements
 
@@ -84,7 +100,8 @@ Settings, statistics, achievements, and leaderboard entries are saved locally in
 Open `PingPongRetro.xcodeproj` in Xcode, choose a macOS, iPhone, or iPad destination, and press **Run**.
 
 - The `PongGame` scheme runs the app in English; `PongGameDeutsch` runs it in German.
-- Press **⌘U** to run the unit tests in `PingPongRetroTests/`. They use Swift Testing and cover match flow, scoring, timers, status messages, paddle collisions, replays, cloud-sync merging, and screen layout.
+- Press **⌘U** to run the unit tests in `PingPongRetroTests/`. They use Swift Testing and cover match flow, scoring, timers, status messages, achievements, saved data from older versions, paddle collisions, replays, the Mirror AI, cloud-sync merging, and screen layout.
+- Run `swiftlint` in the project folder before committing. `.swiftlint.yml` limits it to the app and test sources; the project currently has no warnings.
 
 ## License
 

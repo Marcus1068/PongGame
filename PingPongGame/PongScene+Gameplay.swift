@@ -47,9 +47,14 @@ extension PongScene {
             let predictionWindow: CGFloat = ballVelocity.dx < 0 ? 0.22 : 0.08
             targetY = ball.position.y + ballVelocity.dy * predictionWindow
         case .mirror:
-            // Mirror the human player's offset from center for a less "tracking"
-            // feeling and a more stylistic opponent.
-            targetY = frame.midY - (playerPaddle.position.y - frame.midY)
+            // Copy the human paddle across the center line, then switch to the
+            // ball as it approaches so the computer can still return shots.
+            targetY = MirrorAI.targetY(
+                ball: ball.position,
+                ballVelocity: ballVelocity,
+                playerPaddleY: playerPaddle.position.y,
+                court: frame
+            )
         }
 
         // Reaction bias lets lower difficulties drift partway back toward center

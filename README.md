@@ -48,6 +48,7 @@ All app sources live in `PingPongGame/`; the Xcode project picks up new files in
 - `PongScene+EffectsAudio.swift` - particle effects, synthesized sound effects, and haptics
 - `PongScene+ReservedRegions.swift` - camera and fold avoidance
 - `PaddleCollision.swift` - swept ball-versus-paddle test, so fast balls cannot skip through a paddle
+- `MirrorAI.swift` - target for the "Mirror" computer style: copies the player, then follows the incoming ball
 
 **Interface (SwiftUI)**
 - `PongGameView.swift` - SpriteKit host view with score header, HUD, and overlays

@@ -15,8 +15,8 @@ struct FullScreenToggleRow: View {
     var body: some View {
         Toggle(isOn: $isFullScreen) {
             VStack(alignment: .leading, spacing: 4) {
-                Text("Full Screen")
-                Text("Play in a full-screen window.")
+                Text(.fullScreenTitle)
+                Text(.fullScreenDetail)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }

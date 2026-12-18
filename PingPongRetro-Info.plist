@@ -17,6 +17,8 @@
 			<string>DirectionalGamepad</string>
 		</dict>
 	</array>
+	<key>GCSupportsControllerUserInteraction</key>
+	<true/>
 	<key>GCSupportsMultipleMicroGamepads</key>
 	<true/>
 </dict>

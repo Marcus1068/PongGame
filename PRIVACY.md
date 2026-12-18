@@ -1,5 +1,7 @@
 # Privacy Policy for PingPong Retro
 
+**English** · [Deutsch](PRIVACY.de.md)
+
 _Effective December 18, 2026_
 
 PingPong Retro is a game for Mac, iPhone, iPad, and Apple TV. It does not collect, share, or sell any personal data.

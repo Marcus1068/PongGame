@@ -6,6 +6,9 @@
   <title>Support – PingPong Retro</title>
   <meta name="description" content="Help and answers for PingPong Retro on Mac, iPhone, iPad and Apple TV.">
   <meta name="theme-color" content="#07060f">
+  <link rel="alternate" hreflang="en" href="https://marcus1068.github.io/PongGame/support.html">
+  <link rel="alternate" hreflang="de" href="https://marcus1068.github.io/PongGame/de/support.html">
+  <link rel="alternate" hreflang="x-default" href="https://marcus1068.github.io/PongGame/support.html">
   <style>
     body {
       margin: 0; background: #07060f; color: #f4f2ff; line-height: 1.65;
@@ -13,7 +16,8 @@
     }
     main { max-width: 760px; margin: 0 auto; padding: 32px 24px 64px; }
     a { color: #3ee6ff; }
-    .back { display: inline-block; margin-bottom: 24px; text-decoration: none; color: #b9b4d6; }
+    .bar { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 24px; }
+    .back, .lang { text-decoration: none; color: #b9b4d6; }
     h1 {
       font-size: clamp(2rem, 5vw, 2.6rem); line-height: 1.15; margin: 0 0 8px;
       background: linear-gradient(90deg, #3ee6ff, #b05cff 55%, #ff4fb8);
@@ -38,7 +42,10 @@
 </head>
 <body>
   <main>
-    <a class="back" href="index.html">← PingPong Retro</a>
+    <div class="bar">
+      <a class="back" href="index.html">← PingPong Retro</a>
+      <a class="lang" href="de/support.html" hreflang="de" lang="de">Deutsch</a>
+    </div>
     <article>
       <h1>PingPong Retro Support</h1>
       <p>Found a bug, have an idea or a question? Open an issue on GitHub. Please mention your device, its system version and the app version, which is shown at the bottom of the About screen.</p>

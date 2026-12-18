@@ -1,12 +1,14 @@
 # PingPong Retro
 
+**English** · [Deutsch](README.de.md)
+
 A retro-styled arcade table tennis game built with SwiftUI, SpriteKit, and AVFoundation for **macOS**, **iPhone**, **iPad**, and **Apple TV**.
 
 **Website:** [marcus1068.github.io/PongGame](https://marcus1068.github.io/PongGame/) · **Privacy:** [PRIVACY.md](PRIVACY.md)
 
 ![PingPong Retro start screen](docs/images/start-screen.png)
 
-![PingPong Retro on Apple TV, with the 1 Player card in focus](docs/images/apple-tv.png)
+![PingPong Retro on Apple TV, with both paddles moved toward the net](docs/images/apple-tv.png)
 
 ## Features
 
@@ -108,7 +110,7 @@ All app sources live in `PingPongGame/`; the Xcode project picks up new files in
 
 **Outside the app**
 - `PingPongRetroTests/` - unit tests
-- `docs/` - the marketing website served by GitHub Pages, including the privacy policy page
+- `docs/` - the marketing website served by GitHub Pages, including the privacy policy page; the German pages are in `docs/de/`
 
 ## Persistence and iCloud Sync
 

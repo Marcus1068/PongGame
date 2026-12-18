@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PingPong Retro – Retro-Arcade-Tischtennis für Mac, iPhone, iPad und Apple TV</title>
+  <meta name="description" content="Neon-Arcade-Tischtennis für Mac, iPhone, iPad und Apple TV mit Power-ups, Wiederholungen, Erfolgen, Controller-Unterstützung und iCloud-Sync. Keine Werbung, kein Tracking.">
+  <meta property="og:title" content="PingPong Retro">
+  <meta property="og:description" content="Neon-Arcade-Tischtennis für Mac, iPhone, iPad und Apple TV. Keine Werbung, kein Tracking.">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:image" content="../images/start-screen.png">
+  <link rel="alternate" hreflang="en" href="https://marcus1068.github.io/PongGame/">
+  <link rel="alternate" hreflang="de" href="https://marcus1068.github.io/PongGame/de/">
+  <link rel="alternate" hreflang="x-default" href="https://marcus1068.github.io/PongGame/">
+  <meta name="theme-color" content="#07060f">
+  <style>
+    :root {
+      --bg: #07060f;
+      --card: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f4f2ff;
+      --muted: #b9b4d6;
+      --cyan: #3ee6ff;
+      --purple: #b05cff;
+      --pink: #ff4fb8;
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(1200px 600px at 15% -10%, rgba(62, 230, 255, 0.18), transparent 60%),
+        radial-gradient(1000px 600px at 90% 10%, rgba(176, 92, 255, 0.22), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--cyan); }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    header.top {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 0;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); text-decoration: none; }
+    .logo .ball {
+      width: 18px; height: 18px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff, var(--cyan));
+      box-shadow: 0 0 14px var(--cyan);
+    }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 20px; font-size: 0.95rem; }
+    nav a:hover { color: var(--text); }
+
+    .hero { text-align: center; padding: 56px 0 32px; }
+    .gradient {
+      background: linear-gradient(90deg, var(--cyan), var(--purple) 55%, var(--pink));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero h1 { font-size: clamp(2.6rem, 7vw, 4.6rem); line-height: 1.05; margin: 0 0 16px; letter-spacing: -0.02em; }
+    .hero p.lead { font-size: clamp(1.1rem, 2.4vw, 1.35rem); color: var(--muted); max-width: 680px; margin: 0 auto 28px; }
+    .platforms { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 28px; }
+    .chip {
+      padding: 6px 14px; border-radius: 999px; font-size: 0.9rem; white-space: nowrap;
+      background: var(--card); border: 1px solid var(--border); color: var(--text);
+    }
+    .cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 14px 26px; border-radius: 999px; font-weight: 600;
+      text-decoration: none; color: #fff;
+      background: linear-gradient(90deg, #13b8d6, var(--purple));
+      box-shadow: 0 8px 30px rgba(176, 92, 255, 0.35);
+    }
+    .btn.secondary { background: var(--card); border: 1px solid var(--border); box-shadow: none; }
+    .hero-shot {
+      margin: 48px auto 0; max-width: 1000px; border-radius: 28px; overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 60px rgba(62, 230, 255, 0.12);
+    }
+    .hero-shot img { display: block; width: 100%; height: auto; }
+
+    section { padding: 72px 0; }
+    section h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin: 0 0 12px; text-align: center; }
+    section p.sub { text-align: center; color: var(--muted); max-width: 640px; margin: 0 auto 40px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px;
+    }
+    .card .icon { font-size: 1.6rem; margin-bottom: 8px; }
+    .card h3 { margin: 0 0 6px; font-size: 1.1rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.97rem; }
+
+    .duo {
+      display: grid; grid-template-columns: 1.4fr 1fr; gap: 36px; align-items: center;
+      margin-bottom: 56px;
+    }
+    .duo img {
+      display: block; width: 100%; height: auto; border-radius: 28px; border: 1px solid var(--border);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55), 0 0 50px rgba(176, 92, 255, 0.14);
+    }
+    .duo h3 { font-size: 1.5rem; margin: 0 0 10px; }
+    .duo p { color: var(--muted); margin: 0 0 12px; }
+    .duo.flip { grid-template-columns: 1fr 1.4fr; }
+    .duo.flip img { order: 2; }
+    @media (max-width: 800px) { .duo, .duo.flip { grid-template-columns: 1fr; } .duo.flip img { order: 0; } }
+
+    .shots { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; }
+    .shots figure { margin: 0; text-align: center; }
+    .shots img {
+      width: 240px; height: auto; border-radius: 32px; border: 1px solid var(--border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+    .shots figcaption { color: var(--muted); margin-top: 12px; font-size: 0.95rem; }
+
+    .themes { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    .theme { border-radius: var(--radius); padding: 22px; border: 1px solid var(--border); min-height: 150px; }
+    .theme h3 { margin: 0 0 6px; font-size: 1.05rem; }
+    .theme p { margin: 0; font-size: 0.92rem; color: rgba(255, 255, 255, 0.78); }
+    .theme .paddles { display: flex; justify-content: space-between; margin-bottom: 18px; }
+    .theme .paddles span { width: 8px; height: 38px; border-radius: 4px; }
+    .t-synth { background: linear-gradient(135deg, rgba(62, 230, 255, 0.28), rgba(176, 92, 255, 0.32)); }
+    .t-synth .p1 { background: #b05cff; box-shadow: 0 0 12px #b05cff; } .t-synth .p2 { background: #3ee6ff; box-shadow: 0 0 12px #3ee6ff; }
+    .t-green { background: linear-gradient(135deg, #0f4a26, rgba(82, 219, 115, 0.25)); }
+    .t-green .p1, .t-green .p2 { background: #73ff94; box-shadow: 0 0 12px #73ff94; }
+    .t-amber { background: linear-gradient(135deg, #5c3310, rgba(242, 173, 71, 0.25)); }
+    .t-amber .p1, .t-amber .p2 { background: #ffb847; box-shadow: 0 0 12px #ffb847; }
+    .t-mono { background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(0, 0, 0, 0.3)); }
+    .t-mono .p1, .t-mono .p2 { background: #fff; }
+
+    .privacy {
+      text-align: center; background: var(--card); border: 1px solid var(--border);
+      border-radius: 28px; padding: 48px 28px;
+    }
+    .privacy ul { list-style: none; padding: 0; margin: 24px 0; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    footer { padding: 40px 0 56px; color: var(--muted); font-size: 0.9rem; text-align: center; }
+    footer a { color: var(--muted); }
+
+    @media (max-width: 640px) {
+      nav a:not(:last-child):not(.lang) { display: none; }
+      .shots img { width: 200px; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .logo .ball { animation: glow 2.4s ease-in-out infinite alternate; }
+      @keyframes glow { from { box-shadow: 0 0 6px var(--cyan); } to { box-shadow: 0 0 20px var(--cyan); } }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="logo" href="#"><span class="ball" aria-hidden="true"></span>PingPong Retro</a>
+      <nav aria-label="Hauptmenü">
+        <a href="#features">Funktionen</a>
+        <a href="#screens">Bildschirme</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Datenschutz</a>
+        <a class="lang" href="../" hreflang="en" lang="en">English</a>
+        <a href="https://github.com/Marcus1068/PongGame">GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="title">
+        <h1 id="title" class="gradient">PingPong Retro</h1>
+        <p class="lead">Arcade-Tischtennis im Neonlicht. Schnelle Ballwechsel, Power-ups, Sofort-Wiederholungen und ein Computergegner mit echtem Charakter.</p>
+        <div class="platforms">
+          <span class="chip">Mac</span>
+          <span class="chip">iPhone</span>
+          <span class="chip">iPad</span>
+          <span class="chip">Apple TV</span>
+          <span class="chip">Keine Werbung · Kein Tracking</span>
+        </div>
+        <div class="cta">
+          <a class="btn" href="https://github.com/Marcus1068/PongGame">Auf GitHub laden</a>
+          <a class="btn secondary" href="#features">Was drinsteckt</a>
+        </div>
+        <div class="hero-shot">
+          <img src="../images/start-screen.png" width="1400" height="643"
+               alt="Startbildschirm von PingPong Retro mit Titel, Matcheinstellungen und den Schaltflächen für 1 Spieler gegen den Computer oder 2 Spieler an einem Gerät">
+        </div>
+      </section>
+
+      <section id="features" aria-labelledby="features-title">
+        <h2 id="features-title">Alles, was ein Ballwechsel braucht</h2>
+        <p class="sub">Schnell gelernt und mit genug Tiefe, dass du immer noch ein Match spielen willst.</p>
+        <div class="grid">
+          <div class="card"><div class="icon" aria-hidden="true">🎮</div><h3>Allein oder zu zweit</h3><p>Spiel gegen den Computer oder überlass die andere Bildschirmhälfte einem Freund. Auf dem Mac teilen sich zwei Spieler die Tastatur, auf dem Apple TV nimmst du einen zweiten Controller.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true">🕹️</div><h3>Controller willkommen</h3><p>Spiel mit einem PlayStation- oder Xbox-Controller auf Apple TV, Mac, iPhone und iPad, auch in den Menüs. Sobald ein Controller verbunden ist, zeigt das Spiel an, welchen es erkannt hat.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true">🧠</div><h3>Gegner mit Stil</h3><p>Drei Schwierigkeitsgrade und vier Spielstile: Ausgewogen, Defensiv, Aggressiv und Spiegelnd, der deine Bewegungen nachahmt, bis der Ball zu ihm kommt.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true">⏱️</div><h3>Deine Regeln</h3><p>Spiel bis 3, 5, 7, 10, 15 oder 21 Punkte oder gegen die Uhr in Matches über 1, 3 oder 5 Minuten, mit Verlängerung, in der der nächste Punkt entscheidet. Mit freier Schlägerbewegung stürmst du auch ans Netz.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true">⚡</div><h3>Power-ups und Tempoboosts</h3><p>Schnapp dir in langen Ballwechseln Paddle-Boost, Langsamer Ball und Kurvenschuss. Mit Tempoboosts wird der Ball alle paar Treffer schneller.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true">🔁</div><h3>Sofort-Wiederholung</h3><p>Nicht gesehen, wie der Punkt gefallen ist? Sieh dir den letzten Punkt gleich noch einmal an. Genug gespielt? Beende das Match im Pausenbildschirm.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true">🏆</div><h3>Statistik und Erfolge</h3><p>Behalte Siege, längste Ballwechsel und letzte Matches im Blick, schalte sechs Erfolge frei und mach dank iCloud auf jedem deiner Geräte da weiter, wo du aufgehört hast.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true">🔊</div><h3>Arcade-Sound</h3><p>Jeder Piepton, jeder Abpraller und jede Siegesfanfare wird live erzeugt. Auf iPhone und iPad läuft der Sound zu deiner Musik und bleibt im Stummmodus still.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true">🌍</div><h3>Fünf Sprachen</h3><p>Deutsch, Englisch, Spanisch, Französisch und Italienisch.</p></div>
+        </div>
+      </section>
+
+      <section id="themes" aria-labelledby="themes-title">
+        <h2 id="themes-title">Vier Looks, ein klassisches Spielgefühl</h2>
+        <p class="sub">Mit einer einzigen Einstellung änderst du das ganze Spiel, von den Menüs bis zu den Schlägern.</p>
+        <div class="themes">
+          <div class="theme t-synth"><div class="paddles" aria-hidden="true"><span class="p1"></span><span class="p2"></span></div><h3>Synthwave</h3><p>Neonblau und Magenta mit hellen Arcade-Akzenten.</p></div>
+          <div class="theme t-green"><div class="paddles" aria-hidden="true"><span class="p1"></span><span class="p2"></span></div><h3>Retro-Grün-CRT</h3><p>Phosphorgrün und ein Leuchten wie auf alten Terminals.</p></div>
+          <div class="theme t-amber"><div class="paddles" aria-hidden="true"><span class="p1"></span><span class="p2"></span></div><h3>Bernsteinmonitor</h3><p>Warme Töne alter Monochrom-Bildschirme.</p></div>
+          <div class="theme t-mono"><div class="paddles" aria-hidden="true"><span class="p1"></span><span class="p2"></span></div><h3>Minimal Monochrom</h3><p>Klares Schwarz-Weiß mit wenig Leuchten.</p></div>
+        </div>
+      </section>
+
+      <section id="screens" aria-labelledby="screens-title">
+        <h2 id="screens-title">Für jeden Bildschirm gemacht</h2>
+        <p class="sub">Vom Fernseher im Wohnzimmer bis zum faltbaren Telefon: Die Schläger halten Abstand zur Kamera, und auf einem halb aufgeklappten iPhone mit zwei Bildschirmen wird der Falz zum Netz.</p>
+        <div class="duo">
+          <img src="../images/iphone-duo.png" width="1200" height="844" loading="lazy"
+               alt="PingPong Retro auf einem halb aufgeklappten iPhone Duo: Titel und Matcheinstellungen auf der linken Hälfte, die Schaltflächen für 1 und 2 Spieler auf der rechten Hälfte und nichts über dem Falz">
+          <div>
+            <h3>Der Falz ist das Netz</h3>
+            <p>Klapp ein iPhone Duo halb auf, und PingPong Retro macht den Falz zum Netz. Jeder Spieler bekommt eine Bildschirmhälfte, die Menüs teilen sich sauber auf beide Seiten auf, und nichts Wichtiges liegt auf der Knickstelle.</p>
+            <p>Auf allen anderen iPhones und iPads halten Schläger und Punktestand Abstand zur Kamera.</p>
+          </div>
+        </div>
+        <div class="duo flip">
+          <img src="../images/apple-tv.png" width="1600" height="900" loading="lazy"
+               alt="PingPong Retro auf dem Apple TV: ein Ballwechsel, bei dem beide Schläger Richtung Netz vorgerückt sind und der Ball gerade den cyanfarbenen Schläger des Spielers erreicht">
+          <div>
+            <h3>Ballwechsel auf dem großen Bildschirm mit Apple&nbsp;TV</h3>
+            <p>Wisch auf der Siri Remote nach oben und unten, um deinen Schläger zu bewegen, ganz wie auf einem Trackpad. Schalte die freie Schlägerbewegung ein und wisch auch nach links und rechts, um den Ball näher am Netz zu nehmen. Der Computer rückt ebenfalls vor. Play/Pause hält den Ballwechsel an, und Zurück bringt dich aus einem beendeten Match heraus.</p>
+            <p>Alles ist fürs Sofa gemacht: ein großer Punktestand oben, ein Neonleuchten um alles, was du auswählst, und Einstellungen, Statistik und Info als Vollbildseiten, durch die du mit der Fernbedienung oder einem Controller blätterst.</p>
+            <p>Nimm einen Controller für das klassische Gefühl: Stick oder Steuerkreuz bewegen den Schläger, und mit einem zweiten Controller spielt ein Freund mit.</p>
+          </div>
+        </div>
+        <div class="duo">
+          <img src="../images/apple-tv-settings.jpg" width="1600" height="900" loading="lazy"
+               alt="Einstellungen von PingPong Retro auf dem Apple TV: eine Vollbildliste, in der die Zeile für das Thema leuchtend ausgewählt ist, gefolgt von Endpunktzahl, Matchdauer und Rallye-Temposteigerungen">
+          <div>
+            <h3>Einstellungen für die Fernbedienung</h3>
+            <p>Auf dem Apple TV füllen die Einstellungen den Bildschirm als eine übersichtliche Liste. Mit oben und unten wählst du eine Einstellung, mit links und rechts änderst du sie, und mit Auswählen schaltest du sie ein oder aus.</p>
+            <p>Statistik und Info öffnen sich genauso, und Zurück bringt dich direkt wieder ins Spiel.</p>
+          </div>
+        </div>
+        <div class="shots">
+          <figure>
+            <img src="../images/settings.png" width="413" height="900" loading="lazy"
+                 alt="Einstellungen mit Thema, Zielpunktzahl, Matchdauer, Schwierigkeitsgrad und KI-Stil">
+            <figcaption>Jedes Match nach deinem Geschmack</figcaption>
+          </figure>
+          <figure>
+            <img src="../images/stats.png" width="413" height="900" loading="lazy"
+                 alt="Statistik mit gespielten Matches, Siegen, längstem Ballwechsel und angesehenen Wiederholungen">
+            <figcaption>Verfolge deinen Fortschritt</figcaption>
+          </figure>
+          <figure>
+            <img src="../images/about.png" width="413" height="900" loading="lazy"
+                 alt="Info-Bildschirm mit den Highlights des Spiels">
+            <figcaption>Gebaut mit SwiftUI und SpriteKit</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section aria-labelledby="privacy-title">
+        <div class="privacy">
+          <h2 id="privacy-title">Dein Spiel bleibt deins</h2>
+          <p class="sub" style="margin-bottom:0">Kein Konto, keine Werbung, keine Analyse. Einstellungen und Fortschritt liegen auf deinen Geräten und in deinem eigenen iCloud-Konto, sonst nirgends.</p>
+          <ul>
+            <li class="chip">Keine Datenerfassung</li>
+            <li class="chip">Kein Tracking</li>
+            <li class="chip">Keine Anmeldung</li>
+          </ul>
+          <a class="btn secondary" href="privacy.html">Zur Datenschutzerklärung</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 Marcus Deuß · Open Source unter der <a href="https://github.com/Marcus1068/PongGame/blob/main/LICENSE.md">Apache License 2.0</a> · <a href="support.html">Support</a> · <a href="privacy.html">Datenschutz</a> · <a href="../" hreflang="en" lang="en">English</a> · <a href="https://github.com/Marcus1068/PongGame">GitHub</a></p>
+      <p>Mac, iPhone, iPad, Apple TV und iCloud sind Marken von Apple Inc. PlayStation und DualSense sind Marken von Sony Interactive Entertainment Inc. Xbox ist eine Marke der Microsoft Corporation.</p>
+    </footer>
+  </div>
+</body>
+</html>

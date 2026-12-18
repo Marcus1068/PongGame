@@ -79,7 +79,8 @@ struct AboutView: View {
                 ChipFlowLayout {
                     InfoChip("SwiftUI", symbol: "swift")
                     InfoChip("SpriteKit", symbol: "sparkles")
-                    InfoChip("macOS + iOS", symbol: "laptopcomputer.and.iphone")
+                    // Platform names stay the same in every language.
+                    InfoChip(verbatim: "macOS + iOS + tvOS", symbol: "laptopcomputer.and.iphone")
                 }
             }
         }

@@ -8,6 +8,11 @@ import CoreGraphics
 /// Tunable gameplay constants shared by the SpriteKit scene and supporting UI.
 enum GameConfig {
     static let defaultBallRadius: CGFloat = 10
+    /// The Apple TV court is always 1920 × 1080 points and watched from the
+    /// couch, so its paddles cover about as much of the court height as on an
+    /// iPad (about 15 %), and the ball is larger so it's easy to follow.
+    static let televisionPaddleSize = CGSize(width: 26, height: 165)
+    static let televisionBallRadius: CGFloat = 14
     static let baseBallSpeed: CGFloat = 420
     /// Court width at which `baseBallSpeed` applies unscaled (a landscape iPhone).
     static let referenceCourtWidth: CGFloat = 852

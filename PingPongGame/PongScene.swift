@@ -81,7 +81,11 @@ final class PongScene: SKScene {
 
     let basePaddleWidth: CGFloat
     let basePaddleHeight: CGFloat
+    #if os(tvOS)
+    let ballRadius = GameConfig.televisionBallRadius
+    #else
     let ballRadius = GameConfig.defaultBallRadius
+    #endif
 
     // MARK: - Reserved Regions
 
@@ -126,6 +130,9 @@ final class PongScene: SKScene {
         #if os(iOS)
         self.basePaddleWidth = UIDevice.current.userInterfaceIdiom == .phone ? 26 : 20
         self.basePaddleHeight = UIDevice.current.userInterfaceIdiom == .pad ? 130 : 100
+        #elseif os(tvOS)
+        self.basePaddleWidth = GameConfig.televisionPaddleSize.width
+        self.basePaddleHeight = GameConfig.televisionPaddleSize.height
         #else
         self.basePaddleWidth = 20
         self.basePaddleHeight = 100

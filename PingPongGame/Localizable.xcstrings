@@ -180,6 +180,186 @@
         }
       }
     },
+    "aboutControlMenusTitle" : {
+      "comment" : "Apple TV About screen: row title for how the menus are used.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menüs"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menus"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menús"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menus"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menu"
+          }
+        }
+      }
+    },
+    "aboutControlMenusTV" : {
+      "comment" : "Apple TV About screen: how to use the menus with the remote or a controller.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auswählen zum Bestätigen, Zurück zum Schließen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select to choose, Back to close"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seleccionar para elegir, Atrás para cerrar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sélectionner pour choisir, Retour pour fermer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seleziona per scegliere, Indietro per chiudere"
+          }
+        }
+      }
+    },
+    "aboutControlMoveTV" : {
+      "comment" : "Apple TV About screen: how player 1 moves the paddle.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf der Fernbedienung wischen oder Stick bzw. Steuerkreuz am Controller"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Swipe on the remote, or a controller's stick or D-pad"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desliza en el mando o usa el joystick o la cruceta del controlador"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Balayez sur la télécommande ou utilisez le joystick ou la croix de la manette"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scorri sul telecomando o usa la levetta o la croce direzionale del controller"
+          }
+        }
+      }
+    },
+    "aboutControlPauseTV" : {
+      "comment" : "Apple TV About screen: which buttons pause a match.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Play/Pause oder Zurück, am Controller die Menü-Taste"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Play/Pause or Back, or Menu on a controller"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reproducir/Pausa o Atrás, o Menú en el controlador"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lecture/Pause ou Retour, ou Menu sur la manette"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Play/Pausa o Indietro, oppure Menu sul controller"
+          }
+        }
+      }
+    },
+    "aboutControlSecondPlayerTV" : {
+      "comment" : "Apple TV About screen: how player 2 joins a two-player match.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein zweiter Controller im Zwei-Spieler-Modus"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A second controller in two-player mode"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un segundo controlador en el modo de dos jugadores"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une deuxième manette en mode deux joueurs"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un secondo controller in modalità due giocatori"
+          }
+        }
+      }
+    },
     "controllerConnected" : {
       "comment" : "Message shown briefly when a game controller connects. The argument is the controller's name, such as \"DualSense Wireless Controller\".",
       "extractionState" : "manual",
@@ -632,6 +812,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Scopri di più, ricevi aiuto o leggi come vengono trattati i tuoi dati."
+          }
+        }
+      }
+    },
+    "aboutLinksDetailTV" : {
+      "comment" : "Apple TV About screen: text above the QR codes for the website, support and privacy pages, followed by the website address.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scanne einen Code mit der Kamera deines iPhone oder iPad, um die Seite zu öffnen, oder besuche:"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan a code with your iPhone or iPad camera to open the page, or visit:"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escanea un código con la cámara de tu iPhone o iPad para abrir la página, o visita:"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scannez un code avec l’appareil photo de votre iPhone ou iPad pour ouvrir la page, ou rendez-vous sur :"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inquadra un codice con la fotocamera di iPhone o iPad per aprire la pagina, oppure visita:"
           }
         }
       }

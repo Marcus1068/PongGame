@@ -13,6 +13,16 @@ struct AboutView: View {
 
     @State private var scrollPosition = ScrollPosition()
 
+    /// The TV is viewed from afar with larger type, so the page uses more of
+    /// its width there, as the TV settings list does.
+    #if os(tvOS)
+    private static let contentWidth: CGFloat = 1300
+    private static let featureIconWidth: CGFloat = 48
+    #else
+    private static let contentWidth: CGFloat = 760
+    private static let featureIconWidth: CGFloat = 24
+    #endif
+
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -29,11 +39,12 @@ struct AboutView: View {
                     technologyCard
                         .tvScrollStop()
                     AboutLinksSection()
+                        .tvScrollStop()
                     creditsCard
                         .tvScrollStop()
                 }
                 .padding(20)
-                .frame(maxWidth: 760, alignment: .leading)
+                .frame(maxWidth: Self.contentWidth, alignment: .leading)
                 .frame(maxWidth: .infinity)
             }
             .scrollPosition($scrollPosition)
@@ -151,6 +162,11 @@ struct AboutView: View {
                 controlRow(title: "Player 1", detail: "W / S or Arrow Keys")
                 controlRow(title: "Player 2", detail: "I / K in two-player mode")
                 controlRow(title: "Pause", detail: "Space")
+                #elseif os(tvOS)
+                controlRow(title: "Player 1", detail: .aboutControlMoveTV)
+                controlRow(title: "Player 2", detail: .aboutControlSecondPlayerTV)
+                controlRow(title: "Pause", detail: .aboutControlPauseTV)
+                controlRow(title: .aboutControlMenusTitle, detail: .aboutControlMenusTV)
                 #else
                 controlRow(title: "Player 1", detail: "Drag on the right side")
                 controlRow(title: "Player 2", detail: "Drag on the left side in two-player mode")
@@ -192,7 +208,7 @@ struct AboutView: View {
     ) -> some View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: symbol)
-                .frame(width: 24)
+                .frame(width: Self.featureIconWidth)
                 .foregroundStyle(.cyan)
             VStack(alignment: .leading, spacing: 4) {
                 Text(title)
@@ -204,12 +220,13 @@ struct AboutView: View {
         }
     }
 
-    private func controlRow(title: LocalizedStringKey, detail: LocalizedStringKey) -> some View {
+    private func controlRow(title: LocalizedStringResource, detail: LocalizedStringResource) -> some View {
         HStack {
             Text(title)
             Spacer()
             Text(detail)
                 .foregroundStyle(.secondary)
+                .multilineTextAlignment(.trailing)
         }
         .font(.subheadline)
     }

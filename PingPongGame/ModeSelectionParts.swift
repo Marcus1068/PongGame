@@ -19,24 +19,48 @@ struct ModeSelectionHeader: View {
                     LinearGradient(colors: [.cyan, .purple], startPoint: .leading, endPoint: .trailing)
                 )
 
-            HStack(spacing: 12) {
-                Text("Pick a mode and jump in")
-                    .font(.title3)
-                    .foregroundStyle(.white.opacity(0.72))
-
-                Button(action: onShowOptions) {
-                    Label("Settings", systemImage: "gearshape.fill")
-                        .font(.subheadline.weight(.semibold))
-                        .lineLimit(1)
-                        .fixedSize()
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 8)
-                        .background(.ultraThinMaterial, in: .capsule)
+            // Tagline and button share a line when it is wide enough;
+            // otherwise the button moves below so the tagline is not squeezed.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 12) {
+                    ModeSelectionTagline()
+                    SettingsCapsuleButton(action: onShowOptions)
                 }
-                .buttonStyle(.plain)
+                VStack(spacing: 10) {
+                    ModeSelectionTagline()
+                    SettingsCapsuleButton(action: onShowOptions)
+                }
             }
         }
+    }
+}
+
+/// The start screen's invitation line.
+struct ModeSelectionTagline: View {
+    var body: some View {
+        Text("Pick a mode and jump in")
+            .font(.title3)
+            .multilineTextAlignment(.center)
+            .foregroundStyle(.white.opacity(0.72))
+    }
+}
+
+/// Capsule button that opens the settings from the start screen.
+struct SettingsCapsuleButton: View {
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Label("Settings", systemImage: "gearshape.fill")
+                .font(.subheadline.weight(.semibold))
+                .lineLimit(1)
+                .fixedSize()
+                .foregroundStyle(.white)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 8)
+                .background(.ultraThinMaterial, in: .capsule)
+        }
+        .buttonStyle(.plain)
     }
 }
 
@@ -69,28 +93,45 @@ struct ModeCardRow: View {
     @Environment(\.screenReservations) private var reservations
 
     var body: some View {
-        HStack(spacing: max(20, reservations.foldWidth)) {
-            GameModeCard(
-                icon: "person.fill",
-                title: "1 Player",
-                subtitle: "vs Computer",
-                accentColors: [.cyan, .blue]
-            ) {
-                withAnimation(.easeIn(duration: 0.25)) {
-                    gameState.startMatch(mode: .onePlayer)
-                }
+        if reservations.fold != nil {
+            // Each card sits on its own half of a folded display.
+            HStack(spacing: reservations.foldWidth) { cards(.tall) }
+        } else {
+            // Side by side when both cards fit their titles, otherwise stacked
+            // in a compact style so no title gets cut off.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 20) { cards(.tall) }
+                VStack(spacing: 14) { cards(.compact) }
             }
+        }
+    }
 
-            GameModeCard(
-                icon: "person.2.fill",
-                title: "2 Players",
-                subtitle: "Local Multiplayer",
-                accentColors: [.purple, .pink]
-            ) {
-                withAnimation(.easeIn(duration: 0.25)) {
-                    gameState.startMatch(mode: .twoPlayers)
-                }
-            }
+    @ViewBuilder
+    private func cards(_ style: GameModeCard.Style) -> some View {
+        GameModeCard(
+            icon: "person.fill",
+            title: "1 Player",
+            subtitle: "vs Computer",
+            accentColors: [.cyan, .blue],
+            style: style
+        ) {
+            start(.onePlayer)
+        }
+
+        GameModeCard(
+            icon: "person.2.fill",
+            title: "2 Players",
+            subtitle: "Local Multiplayer",
+            accentColors: [.purple, .pink],
+            style: style
+        ) {
+            start(.twoPlayers)
+        }
+    }
+
+    private func start(_ mode: GameMode) {
+        withAnimation(.easeIn(duration: 0.25)) {
+            gameState.startMatch(mode: mode)
         }
     }
 }

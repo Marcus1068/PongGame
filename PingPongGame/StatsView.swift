@@ -85,10 +85,10 @@ struct StatsView: View {
             Text(hasHistory ? LocalizedStringResource.statsIntro : .statsIntroEmpty)
                 .foregroundStyle(.retroBodyText)
 
-            HStack(spacing: 10) {
-                tag(text: gameState.gameMode.title, symbol: "person.2.fill")
-                tag(text: gameState.matchDuration.title, symbol: "timer")
-                tag(text: gameState.aiStyle.title, symbol: "brain")
+            ChipFlowLayout {
+                InfoChip(verbatim: gameState.gameMode.title, symbol: "person.2.fill")
+                InfoChip(verbatim: gameState.matchDuration.title, symbol: "timer")
+                InfoChip(verbatim: gameState.aiStyle.title, symbol: "brain")
             }
         }
         .padding(20)
@@ -262,19 +262,6 @@ struct StatsView: View {
                 .font(.body.monospacedDigit())
                 .foregroundStyle(.secondary)
         }
-    }
-
-    private func tag(text: String, symbol: String) -> some View {
-        Label {
-            Text(text)
-        } icon: {
-            Image(systemName: symbol)
-        }
-        .font(.caption.weight(.medium))
-        .padding(.horizontal, 10)
-        .padding(.vertical, 6)
-        .background(.white.opacity(0.14), in: Capsule())
-        .foregroundStyle(.white)
     }
 
 }

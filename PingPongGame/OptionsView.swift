@@ -60,16 +60,16 @@ struct OptionsView: View {
             Text("Adjust visuals, rules, difficulty, power-ups, and audio without losing the retro dashboard feel.")
                 .foregroundStyle(.retroBodyText)
 
-            HStack(spacing: 10) {
-                tag(text: gameState.visualTheme.title, symbol: "paintpalette.fill")
-                tag(
-                    text: gameState.isSpeedBoostEnabled
+            ChipFlowLayout {
+                InfoChip(verbatim: gameState.visualTheme.title, symbol: "paintpalette.fill")
+                InfoChip(
+                    verbatim: gameState.isSpeedBoostEnabled
                         ? String(localized: "Boosts On")
                         : String(localized: "Boosts Off"),
                     symbol: "bolt"
                 )
-                tag(
-                    text: gameState.isSoundEnabled ? String(localized: "Sound On") : String(localized: "Muted"),
+                InfoChip(
+                    verbatim: gameState.isSoundEnabled ? String(localized: "Sound On") : String(localized: "Muted"),
                     symbol: "speaker.wave.2.fill"
                 )
             }
@@ -232,19 +232,6 @@ struct OptionsView: View {
                 .font(.headline)
             content()
         }
-    }
-
-    private func tag(text: String, symbol: String) -> some View {
-        Label {
-            Text(text)
-        } icon: {
-            Image(systemName: symbol)
-        }
-        .font(.caption.weight(.medium))
-        .padding(.horizontal, 10)
-        .padding(.vertical, 6)
-        .background(.white.opacity(0.14), in: Capsule())
-        .foregroundStyle(.white)
     }
 
 }

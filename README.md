@@ -60,6 +60,7 @@ All app sources live in `PingPongGame/`; the Xcode project picks up new files in
 - `LoadingScreenView.swift` - animated launch screen with a synthesized jingle
 - `ScreenReservations.swift` - reserved display regions shared with the SwiftUI layout
 - `RetroSheetStyle.swift`, `PressScaleButtonStyle.swift`, `FullScreenToggleRow.swift` - shared styling and the macOS full-screen setting
+- `InfoChip.swift`, `ChipFlowLayout.swift` - summary chips that move to the next line instead of breaking mid-word
 
 ## Persistence and iCloud Sync
 

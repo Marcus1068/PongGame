@@ -62,10 +62,10 @@ struct AboutView: View {
                     .font(.body)
                     .foregroundStyle(.retroBodyText)
 
-                HStack(spacing: 10) {
-                    tag(text: "SwiftUI", symbol: "swift")
-                    tag(text: "SpriteKit", symbol: "sparkles")
-                    tag(text: "macOS + iOS", symbol: "laptopcomputer.and.iphone")
+                ChipFlowLayout {
+                    InfoChip("SwiftUI", symbol: "swift")
+                    InfoChip("SpriteKit", symbol: "sparkles")
+                    InfoChip("macOS + iOS", symbol: "laptopcomputer.and.iphone")
                 }
             }
         }
@@ -179,28 +179,6 @@ struct AboutView: View {
                 .foregroundStyle(.secondary)
         }
         .font(.subheadline)
-    }
-
-    private func tag(text: LocalizedStringKey, symbol: String) -> some View {
-        Label(text, systemImage: symbol)
-            .font(.caption.weight(.medium))
-            .padding(.horizontal, 10)
-            .padding(.vertical, 6)
-            .background(.white.opacity(0.14), in: Capsule())
-            .foregroundStyle(.white)
-    }
-
-    private func tag(text: String, symbol: String) -> some View {
-        Label {
-            Text(text)
-        } icon: {
-            Image(systemName: symbol)
-        }
-        .font(.caption.weight(.medium))
-        .padding(.horizontal, 10)
-        .padding(.vertical, 6)
-        .background(.white.opacity(0.14), in: Capsule())
-        .foregroundStyle(.white)
     }
 
 }

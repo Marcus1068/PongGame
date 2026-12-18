@@ -14,6 +14,8 @@ struct WinnerCapsuleButtonStyle: PrimitiveButtonStyle {
         Button(action: configuration.trigger) {
             configuration.label
                 .font(.headline)
+                .lineLimit(1)
+                .fixedSize()
                 .foregroundStyle(foreground)
                 .padding(.horizontal, 26)
                 .padding(.vertical, 14)

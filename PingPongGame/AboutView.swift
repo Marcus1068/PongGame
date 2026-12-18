@@ -19,6 +19,7 @@ struct AboutView: View {
                     highlightsCard
                     controlsCard
                     technologyCard
+                    AboutLinksSection()
                     creditsCard
                 }
                 .padding(20)
@@ -70,11 +71,12 @@ struct AboutView: View {
             }
         }
         .padding(22)
+        .frame(maxWidth: .infinity, alignment: .leading)
         .background(RetroCardBackground(colors: [.cyan.opacity(0.34), .purple.opacity(0.28)]))
     }
 
     private var highlightsCard: some View {
-        infoSection(title: "Highlights") {
+        AboutInfoSection(title: "Highlights") {
             VStack(alignment: .leading, spacing: 12) {
                 featureRow(
                     title: "Flexible matches",
@@ -96,12 +98,22 @@ struct AboutView: View {
                     detail: "Track lifetime stats, unlock achievements, and build a local leaderboard history.",
                     symbol: "chart.bar.fill"
                 )
+                featureRow(
+                    title: .aboutSyncTitle,
+                    detail: .aboutSyncDetail,
+                    symbol: "icloud.fill"
+                )
+                featureRow(
+                    title: .aboutLanguagesTitle,
+                    detail: .aboutLanguagesDetail,
+                    symbol: "globe"
+                )
             }
         }
     }
 
     private var controlsCard: some View {
-        infoSection(title: "Controls") {
+        AboutInfoSection(title: "Controls") {
             VStack(alignment: .leading, spacing: 10) {
                 // The sheet mirrors the active platform so players see the
                 // control scheme that actually applies on this device.
@@ -119,7 +131,7 @@ struct AboutView: View {
     }
 
     private var technologyCard: some View {
-        infoSection(title: "Technology") {
+        AboutInfoSection(title: "Technology") {
             VStack(alignment: .leading, spacing: 10) {
                 Text("Built with SwiftUI, SpriteKit, Observation, and AVFoundation.")
                 Text(.aboutStorageNote)
@@ -130,33 +142,24 @@ struct AboutView: View {
     }
 
     private var creditsCard: some View {
-        infoSection(title: "Credits") {
+        AboutInfoSection(title: "Credits") {
             VStack(alignment: .leading, spacing: 6) {
                 Text("© 2026 Marcus Deuß")
                 Text(.licenseNotice)
+                    .foregroundStyle(.secondary)
+                Text(.aboutVersion(AppVersion.marketing, AppVersion.build))
                     .foregroundStyle(.secondary)
             }
             .font(.subheadline)
         }
     }
 
-    /// Reusable builder helpers below give each informational section the same
-    /// card framing while allowing the content rows to stay lightweight.
-    private func infoSection<Content: View>(
-        title: LocalizedStringKey,
-        @ViewBuilder content: () -> Content
+    /// Small row helpers keep the section contents compact.
+    private func featureRow(
+        title: LocalizedStringResource,
+        detail: LocalizedStringResource,
+        symbol: String
     ) -> some View {
-        VStack(alignment: .leading, spacing: 14) {
-            Text(title)
-                .font(.title3.bold())
-                .foregroundStyle(.white)
-            content()
-        }
-        .padding(18)
-        .background(RetroCardBackground(colors: [.white.opacity(0.1), .black.opacity(0.18)]))
-    }
-
-    private func featureRow(title: LocalizedStringKey, detail: LocalizedStringResource, symbol: String) -> some View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: symbol)
                 .frame(width: 24)
@@ -180,7 +183,6 @@ struct AboutView: View {
         }
         .font(.subheadline)
     }
-
 }
 
 #Preview {

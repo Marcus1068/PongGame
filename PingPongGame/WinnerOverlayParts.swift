@@ -10,8 +10,6 @@ struct WinnerHeadline: View {
     let winner: WinnerSide
     var gameState: GameState
 
-    @ScaledMetric private var winnerFontSize: CGFloat = 56
-
     var body: some View {
         VStack(spacing: 24) {
             Image(systemName: "trophy.fill")
@@ -25,16 +23,10 @@ struct WinnerHeadline: View {
                 )
                 .accessibilityHidden(true)
 
-            Text(String(localized: "\(gameState.gameMode.displayName(for: winner)) Wins!"))
-                .font(.system(size: winnerFontSize, weight: .bold, design: .rounded))
-                .multilineTextAlignment(.center)
-                .foregroundStyle(
-                    LinearGradient(
-                        colors: winner == .playerOne ? [.cyan, .blue] : [.purple, .pink],
-                        startPoint: .leading,
-                        endPoint: .trailing
-                    )
-                )
+            WinnerHeadlineText(
+                text: String(localized: "\(gameState.gameMode.displayName(for: winner)) Wins!"),
+                colors: winner == .playerOne ? [.cyan, .blue] : [.purple, .pink]
+            )
         }
     }
 }
@@ -45,38 +37,23 @@ struct WinnerActions: View {
     let onReplay: () -> Void
     let onShowStats: () -> Void
 
-    /// Longest rally and speed boosts of the finished match.
-    private var matchHighlights: String {
-        let stats = gameState.currentMatchStats
-        return String(localized: "Longest Rally: \(stats.longestRally)   •   Boosts: \(stats.speedBoostsTriggered)")
-    }
-
     var body: some View {
         VStack(spacing: 24) {
             VStack(spacing: 8) {
                 Text(String(localized: "Final Score: \(gameState.playerScore) - \(gameState.opponentScore)"))
                     .font(.title2)
                     .foregroundStyle(.white.opacity(0.95))
-                Text(matchHighlights)
-                    .font(.headline)
-                    .foregroundStyle(.white.opacity(0.72))
+                WinnerMatchHighlights(stats: gameState.currentMatchStats)
             }
 
-            HStack(spacing: 12) {
-                Button("Play Again") {
-                    withAnimation {
-                        gameState.resetToMenu()
-                    }
+            // Side by side when both buttons fit, otherwise one above the other.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 12) {
+                    WinnerMainButtons(gameState: gameState, onShowStats: onShowStats)
                 }
-                .buttonStyle(WinnerCapsuleButtonStyle(colors: [.cyan, .purple], foreground: .white))
-
-                Button("Stats", action: onShowStats)
-                    .buttonStyle(
-                        WinnerCapsuleButtonStyle(
-                            colors: [.white.opacity(0.16), .white.opacity(0.08)],
-                            foreground: .white
-                        )
-                    )
+                VStack(spacing: 12) {
+                    WinnerMainButtons(gameState: gameState, onShowStats: onShowStats)
+                }
             }
 
             if gameState.canReplayLastPoint {
@@ -121,4 +98,18 @@ struct WinnerContent: View {
             }
         }
     }
+}
+
+#Preview("Narrow columns", traits: .landscapeLeft) {
+    // About the width of one half of a folded dual-screen iPhone per column.
+    WinnerContent(
+        winner: .playerTwo,
+        gameState: GameState(),
+        arrangement: .sideBySide,
+        onReplay: { },
+        onShowStats: { }
+    )
+    .frame(width: 640)
+    .frame(maxWidth: .infinity, maxHeight: .infinity)
+    .background(.black)
 }

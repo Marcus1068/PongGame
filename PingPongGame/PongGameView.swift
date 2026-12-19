@@ -65,11 +65,11 @@ struct PongGameView: View {
                     onShowAbout: onShowAbout,
                     onShowOptions: onShowOptions
                 )
-                #if os(tvOS)
-                // Above the pause screen's dimmed backdrop: tvOS doesn't move
-                // focus to buttons that another view covers.
-                .zIndex(1)
-                #endif
+                // Above the pause screen's dimmed backdrop, which resumes play
+                // when tapped and would otherwise catch taps meant for the
+                // toolbar; tvOS also doesn't move focus to buttons another
+                // view covers.
+                .zIndex(Self.hudLayer(for: gameState.gamePhase))
             }
 
             if case let .winner(winner) = gameState.gamePhase {
@@ -96,6 +96,13 @@ struct PongGameView: View {
         .onExitCommand(perform: TVRemoteCommands.exitAction(for: gameState))
         .onPlayPauseCommand(perform: TVRemoteCommands.playPauseAction(for: gameState))
         #endif
+    }
+
+    /// The toolbar's layer: above the pause screen while paused, and in its
+    /// usual place below the other overlays otherwise, so the winner screen
+    /// still covers it.
+    static func hudLayer(for phase: GamePhase) -> Double {
+        phase == .paused ? 1 : 0
     }
 
     /// On Apple TV the toolbar would compete with the court for focus, so it

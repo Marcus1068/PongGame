@@ -6,9 +6,9 @@ Ein Arcade-Tischtennisspiel im Retro-Stil, gebaut mit SwiftUI, SpriteKit und AVF
 
 **Website:** [marcus1068.github.io/PongGame/de](https://marcus1068.github.io/PongGame/de/) · **Datenschutz:** [PRIVACY.de.md](PRIVACY.de.md)
 
-![Startbildschirm von PingPong Retro](docs/images/start-screen.png)
+![Startbildschirm von PingPong Retro](docs/images/de/start-screen.png)
 
-![PingPong Retro auf dem Apple TV, beide Schläger Richtung Netz vorgerückt](docs/images/apple-tv.png)
+![PingPong Retro auf dem Apple TV, beide Schläger Richtung Netz vorgerückt](docs/images/de/apple-tv.png)
 
 ## Funktionen
 

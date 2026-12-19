@@ -1363,7 +1363,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Retro-Arcade-Tischtennis, entwickelt mit SwiftUI, SpriteKit, Replay-Highlights, Power-ups und langfristigem Fortschritt."
+            "value" : "Arcade-Tischtennis im Retro-Look mit Replay-Highlights, Power-ups und langfristigem Fortschritt."
           }
         },
         "en" : {
@@ -2426,7 +2426,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schwierigkeitsgrad"
+            "value" : "Schwierigkeit"
           }
         },
         "es" : {
@@ -3289,7 +3289,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Längster Ballwechsel"
+            "value" : "Längste Rallye"
           }
         },
         "es" : {
@@ -4330,7 +4330,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Angesehene Wiederholungen"
+            "value" : "Angesehene Replays"
           }
         },
         "es" : {

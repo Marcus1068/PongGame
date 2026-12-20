@@ -22,6 +22,11 @@ struct LoadingScreenView: View {
 
     var body: some View {
         ZStack {
+            // The gradient's middle stops are translucent, so an opaque base
+            // keeps the light-mode window background from showing through.
+            Color.black
+                .ignoresSafeArea()
+
             LinearGradient(
                 colors: [.black, .purple.opacity(0.3), .cyan.opacity(0.3), .black],
                 startPoint: .topLeading,
@@ -82,10 +87,10 @@ struct LoadingScreenView: View {
                 VStack(spacing: 8) {
                     Text("© 2026 Marcus Deuß")
                         .font(.subheadline)
-                        .foregroundStyle(.white.opacity(0.7))
+                        .foregroundStyle(.white.opacity(0.85))
                     Text(.licenseNotice)
                         .font(.caption)
-                        .foregroundStyle(.white.opacity(0.5))
+                        .foregroundStyle(.white.opacity(0.7))
                 }
                 .padding(.bottom, 40)
             }

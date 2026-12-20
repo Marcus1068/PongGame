@@ -9,7 +9,7 @@ import SpriteKit
 extension PongScene {
     /// The court's current layout across its width.
     var paddleZone: PaddleZone {
-        PaddleZone(court: frame, edgeInset: appliedPaddleInset, paddleWidth: basePaddleWidth, fold: appliedFoldRange)
+        PaddleZone(court: frame, edgeInsets: appliedPaddleInsets, paddleWidth: basePaddleWidth, fold: appliedFoldRange)
     }
 
     /// The x positions `side`'s paddle may use right now.

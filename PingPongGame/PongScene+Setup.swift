@@ -77,15 +77,15 @@ extension PongScene {
 
     /// Creates and positions both paddles using the current edge inset rules.
     func setupPaddles() {
-        let paddleInset = paddleEdgeInset
-        appliedPaddleInset = paddleInset
+        let paddleInsets = paddleEdgeInsets
+        appliedPaddleInsets = paddleInsets
 
         playerPaddle = makePaddle(color: currentVisualTheme.scenePlayerColor, height: playerPaddleHeight)
-        playerPaddle.position = CGPoint(x: frame.maxX - paddleInset, y: frame.midY)
+        playerPaddle.position = CGPoint(x: frame.maxX - paddleInsets.right, y: frame.midY)
         addChild(playerPaddle)
 
         opponentPaddle = makePaddle(color: currentVisualTheme.sceneOpponentColor, height: opponentPaddleHeight)
-        opponentPaddle.position = CGPoint(x: frame.minX + paddleInset, y: frame.midY)
+        opponentPaddle.position = CGPoint(x: frame.minX + paddleInsets.left, y: frame.midY)
         addChild(opponentPaddle)
         recordPaddlePositions()
     }
@@ -220,30 +220,32 @@ extension PongScene {
         }
     }
 
-    /// Returns how far each paddle should sit from the side wall on the current
+    /// Returns how far each paddle should sit from its side wall on the current
     /// device, accounting for iPhone landscape safe areas when needed.
-    var paddleEdgeInset: CGFloat {
+    var paddleEdgeInsets: PaddleEdgeInsets {
         #if os(iOS)
         if UIDevice.current.userInterfaceIdiom == .phone {
-            let safeAreaInsets = view?.safeAreaInsets ?? .zero
-            // Cameras reported as reserved regions can reach further in than the safe area.
-            let horizontalSafeAreaInset = max(safeAreaInsets.left, safeAreaInsets.right, sideOcclusionInset)
-
             if frame.width > frame.height {
-                // On landscape phones, keep paddles clear of the notch / Dynamic
-                // Island and rounded corners instead of hugging the literal edge.
-                let safeAreaDrivenInset = horizontalSafeAreaInset
-                    + basePaddleWidth / 2
-                    + GameConfig.phoneSafeAreaPaddlePadding
-                return max(GameConfig.compactPhonePaddleEdgeInset, safeAreaDrivenInset)
+                // On landscape phones, keep each paddle clear of the notch,
+                // Dynamic Island, camera and rounded corners on its own side.
+                // Cameras reported as reserved regions can reach further in
+                // than the safe area. A closed dual-screen iPhone has its
+                // camera in one corner, so only that side moves in.
+                let safeAreaInsets = view?.safeAreaInsets ?? .zero
+                let occlusion = sideOcclusionWidths
+                return .landscapePhone(
+                    leftObstruction: max(safeAreaInsets.left, occlusion.left),
+                    rightObstruction: max(safeAreaInsets.right, occlusion.right),
+                    paddleWidth: basePaddleWidth
+                )
             }
 
             if frame.width <= 430 {
-                return GameConfig.compactPhonePaddleEdgeInset
+                return .uniform(GameConfig.compactPhonePaddleEdgeInset)
             }
         }
         #endif
-        return GameConfig.defaultPaddleEdgeInset
+        return .uniform(GameConfig.defaultPaddleEdgeInset)
     }
 
     /// Re-centers an existing power-up on resize while preserving its vertical position.

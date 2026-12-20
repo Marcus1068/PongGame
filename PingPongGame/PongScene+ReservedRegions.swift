@@ -39,21 +39,25 @@ extension PongScene {
         return nil
     }
 
-    /// Width of the side area occupied by cameras or the Dynamic Island, as
-    /// seen by the larger of the two side edges. Zero when no region is active.
-    var sideOcclusionInset: CGFloat {
+    /// Width of the area occupied by cameras or the Dynamic Island at the
+    /// left and at the right edge. A region counts for the side whose half of
+    /// the screen holds its center. Zero for a side without an active region.
+    var sideOcclusionWidths: (left: CGFloat, right: CGFloat) {
         #if os(iOS)
         if #available(iOS 27.1, *), let view {
             let width = view.bounds.width
-            return view.reservedRegions(kind: .occlusion)
-                .filter(\.isActive)
-                .map { region in
-                    region.frame.midX < width / 2 ? region.frame.maxX : width - region.frame.minX
+            var widths: (left: CGFloat, right: CGFloat) = (0, 0)
+            for region in view.reservedRegions(kind: .occlusion) where region.isActive {
+                if region.frame.midX < width / 2 {
+                    widths.left = max(widths.left, region.frame.maxX)
+                } else {
+                    widths.right = max(widths.right, width - region.frame.minX)
                 }
-                .max() ?? 0
+            }
+            return widths
         }
         #endif
-        return 0
+        return (0, 0)
     }
 
     /// Moves `x` out of the fold, if it falls inside, to the nearer side.
@@ -83,11 +87,11 @@ extension PongScene {
         guard currentTime - lastReservedRegionCheck >= Self.reservedRegionRefreshInterval else { return }
         lastReservedRegionCheck = currentTime
 
-        let inset = paddleEdgeInset
-        if inset != appliedPaddleInset {
-            appliedPaddleInset = inset
-            playerPaddle.position.x = frame.maxX - inset
-            opponentPaddle.position.x = frame.minX + inset
+        let insets = paddleEdgeInsets
+        if insets != appliedPaddleInsets {
+            appliedPaddleInsets = insets
+            playerPaddle.position.x = frame.maxX - insets.right
+            opponentPaddle.position.x = frame.minX + insets.left
             recordPaddlePositions()
         }
 

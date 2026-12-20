@@ -90,7 +90,7 @@ final class PongScene: SKScene {
     // MARK: - Reserved Regions
 
     var lastReservedRegionCheck: TimeInterval = 0
-    var appliedPaddleInset: CGFloat = 0
+    var appliedPaddleInsets = PaddleEdgeInsets.uniform(0)
     var appliedFoldRange: ClosedRange<CGFloat>?
     /// Court speed factor the current ball velocity was computed with.
     var appliedSpeedScale: CGFloat = 1
@@ -195,10 +195,10 @@ final class PongScene: SKScene {
         }
         appliedSpeedScale = newSpeedScale
 
-        appliedPaddleInset = paddleEdgeInset
+        appliedPaddleInsets = paddleEdgeInsets
         appliedFoldRange = activeFoldRange
-        playerPaddle.position.x = frame.maxX - appliedPaddleInset
-        opponentPaddle.position.x = frame.minX + appliedPaddleInset
+        playerPaddle.position.x = frame.maxX - appliedPaddleInsets.right
+        opponentPaddle.position.x = frame.minX + appliedPaddleInsets.left
         updateCenterLineVisibility()
         clampPaddlesToBounds()
         recordPaddlePositions()

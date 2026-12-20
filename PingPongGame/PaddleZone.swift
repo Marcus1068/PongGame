@@ -15,8 +15,8 @@ struct PaddleZone {
 
     /// The scene frame.
     let court: CGRect
-    /// Distance from the side wall to a paddle's baseline.
-    let edgeInset: CGFloat
+    /// Distance from each side wall to the paddle's baseline on that side.
+    let edgeInsets: PaddleEdgeInsets
     /// The paddle's width, so its front face keeps the gap.
     let paddleWidth: CGFloat
     /// The fold's horizontal span, or `nil` on a flat display.
@@ -41,6 +41,6 @@ struct PaddleZone {
 
     /// The paddle's resting x position next to its side wall.
     func baseline(for side: WinnerSide) -> CGFloat {
-        side == .playerOne ? court.maxX - edgeInset : court.minX + edgeInset
+        side == .playerOne ? court.maxX - edgeInsets.right : court.minX + edgeInsets.left
     }
 }

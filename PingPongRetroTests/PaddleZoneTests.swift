@@ -17,7 +17,7 @@ struct PaddleZoneTests {
         edgeInset: CGFloat = 40,
         allowsAdvance: Bool = true
     ) -> ClosedRange<CGFloat> {
-        PaddleZone(court: court, edgeInset: edgeInset, paddleWidth: 20, fold: fold)
+        PaddleZone(court: court, edgeInsets: .uniform(edgeInset), paddleWidth: 20, fold: fold)
             .range(for: side, allowsAdvance: allowsAdvance)
     }
 
@@ -48,8 +48,18 @@ struct PaddleZoneTests {
     }
 
     @Test func baselineSitsAtTheEdgeInset() {
-        let zone = PaddleZone(court: court, edgeInset: 40, paddleWidth: 20, fold: nil)
+        let zone = PaddleZone(court: court, edgeInsets: .uniform(40), paddleWidth: 20, fold: nil)
         #expect(zone.baseline(for: .playerOne) == 960)
         #expect(zone.baseline(for: .playerTwo) == 40)
+    }
+
+    @Test func eachSideUsesItsOwnInset() {
+        // A camera on the right only moves the right paddle in.
+        let insets = PaddleEdgeInsets(left: 56, right: 113)
+        let zone = PaddleZone(court: court, edgeInsets: insets, paddleWidth: 20, fold: nil)
+        #expect(zone.baseline(for: .playerOne) == 887)
+        #expect(zone.baseline(for: .playerTwo) == 56)
+        #expect(zone.range(for: .playerOne, allowsAdvance: true) == 630...887)
+        #expect(zone.range(for: .playerTwo, allowsAdvance: true) == 56...370)
     }
 }

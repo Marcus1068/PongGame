@@ -55,6 +55,9 @@ struct ModeSelectionTagline: View {
         Text("Pick a mode and jump in")
             .font(.title3)
             .multilineTextAlignment(.center)
+            // Wrap onto a second line instead of being cut off when the
+            // column is narrow, as on the outer display of a dual-screen iPhone.
+            .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(.white.opacity(0.72))
     }
 }
@@ -81,19 +84,23 @@ struct MatchRulesSummary: View {
     var gameState: GameState
 
     var body: some View {
-        VStack(spacing: 10) {
-            Label(String(localized: "First to \(gameState.maxScore)"), systemImage: "target")
-            Label(gameState.matchDuration.title, systemImage: "timer")
-            Label(String(localized: "AI: \(gameState.aiStyle.title)"), systemImage: "brain")
-            Label(
-                gameState.isSpeedBoostEnabled
+        // Flush rows on the same glass panel as the mode cards.
+        VStack(alignment: .leading, spacing: 6) {
+            MatchRuleRow(text: String(localized: "First to \(gameState.maxScore)"), systemImage: "target")
+            MatchRuleRow(text: gameState.matchDuration.title, systemImage: "timer")
+            MatchRuleRow(text: String(localized: "AI: \(gameState.aiStyle.title)"), systemImage: "brain")
+            MatchRuleRow(
+                text: gameState.isSpeedBoostEnabled
                     ? String(localized: "Speed boosts enabled")
                     : String(localized: "Speed boosts disabled"),
                 systemImage: "bolt"
             )
         }
         .font(.subheadline)
-        .foregroundStyle(.white.opacity(0.75))
+        .fixedSize()
+        .padding(.horizontal, 16)
+        .padding(.vertical, 10)
+        .background(GameModeCardBackground(accentColors: [.cyan, .purple], cornerRadius: 16))
     }
 }
 

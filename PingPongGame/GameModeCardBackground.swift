@@ -26,6 +26,8 @@ import SwiftUI
 /// Rounded glass panel with an accent-colored border.
 struct GameModeCardBackground: View {
     let accentColors: [Color]
+    /// Corner radius of the panel; the Settings button uses a smaller one.
+    var cornerRadius: CGFloat = 20
 
     @Environment(\.isFocused) private var isFocused
     @Environment(\.isGamepadHighlighted) private var isGamepadHighlighted
@@ -41,10 +43,10 @@ struct GameModeCardBackground: View {
     }
 
     var body: some View {
-        RoundedRectangle(cornerRadius: 20)
+        RoundedRectangle(cornerRadius: cornerRadius)
             .fill(.ultraThinMaterial)
             .overlay {
-                RoundedRectangle(cornerRadius: 20)
+                RoundedRectangle(cornerRadius: cornerRadius)
                     .stroke(
                         LinearGradient(colors: accentColors.map { $0.opacity(isHighlighted ? 1 : 0.6) },
                                        startPoint: .topLeading, endPoint: .bottomTrailing),

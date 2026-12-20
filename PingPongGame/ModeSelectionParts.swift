@@ -32,11 +32,11 @@ struct ModeSelectionHeader: View {
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: Self.buttonGap) {
                     ModeSelectionTagline()
-                    SettingsCapsuleButton(action: onShowOptions)
+                    SettingsCardButton(action: onShowOptions)
                 }
                 VStack(spacing: 10) {
                     ModeSelectionTagline()
-                    SettingsCapsuleButton(action: onShowOptions)
+                    SettingsCardButton(action: onShowOptions)
                 }
             }
         }
@@ -59,21 +59,19 @@ struct ModeSelectionTagline: View {
     }
 }
 
-/// Capsule button that opens the settings from the start screen.
-struct SettingsCapsuleButton: View {
+/// Small card button that opens the settings from the start screen.
+struct SettingsCardButton: View {
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
-            SettingsCapsuleLabel()
+            SettingsCardLabel()
         }
-        #if os(tvOS)
-        // A custom style keeps tvOS from covering the label with its platter.
+        // Presses like the mode cards; on Apple TV the custom style also
+        // keeps the system platter from covering the label.
         .buttonStyle(PressScaleButtonStyle())
-        #else
-        .buttonStyle(.plain)
-        #endif
-        .gamepadTarget(StartScreenTarget.settings, ring: .capsule)
+        // The card lights up on its own when the controller selects it.
+        .gamepadTarget(StartScreenTarget.settings)
     }
 }
 

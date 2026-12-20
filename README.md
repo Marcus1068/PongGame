@@ -94,7 +94,7 @@ All app sources live in `PingPongGame/`; the Xcode project picks up new files in
 - `TVRemoteCommands.swift` - what Back and Play/Pause do on each screen of the Apple TV app
 - `TVOptionsView.swift`, `TVOptionsRow.swift`, `TVOptionsRowLabel.swift`, `TVOptionsRowButtonStyle.swift`, `OptionsGamepadItem+Display.swift` - the full-screen settings list on Apple TV
 - `TVScrollStop.swift`, `TVScreenTitle.swift` - focusable cards that let Stats and About scroll on Apple TV, and their page titles
-- `SettingsCapsuleLabel.swift`, `HUDButtonLabel.swift` - the Settings and toolbar buttons, with a neon focus ring on Apple TV
+- `SettingsCardLabel.swift`, `HUDButtonLabel.swift` - the Settings and toolbar buttons, with a neon focus ring on Apple TV
 
 **Controller menus and notices**
 - `GamepadMenuInput.swift`, `GamepadMenuReader.swift`, `GamepadMenuCommand.swift`, `GamepadMenuEvent.swift` - read the controller on the Mac, iPhone, and iPad and turn it into menu commands with key repeat

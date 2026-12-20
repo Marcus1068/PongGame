@@ -55,9 +55,7 @@ struct OptionsView: View {
             .background(RetroSheetBackground())
             .navigationTitle("Settings")
             .toolbar {
-                ToolbarItem(placement: .primaryAction) {
-                    Button("Done", action: onDismiss)
-                }
+                SheetDoneToolbarItem(onDismiss: onDismiss)
             }
         }
         .preferredColorScheme(.dark)

@@ -82,9 +82,7 @@ struct StatsView: View {
             .background(RetroSheetBackground())
             .navigationTitle("Stats & Progress")
             .toolbar {
-                ToolbarItem(placement: .primaryAction) {
-                    Button("Done", action: onDismiss)
-                }
+                SheetDoneToolbarItem(onDismiss: onDismiss)
             }
             #if os(tvOS)
             // The bar's title would stay put while the page scrolls under it;

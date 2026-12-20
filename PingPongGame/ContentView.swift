@@ -33,12 +33,6 @@ struct ContentView: View {
                     onShowStats: { present(sheet: .stats) }
                 )
                 .transition(.opacity)
-
-                if gameState.gamePhase == .modeSelection {
-                    // Keep the mode picker above the initialized game scene so the
-                    // background visuals are already visible while choosing a match.
-                    ModeSelectionOverlay(gameState: gameState, onShowOptions: { present(sheet: .options) })
-                }
             }
         }
         // Tell the player which controller was recognized. An open sheet

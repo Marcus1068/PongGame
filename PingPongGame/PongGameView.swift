@@ -57,6 +57,12 @@ struct PongGameView: View {
             }
             .padding(.bottom)
 
+            if gameState.gamePhase == .modeSelection {
+                // The start screen sits on the running scene, so the court is
+                // already visible behind it while the player picks a mode.
+                ModeSelectionOverlay(gameState: gameState, onShowOptions: onShowOptions)
+            }
+
             if showsHUD {
                 GameHUDView(
                     gameState: gameState,
@@ -65,10 +71,9 @@ struct PongGameView: View {
                     onShowAbout: onShowAbout,
                     onShowOptions: onShowOptions
                 )
-                // Above the pause screen's dimmed backdrop, which resumes play
-                // when tapped and would otherwise catch taps meant for the
-                // toolbar; tvOS also doesn't move focus to buttons another
-                // view covers.
+                // Above the start and pause screens' dimmed backdrops, which
+                // would otherwise catch taps meant for the toolbar; tvOS also
+                // doesn't move focus to buttons another view covers.
                 .zIndex(Self.hudLayer(for: gameState.gamePhase))
             }
 
@@ -98,11 +103,14 @@ struct PongGameView: View {
         #endif
     }
 
-    /// The toolbar's layer: above the pause screen while paused, and in its
-    /// usual place below the other overlays otherwise, so the winner screen
-    /// still covers it.
+    /// The toolbar's layer: above the start and pause screens, whose buttons
+    /// it stays usable with, and in its usual place below the other overlays
+    /// otherwise, so the winner screen still covers it.
     static func hudLayer(for phase: GamePhase) -> Double {
-        phase == .paused ? 1 : 0
+        switch phase {
+        case .modeSelection, .paused: 1
+        default: 0
+        }
     }
 
     /// On Apple TV the toolbar would compete with the court for focus, so it

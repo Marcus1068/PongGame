@@ -98,6 +98,7 @@ Die fertigen Screenshots liegen in [screenshots/](screenshots/), ein Ordner pro 
 | Ordner | Pixel | Platz in App Store Connect |
 |---|---|---|
 | `apple-tv` | 1920 × 1080 | Apple TV |
+| `mac` | 2880 × 1800 | Mac |
 | `iphone-6.9` | 2868 × 1320 | iPhone-Display 6,9" |
 | `ipad-13` | 2752 × 2064 | iPad-Display 13" |
 | `iphone-duo` | 2034 × 1398 | noch kein passender App-Store-Platz; für die Website und den eigenen Gebrauch |

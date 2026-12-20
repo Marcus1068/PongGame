@@ -98,6 +98,7 @@ The finished screenshots are in [screenshots/](screenshots/), one folder per dev
 | Folder | Pixels | App Store Connect slot |
 |---|---|---|
 | `apple-tv` | 1920 × 1080 | Apple TV |
+| `mac` | 2880 × 1800 | Mac |
 | `iphone-6.9` | 2868 × 1320 | iPhone 6.9" display |
 | `ipad-13` | 2752 × 2064 | iPad 13" display |
 | `iphone-duo` | 2034 × 1398 | no matching App Store slot yet; for the website and your own use |

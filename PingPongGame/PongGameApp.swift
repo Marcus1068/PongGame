@@ -42,6 +42,9 @@ struct PongGameApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
+                // The arcade look is dark by design, so system controls,
+                // sheets and the window stay dark whatever the device uses.
+                .preferredColorScheme(.dark)
         }
     }
 }

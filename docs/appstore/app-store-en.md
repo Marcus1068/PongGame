@@ -70,6 +70,8 @@ The words from the app name (PingPong, Retro) are left out, because the App Stor
 ## What's New in This Version (4,000 characters)
 
 ```
+• The Stats, About and Settings buttons on the start screen now open their screens.
+• Mac: the Settings, Stats and About screens now have a Done button, and Escape closes them.
 • German: long words no longer break in the middle of the small tiles on the Stats and Settings screens.
 ```
 

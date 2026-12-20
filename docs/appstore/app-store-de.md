@@ -70,6 +70,8 @@ Die Wörter aus dem App-Namen (PingPong, Retro) fehlen absichtlich, weil der App
 ## Neuerungen in dieser Version (4.000 Zeichen)
 
 ```
+• Die Buttons Statistik, Info und Einstellungen auf dem Startbildschirm öffnen jetzt ihre Ansichten.
+• Mac: Einstellungen, Statistik und Info haben jetzt einen Fertig-Button, und Escape schließt sie.
 • Deutsch: Lange Wörter werden in den kleinen Kacheln von Statistik und Einstellungen nicht mehr mitten im Wort getrennt.
 ```
 

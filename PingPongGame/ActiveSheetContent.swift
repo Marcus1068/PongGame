@@ -10,6 +10,8 @@ struct ActiveSheetContent: View {
     let sheet: ActiveSheet
     var gameState: GameState
     let onDismiss: () -> Void
+    /// Opens the Game Center dashboard, or `nil` while no player is signed in.
+    var onShowGameCenter: (() -> Void)?
 
     var body: some View {
         switch sheet {
@@ -22,7 +24,7 @@ struct ActiveSheetContent: View {
             OptionsView(gameState: gameState, onDismiss: onDismiss)
             #endif
         case .stats:
-            StatsView(gameState: gameState, onDismiss: onDismiss)
+            StatsView(gameState: gameState, onDismiss: onDismiss, onShowGameCenter: onShowGameCenter)
         }
     }
 }

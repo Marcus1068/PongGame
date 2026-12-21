@@ -13,6 +13,9 @@ struct ContentView: View {
     @State private var resumeAfterSheet = false
     @State private var gamepad = GamepadMenuInput()
     @State private var controllerMonitor = ControllerConnectionMonitor()
+    @State private var gameCenter = GameCenterService()
+    /// Set when the stats close to open the Game Center dashboard.
+    @State private var showsGameCenterAfterSheet = false
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -56,20 +59,34 @@ struct ContentView: View {
         }
         .animation(.spring(response: 0.4, dampingFraction: 0.8), value: controllerMonitor.notice)
         .task { await controllerMonitor.run() }
+        .task {
+            gameState.progressReporter = gameCenter
+            gameCenter.signIn(sending: gameState.savedProgress)
+        }
         .publishesScreenReservations()
         // A sheet in front takes the controller; the screens behind it wait.
         .environment(\.gamepadEventsEnabled, activeSheet == nil)
         #if os(tvOS)
         // A TV sheet is a small card in the middle of the screen; the
         // secondary screens need the whole screen to be readable from the couch.
-        .fullScreenCover(item: $activeSheet, onDismiss: dismissSheet) { sheet in
-            ActiveSheetContent(sheet: sheet, gameState: gameState, onDismiss: dismissSheet)
+        .fullScreenCover(item: $activeSheet, onDismiss: sheetDidDismiss) { sheet in
+            ActiveSheetContent(
+                sheet: sheet,
+                gameState: gameState,
+                onDismiss: dismissSheet,
+                onShowGameCenter: gameCenterAction
+            )
                 .environment(gamepad)
                 .environment(\.gamepadEventsEnabled, true)
         }
         #else
-        .sheet(item: $activeSheet, onDismiss: dismissSheet) { sheet in
-            ActiveSheetContent(sheet: sheet, gameState: gameState, onDismiss: dismissSheet)
+        .sheet(item: $activeSheet, onDismiss: sheetDidDismiss) { sheet in
+            ActiveSheetContent(
+                sheet: sheet,
+                gameState: gameState,
+                onDismiss: dismissSheet,
+                onShowGameCenter: gameCenterAction
+            )
                 .environment(gamepad)
                 .environment(\.gamepadEventsEnabled, true)
         }
@@ -121,6 +138,29 @@ struct ContentView: View {
             gameState.pauseGame()
         }
         activeSheet = sheet
+    }
+
+    /// Offered in the stats while a player is signed in to Game Center.
+    private var gameCenterAction: (() -> Void)? {
+        guard gameCenter.isAuthenticated else { return nil }
+        return { showGameCenter() }
+    }
+
+    /// Closes the stats and opens the Game Center dashboard once they are gone.
+    /// The match stays paused, since the dashboard covers the court.
+    private func showGameCenter() {
+        showsGameCenterAfterSheet = true
+        resumeAfterSheet = false
+        dismissSheet()
+    }
+
+    /// Runs after a sheet has left the screen.
+    private func sheetDidDismiss() {
+        dismissSheet()
+        if showsGameCenterAfterSheet {
+            showsGameCenterAfterSheet = false
+            gameCenter.showDashboard()
+        }
     }
 
     /// Dismisses the active sheet and resumes the match if it was paused for presentation.

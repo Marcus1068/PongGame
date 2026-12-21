@@ -36,14 +36,17 @@ extension GameState {
         }
     }
 
-    /// Persists long-lived player progress such as stats, leaderboard entries, and achievements.
+    /// The progress as it is saved.
+    var savedProgress: PlayerProgress {
+        PlayerProgress(lifetimeStats: lifetimeStats, leaderboard: leaderboard, achievements: achievements)
+    }
+
+    /// Persists long-lived player progress such as stats, leaderboard entries, and achievements,
+    /// and passes it on to Game Center.
     func persistProgress() {
-        let progress = PlayerProgress(
-            lifetimeStats: lifetimeStats,
-            leaderboard: leaderboard,
-            achievements: achievements
-        )
+        let progress = savedProgress
         Self.save(progress, key: progressKey, defaults: defaults, syncsToCloud: syncsToCloud)
+        progressReporter?.report(progress)
     }
 
     /// Loads a Codable value from iCloud key-value storage, falling back to local defaults when needed.

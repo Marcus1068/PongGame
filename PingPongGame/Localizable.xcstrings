@@ -5974,6 +5974,42 @@
         }
       }
     },
+    "gameCenterButton" : {
+      "comment" : "Button in the stats that opens the Game Center dashboard.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game Center"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game Center"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game Center"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game Center"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game Center"
+          }
+        }
+      }
+    },
     "modeEndlessSubtitle" : {
       "comment" : "Short description of the Endless mode, read by VoiceOver on its start screen card.",
       "extractionState" : "manual",

@@ -127,4 +127,26 @@ struct EndlessModeTests {
         #expect(stats.gamesPlayed == 4)
         #expect(stats.bestEndlessRun == 0)
     }
+
+    @Test func savedProgressReachesTheReporter() throws {
+        let state = TestStates.match(mode: .endless)
+        let reporter = ProgressSpy()
+        state.progressReporter = reporter
+        for _ in 0..<5 { state.registerEndlessReturn() }
+
+        state.registerPoint(for: .playerTwo)
+
+        let progress = try #require(reporter.reports.last)
+        #expect(progress.lifetimeStats.bestEndlessRun == 5)
+    }
+}
+
+/// Records every progress report.
+@MainActor
+private final class ProgressSpy: PlayerProgressReporting {
+    private(set) var reports: [PlayerProgress] = []
+
+    func report(_ progress: PlayerProgress) {
+        reports.append(progress)
+    }
 }

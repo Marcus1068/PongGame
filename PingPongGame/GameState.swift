@@ -95,6 +95,10 @@ final class GameState {
     /// The outcome of the Endless run that just ended, for the result screen.
     var lastEndlessRun: EndlessRunResult?
 
+    /// Receives saved progress, such as Game Center, which mirrors
+    /// achievements and records. Set by the app; tests leave it empty.
+    @ObservationIgnored var progressReporter: (any PlayerProgressReporting)?
+
     // Storage state, internal so the persistence and iCloud extensions in
     // GameState+Persistence.swift and GameState+CloudSync.swift can reach it.
     // Nothing outside GameState should touch these.

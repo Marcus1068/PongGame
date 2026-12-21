@@ -11,6 +11,8 @@ import SwiftUI
 struct StatsView: View {
     var gameState: GameState
     let onDismiss: () -> Void
+    /// Opens the Game Center dashboard, or `nil` while no player is signed in.
+    var onShowGameCenter: (() -> Void)?
 
     @State private var scrollPosition = ScrollPosition()
 
@@ -54,6 +56,16 @@ struct StatsView: View {
                         )
                     }
                     .tvScrollStop()
+
+                    if let onShowGameCenter {
+                        Button(
+                            String(localized: .gameCenterButton),
+                            systemImage: "trophy.circle",
+                            action: onShowGameCenter
+                        )
+                            .buttonStyle(.bordered)
+                            .tint(.cyan)
+                    }
 
                     if hasHistory {
                         if gameState.hasStarted || gameState.winningSide != nil {

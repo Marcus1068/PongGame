@@ -36,8 +36,8 @@ struct GameModeCard: View {
     }
 
     let icon: String
-    let title: LocalizedStringKey
-    let subtitle: LocalizedStringKey
+    let title: LocalizedStringResource
+    let subtitle: LocalizedStringResource
     let accentColors: [Color]
     var style: Style = .tall
     let action: () -> Void
@@ -51,7 +51,10 @@ struct GameModeCard: View {
                 switch style {
                 case .tall:
                     VStack(spacing: 16) {
+                        // A shared icon height lines up the titles of cards
+                        // whose symbols differ in height.
                         iconView(size: iconSize)
+                            .frame(height: iconSize * 1.2)
                         labels(alignment: .center, subtitleLines: 1)
                     }
                     .padding(.vertical, 32)
@@ -66,7 +69,8 @@ struct GameModeCard: View {
                     .padding(.vertical, 18)
                 }
             }
-            .frame(maxWidth: .infinity)
+            // Cards in a row stretch to the tallest one.
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
             .padding(.horizontal, 16)
             .background(GameModeCardBackground(accentColors: accentColors))
         }

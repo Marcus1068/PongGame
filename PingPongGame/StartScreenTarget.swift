@@ -1,7 +1,7 @@
 // StartScreenTarget.swift
 //
 // What a controller can select on the start screen: the Settings button
-// above, the two match cards side by side, and the Endless card below them.
+// above, and the 1 Player, 2 Players and Endless cards side by side.
 
 import Foundation
 
@@ -13,22 +13,25 @@ enum StartScreenTarget: Hashable {
     /// The item selected first, and after the first press without a selection.
     static let initial = StartScreenTarget.mode(.onePlayer)
 
+    /// The cards from left to right.
+    private static let cards: [StartScreenTarget] = [.mode(.onePlayer), .mode(.twoPlayers), .mode(.endless)]
+
     /// The selection after a direction, following the screen's layout: up
-    /// and down move between Settings, the match cards and Endless; left and
-    /// right switch between the match cards.
+    /// and down move between Settings and the cards; left and right move
+    /// along the cards.
     static func moved(from current: StartScreenTarget?, by command: GamepadMenuCommand) -> StartScreenTarget {
         guard let current else { return initial }
-        let isMatchCard = current == .mode(.onePlayer) || current == .mode(.twoPlayers)
         switch command {
         case .moveUp:
-            if current == .mode(.endless) { return initial }
             return .settings
         case .moveDown:
-            if current == .settings { return initial }
-            return .mode(.endless)
-        case .moveLeft: return isMatchCard ? .mode(.onePlayer) : current
-        case .moveRight: return isMatchCard ? .mode(.twoPlayers) : current
-        case .activate, .back, .menu: return current
+            return current == .settings ? initial : current
+        case .moveLeft, .moveRight:
+            guard let index = cards.firstIndex(of: current) else { return current }
+            let step = command == .moveLeft ? -1 : 1
+            return cards[min(max(index + step, 0), cards.count - 1)]
+        case .activate, .back, .menu:
+            return current
         }
     }
 }

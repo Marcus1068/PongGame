@@ -110,8 +110,8 @@ struct MatchRulesSummary: View {
     }
 }
 
-/// The one-player and two-player cards, with room for the fold between them,
-/// and the small Endless card below them.
+/// The 1 Player, 2 Players and Endless cards, all the same size, with room
+/// for the fold between them.
 struct ModeCardRow: View {
     var gameState: GameState
     /// Which card has focus, so the screen can pick the one that starts focused.
@@ -122,33 +122,48 @@ struct ModeCardRow: View {
 
     var body: some View {
         if reservations.fold != nil {
-            // Each card sits on its own half of a folded display; Endless goes
-            // below 1 Player, so it stays clear of the fold too.
+            // Each match card sits on its own half of a folded display; Endless
+            // goes below 1 Player, so it stays clear of the fold too.
             HStack(alignment: .top, spacing: reservations.foldWidth) {
                 VStack(spacing: 14) {
                     onePlayerCard(.tall)
-                    EndlessCardButton(gameState: gameState)
+                    endlessCard(.tall)
                 }
+                .fixedSize(horizontal: false, vertical: true)
+                // Keeps 2 Players the size of 1 Player rather than the column.
                 twoPlayerCard(.tall)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         } else {
-            VStack(spacing: 14) {
-                // Side by side when both cards fit their titles, otherwise
-                // stacked in a compact style so no title gets cut off.
-                ViewThatFits(in: .horizontal) {
-                    HStack(spacing: Self.sideBySideSpacing) {
-                        onePlayerCard(.tall)
-                        twoPlayerCard(.tall)
-                    }
-                    VStack(spacing: 14) {
-                        onePlayerCard(.compact)
-                        twoPlayerCard(.compact)
-                    }
+            // Side by side when all cards fit their titles, otherwise stacked
+            // in a compact style so no title gets cut off.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: Self.sideBySideSpacing) {
+                    onePlayerCard(.tall)
+                    twoPlayerCard(.tall)
+                    endlessCard(.tall)
                 }
-                EndlessCardButton(gameState: gameState)
+                // All three cards get the height of the tallest.
+                .fixedSize(horizontal: false, vertical: true)
+                VStack(spacing: 14) {
+                    onePlayerCard(.compact)
+                    twoPlayerCard(.compact)
+                    endlessCard(.compact)
+                }
+                .fixedSize(horizontal: false, vertical: true)
             }
+            // On a big display, such as a full-screen Mac, the cards stay a
+            // comfortable size in the middle instead of spanning the screen.
+            .frame(maxWidth: Self.maximumRowWidth)
         }
     }
+
+    /// The widest the row of cards gets.
+    #if os(tvOS)
+    private static let maximumRowWidth: CGFloat = 1300
+    #else
+    private static let maximumRowWidth: CGFloat = 900
+    #endif
 
     /// Gap between side-by-side cards. Apple TV enlarges the focused card, so
     /// it needs a wider gap to keep the cards from touching.
@@ -185,6 +200,21 @@ struct ModeCardRow: View {
         }
         .focused(focusedMode, equals: .twoPlayers)
         .gamepadTarget(StartScreenTarget.mode(.twoPlayers))
+    }
+
+    private func endlessCard(_ style: GameModeCard.Style) -> some View {
+        GameModeCard(
+            icon: GameMode.endless.symbolName,
+            title: .modeEndlessTitle,
+            subtitle: .modeEndlessSubtitle,
+            // Warm colors set the practice mode apart from the match cards.
+            accentColors: [.orange, .pink],
+            style: style
+        ) {
+            start(.endless)
+        }
+        .focused(focusedMode, equals: .endless)
+        .gamepadTarget(StartScreenTarget.mode(.endless))
     }
 
     private func start(_ mode: GameMode) {

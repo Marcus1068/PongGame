@@ -8,7 +8,7 @@ Ein Arcade-Tischtennisspiel im Retro-Stil, gebaut mit SwiftUI, SpriteKit und AVF
 
 ![Startbildschirm von PingPong Retro](docs/images/de/start-screen.png)
 
-![PingPong Retro auf dem Apple TV, beide Schläger Richtung Netz vorgerückt](docs/images/de/apple-tv.png)
+![PingPong Retro auf dem Apple TV beim Matchball](docs/images/de/apple-tv.png)
 
 ## Funktionen
 

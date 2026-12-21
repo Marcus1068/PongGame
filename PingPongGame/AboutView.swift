@@ -242,6 +242,8 @@ struct AboutView: View {
             Text(detail)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.trailing)
+                // Long texts wrap instead of ending in an ellipsis in a narrow column.
+                .fixedSize(horizontal: false, vertical: true)
         }
         .font(.subheadline)
     }

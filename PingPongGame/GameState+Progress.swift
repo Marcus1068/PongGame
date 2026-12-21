@@ -10,6 +10,7 @@ extension GameState {
         winningSide = winner
         gamePhase = .winner(winner)
         showHighlight(String(localized: "\(gameMode.displayName(for: winner)) Wins!"), duration: nil)
+        announceMatchEnd(winner: winner)
         finalizeProgress(winner: winner)
     }
 

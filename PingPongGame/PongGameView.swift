@@ -96,6 +96,11 @@ struct PongGameView: View {
         .onChange(of: reduceMotion) { _, reduces in
             scene?.reducesMotion = reduces
         }
+        // Speak points, overtime and the winner for VoiceOver.
+        .onChange(of: gameState.announcement) { _, announcement in
+            guard let announcement else { return }
+            AccessibilityNotification.Announcement(announcement.text).post()
+        }
         #if os(tvOS)
         .onChange(of: gameState.gamePhase, initial: true) { _, phase in
             isCourtFocused = phase == .playing

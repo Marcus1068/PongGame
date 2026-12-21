@@ -14,14 +14,11 @@ enum OptionsGamepadControl {
     /// Step of the volume, which ranges from 0 to 1.
     static let volumeStep = 0.1
 
-    /// The rows in screen order. Full screen only exists on the Mac, haptics
-    /// not on Apple TV, and the volume is skipped while sound is off, since its slider is disabled.
+    /// The rows in screen order. Full screen only exists on the Mac, and the
+    /// volume is skipped while sound is off, since its slider is disabled.
+    /// Haptics shows everywhere: it also switches game controller vibration.
     static func items(for gameState: GameState) -> [OptionsGamepadItem] {
-        var items: [OptionsGamepadItem] = [.theme]
-        // Apple TV has no haptics.
-        #if !os(tvOS)
-        items.append(.haptics)
-        #endif
+        var items: [OptionsGamepadItem] = [.theme, .haptics]
         #if os(macOS)
         items.append(.fullScreen)
         #endif

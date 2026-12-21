@@ -10,4 +10,9 @@ enum WinnerSide: String, Codable, Identifiable {
     case playerTwo
 
     var id: String { rawValue }
+
+    /// The side across the net.
+    var opponent: WinnerSide {
+        self == .playerOne ? .playerTwo : .playerOne
+    }
 }

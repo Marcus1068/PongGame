@@ -20,6 +20,7 @@ extension PongScene {
             playWallSound()
             flashBall()
             triggerBounceHaptics()
+            rumbleControllers(.wallBounce)
         }
     }
 
@@ -163,8 +164,9 @@ extension PongScene {
         gameState?.registerHit()
         gameState?.registerRallyLength(rallyHitCount)
 
-        if gameState?.isSpeedBoostEnabled == true,
-           rallyHitCount % GameConfig.speedBoostEveryHits == 0 {
+        let isSpeedBoost = gameState?.isSpeedBoostEnabled == true
+            && rallyHitCount % GameConfig.speedBoostEveryHits == 0
+        if isSpeedBoost {
             currentSpeedMultiplier = min(
                 GameConfig.maxRallySpeedMultiplier,
                 currentSpeedMultiplier * GameConfig.speedBoostStep
@@ -185,6 +187,12 @@ extension PongScene {
         createPaddleHitEffect(at: ball.position, color: paddleColor)
         pulsePaddle(paddle)
         triggerPaddleHaptics()
+        // A boost is felt by every player; a plain return only by the hitter.
+        if isSpeedBoost {
+            rumbleControllers(.speedBoost)
+        } else {
+            rumbleControllers(.paddleHit, for: side)
+        }
     }
 
     /// Displays a short banner in the middle of the court when a rally speed
@@ -241,6 +249,7 @@ extension PongScene {
         gameState?.storeReplayAvailability(!lastPointReplay.isEmpty)
         replayBuffer.removeAll(keepingCapacity: true)
         gameState?.registerPoint(for: scorer)
+        rumbleControllers(.pointLost, for: scorer.opponent)
 
         if case .winner = gameState?.gamePhase {
             ballVelocity = .zero

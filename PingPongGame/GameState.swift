@@ -88,6 +88,10 @@ final class GameState {
     /// when the current message stays until something replaces it.
     @ObservationIgnored private var highlightTimeRemaining: TimeInterval?
 
+    /// The latest message for VoiceOver, spoken by the game view. Set it
+    /// through `announce(_:)` and the other helpers in GameState+Announcements.swift.
+    var announcement: GameAnnouncement?
+
     // Storage state, internal so the persistence and iCloud extensions in
     // GameState+Persistence.swift and GameState+CloudSync.swift can reach it.
     // Nothing outside GameState should touch these.
@@ -241,6 +245,8 @@ final class GameState {
             completeMatch(winner: .playerOne)
         } else if opponentScore >= maxScore {
             completeMatch(winner: .playerTwo)
+        } else {
+            announcePoint(for: side)
         }
     }
 
@@ -298,6 +304,7 @@ final class GameState {
             currentMatchStats.reachedOvertime = true
             // Stays up for the rest of overtime, which ends with the next point.
             showHighlight(String(localized: "Overtime: next point wins"), duration: nil)
+            announce(String(localized: "Overtime: next point wins"))
         } else if playerScore > opponentScore {
             completeMatch(winner: .playerOne)
         } else {

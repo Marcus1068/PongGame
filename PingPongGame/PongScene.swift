@@ -127,6 +127,9 @@ final class PongScene: SKScene {
     var opponentTouch: UITouch?
     #endif
 
+    /// Vibrates game controllers that support haptics.
+    let controllerRumble = ControllerRumble()
+
     /// Per-remote touch tracking for trackpad-style paddle movement.
     var remoteTouchTrackers: [ObjectIdentifier: TouchSurfaceTracker] = [:]
     #if os(macOS)

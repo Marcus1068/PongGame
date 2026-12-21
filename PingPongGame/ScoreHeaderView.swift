@@ -26,13 +26,6 @@ struct ScoreHeaderView: View {
         #endif
     }
 
-    /// VoiceOver summary of both scores.
-    private var scoreAccessibilityLabel: String {
-        let opponent = gameState.opponentDisplayName
-        let player = gameState.playerDisplayName
-        return String(localized: "Score \(opponent) \(gameState.opponentScore), \(player) \(gameState.playerScore)")
-    }
-
     var body: some View {
         Group {
             if let leadingWidth = reservations.leadingHalfWidth,
@@ -43,7 +36,7 @@ struct ScoreHeaderView: View {
             }
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel(scoreAccessibilityLabel)
+        .accessibilityLabel(gameState.spokenScore)
     }
 
     /// Scores at the edges with the timer and power-up chip in the middle.

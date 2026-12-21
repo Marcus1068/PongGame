@@ -5048,6 +5048,42 @@
         }
       }
     },
+    "pointAnnouncement" : {
+      "comment" : "VoiceOver announcement after a scored point, followed by the score. The argument is the side that won the point, such as \"Computer\" or \"Player 2\".",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Punkt für %@."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Point for %@."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Punto para %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Point pour %@."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Punto per %@."
+          }
+        }
+      }
+    },
     "statsIntro" : {
       "comment" : "Intro text at the top of the Stats screen once the player has finished a match.",
       "extractionState" : "manual",

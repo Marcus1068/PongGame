@@ -17,10 +17,10 @@ struct OptionsView: View {
     @State private var gamepadSelection: OptionsGamepadItem?
     @State private var scrollPosition = ScrollPosition(idType: OptionsGamepadItem.Section.self)
 
-    private let summaryColumns = [
-        GridItem(.flexible(), spacing: 12),
-        GridItem(.flexible(), spacing: 12)
-    ]
+    private let summaryColumns = Array(
+        repeating: GridItem(.flexible(), spacing: 12),
+        count: SheetLayout.summaryColumnCount
+    )
 
     var body: some View {
         NavigationStack {
@@ -35,20 +35,23 @@ struct OptionsView: View {
                         summaryCard(title: "AI Style", value: gameState.aiStyle.title, symbol: "brain")
                     }
 
-                    visualsCard
-                        .id(OptionsGamepadItem.Section.visuals)
-                    matchRulesCard
-                        .id(OptionsGamepadItem.Section.matchRules)
-                    gameplayCard
-                        .id(OptionsGamepadItem.Section.gameplay)
-                    PowerUpsOptionsCard(gameState: gameState)
-                        .id(OptionsGamepadItem.Section.powerUps)
-                    AudioOptionsCard(gameState: gameState)
-                        .id(OptionsGamepadItem.Section.audio)
+                    SheetColumns {
+                        visualsCard
+                            .id(OptionsGamepadItem.Section.visuals)
+                        matchRulesCard
+                            .id(OptionsGamepadItem.Section.matchRules)
+                    } trailing: {
+                        gameplayCard
+                            .id(OptionsGamepadItem.Section.gameplay)
+                        PowerUpsOptionsCard(gameState: gameState)
+                            .id(OptionsGamepadItem.Section.powerUps)
+                        AudioOptionsCard(gameState: gameState)
+                            .id(OptionsGamepadItem.Section.audio)
+                    }
                 }
                 .scrollTargetLayout()
                 .padding(20)
-                .frame(maxWidth: 760, alignment: .leading)
+                .frame(maxWidth: SheetLayout.contentWidth, alignment: .leading)
                 .frame(maxWidth: .infinity)
             }
             .scrollPosition($scrollPosition)
@@ -86,6 +89,7 @@ struct OptionsView: View {
                 )
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(20)
         .background(RetroCardBackground(colors: gameState.visualTheme.previewGradientColors))
     }

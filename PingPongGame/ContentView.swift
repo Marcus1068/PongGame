@@ -12,6 +12,10 @@ struct ContentView: View {
     @State private var activeSheet: ActiveSheet?
     @State private var resumeAfterSheet = false
     @State private var gamepad = GamepadMenuInput()
+    #if os(macOS)
+    /// The game window's size, which the sheets size themselves by.
+    @State private var windowSize = CGSize(width: 1200, height: 800)
+    #endif
     @State private var controllerMonitor = ControllerConnectionMonitor()
     @State private var gameCenter = GameCenterService()
     @State private var onboardingTips = OnboardingTips()
@@ -97,7 +101,18 @@ struct ContentView: View {
             )
                 .environment(gamepad)
                 .environment(\.gamepadEventsEnabled, true)
+                #if os(macOS)
+                // Wide and tall in the window, so the two columns fit and
+                // the sheet fills a full-screen window instead of a strip.
+                .frame(
+                    width: SheetLayout.macSheetSize(in: windowSize).width,
+                    height: SheetLayout.macSheetSize(in: windowSize).height
+                )
+                #endif
         }
+        #endif
+        #if os(macOS)
+        .onGeometryChange(for: CGSize.self) { $0.size } action: { windowSize = $0 }
         #endif
         .environment(gamepad)
         #if !os(tvOS)

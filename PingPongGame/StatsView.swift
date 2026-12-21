@@ -18,7 +18,7 @@ struct StatsView: View {
 
     private let summaryColumns = Array(
         repeating: GridItem(.flexible(), spacing: 12),
-        count: StatsLayout.summaryColumnCount
+        count: SheetLayout.summaryColumnCount
     )
 
     /// Indicates whether enough persistent progress exists to show history-based
@@ -68,26 +68,26 @@ struct StatsView: View {
                     }
 
                     if hasHistory {
-                        if gameState.hasStarted || gameState.winningSide != nil {
-                            currentMatchCard
-                                .tvScrollStop()
+                        SheetColumns {
+                            if gameState.hasStarted || gameState.winningSide != nil {
+                                currentMatchCard
+                                    .tvScrollStop()
+                            }
+                            lifetimeBreakdownCard.tvScrollStop()
+                            leaderboardCard.tvScrollStop()
+                        } trailing: {
+                            achievementsCard.tvScrollStop()
                         }
-
-                        lifetimeBreakdownCard
-                            .tvScrollStop()
-                        achievementsCard
-                            .tvScrollStop()
-                        leaderboardCard
-                            .tvScrollStop()
                     } else {
-                        emptyStateCard
-                            .tvScrollStop()
-                        currentSetupCard
-                            .tvScrollStop()
+                        SheetColumns {
+                            emptyStateCard.tvScrollStop()
+                        } trailing: {
+                            currentSetupCard.tvScrollStop()
+                        }
                     }
                 }
                 .padding(20)
-                .frame(maxWidth: StatsLayout.contentWidth, alignment: .leading)
+                .frame(maxWidth: SheetLayout.contentWidth, alignment: .leading)
                 .frame(maxWidth: .infinity)
             }
             .scrollPosition($scrollPosition)

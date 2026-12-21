@@ -16,10 +16,8 @@ struct AboutView: View {
     /// The TV is viewed from afar with larger type, so the page uses more of
     /// its width there, as the TV settings list does.
     #if os(tvOS)
-    private static let contentWidth: CGFloat = 1300
     private static let featureIconWidth: CGFloat = 48
     #else
-    private static let contentWidth: CGFloat = 760
     private static let featureIconWidth: CGFloat = 24
     #endif
 
@@ -32,19 +30,22 @@ struct AboutView: View {
                     #endif
                     heroCard
                         .tvScrollStop()
-                    highlightsCard
-                        .tvScrollStop()
-                    controlsCard
-                        .tvScrollStop()
-                    technologyCard
-                        .tvScrollStop()
-                    AboutLinksSection()
-                        .tvScrollStop()
-                    creditsCard
-                        .tvScrollStop()
+                    SheetColumns {
+                        highlightsCard
+                            .tvScrollStop()
+                    } trailing: {
+                        controlsCard
+                            .tvScrollStop()
+                        technologyCard
+                            .tvScrollStop()
+                        AboutLinksSection()
+                            .tvScrollStop()
+                        creditsCard
+                            .tvScrollStop()
+                    }
                 }
                 .padding(20)
-                .frame(maxWidth: Self.contentWidth, alignment: .leading)
+                .frame(maxWidth: SheetLayout.contentWidth, alignment: .leading)
                 .frame(maxWidth: .infinity)
             }
             .scrollPosition($scrollPosition)

@@ -22,6 +22,8 @@ struct OptionsSection<Content: View>: View {
 
             content
         }
+        // Every card spans its column, however short its rows are.
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(18)
         .background(RetroCardBackground(colors: [.white.opacity(0.1), .black.opacity(0.18)]))
     }

@@ -31,16 +31,17 @@ automatisch mit der Game-Center-Berechtigung.
 Typ: normaler Erfolg, **nicht** versteckt, **nicht** mehrfach erreichbar.
 Für jeden Erfolg braucht App Store Connect ein Bild mit 512 × 512 oder
 1024 × 1024 Pixeln (PNG oder JPEG, ohne Transparenz) und eine Punktzahl.
-Insgesamt sind höchstens 1000 Punkte erlaubt.
+Insgesamt sind höchstens 1000 Punkte erlaubt. Die fertigen Bilder liegen in
+[`appstore/game-center`](appstore/game-center) (1024 × 1024, PNG).
 
-| Referenzname | Kennung (ID) | Punkte |
-|---|---|---|
-| Erster Sieg | `pingpongretro.achievement.firstVictory` | 10 |
-| Ballwechsel-Meister | `pingpongretro.achievement.rallyMaster` | 20 |
-| Tempojunkie | `pingpongretro.achievement.speedJunkie` | 20 |
-| Taktiker | `pingpongretro.achievement.tactician` | 30 |
-| Marathon-Match | `pingpongretro.achievement.marathon` | 30 |
-| Sammler | `pingpongretro.achievement.collector` | 40 |
+| Referenzname | Kennung (ID) | Punkte | Bild |
+|---|---|---|---|
+| Erster Sieg | `pingpongretro.achievement.firstVictory` | 10 | `achievement-firstVictory.png` |
+| Ballwechsel-Meister | `pingpongretro.achievement.rallyMaster` | 20 | `achievement-rallyMaster.png` |
+| Tempojunkie | `pingpongretro.achievement.speedJunkie` | 20 | `achievement-speedJunkie.png` |
+| Taktiker | `pingpongretro.achievement.tactician` | 30 | `achievement-tactician.png` |
+| Marathon-Match | `pingpongretro.achievement.marathon` | 30 | `achievement-marathon.png` |
+| Sammler | `pingpongretro.achievement.collector` | 40 | `achievement-collector.png` |
 
 Die Texte entsprechen denen in der App. „Vor dem Erreichen“ und „Nach dem
 Erreichen“ dürfen gleich sein.
@@ -61,7 +62,9 @@ Game Center die englische Fassung.
 ## 3. Bestenlisten (Leaderboards)
 
 Typ: **klassisch**, Wertung **Bestwert**, Sortierung **absteigend**
-(höchster Wert oben), Format **Ganzzahl**. Ein Bild ist optional.
+(höchster Wert oben), Format **Ganzzahl**. Ein Bild ist optional; passende
+Bilder liegen ebenfalls in [`appstore/game-center`](appstore/game-center):
+`leaderboard-endless.png` und `leaderboard-wins.png`.
 
 | Referenzname | Kennung (ID) | Deutsch | Englisch | Einheit (de / en) |
 |---|---|---|---|---|
@@ -86,3 +89,14 @@ Spielen gegen sich selbst füllen kann.
 
 Die App meldet beim Start alles, was der gespeicherte Fortschritt schon
 enthält. Bereits verdiente Erfolge erscheinen deshalb sofort in Game Center.
+
+## 5. Bilder ändern
+
+Die Bilder entstehen mit `tools/GameCenterArt/main.swift`. Motive und Farben
+stehen dort als Pixelraster. Nach einer Änderung erzeugt dieser Aufruf alle
+Bilder neu (aus dem Hauptordner des Repos):
+
+```sh
+swiftc -O -o /tmp/gcart tools/GameCenterArt/main.swift
+/tmp/gcart docs/appstore/game-center /tmp/game-center-overview.png
+```

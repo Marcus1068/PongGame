@@ -49,7 +49,7 @@ Schalte sie in den Einstellungen ein und bewege deinen Schläger nicht nur nach 
 
 FÜR JEDEN BILDSCHIRM GEMACHT
 • Apple TV: auf der Siri Remote wischen oder mit Game-Controller spielen. Einstellungen, Statistik und Info öffnen sich im Vollbild, und der Punktestand ist vom Sofa aus gut lesbar
-• Mac: Tastatur, Maus, Trackpad oder Game-Controller
+• Mac: Tastatur, Maus, Trackpad oder Game-Controller, im Fenster oder im Vollbild
 • iPhone und iPad: Schläger mit dem Finger ziehen. Auf einem halb aufgeklappten iPhone mit zwei Bildschirmen wird der Falz zum Netz
 • Game-Controller wie der PlayStation DualSense und Xbox-Controller funktionieren auf allen Geräten, auch in den Menüs, und vibrieren bei Treffern
 
@@ -93,6 +93,8 @@ Die Wörter aus dem App-Namen (PingPong, Retro) fehlen absichtlich, weil der App
 • Nachbilder hinter dem Ball, die mit dem Tempo die Farbe wechseln, und eine kurze Pause vor jedem Aufschlag.
 • VoiceOver sagt Punkte an, Controller vibrieren bei Treffern, und „Bewegung reduzieren“ beruhigt die Effekte.
 • Tipps für Einsteiger und ein überarbeiteter Startbildschirm.
+• Mac: ein Beenden-Knopf auf dem Startbildschirm, breitere Fenster für Einstellungen, Statistik und Info, und die Vollbild-Einstellung funktioniert jetzt.
+• Apple TV: Statistik und Info nutzen die ganze Breite des Bildschirms.
 ```
 
 ## URLs

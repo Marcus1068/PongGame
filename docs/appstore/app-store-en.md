@@ -49,7 +49,7 @@ Turn it on in Settings and move your paddle toward the net as well as up and dow
 
 MADE FOR EVERY SCREEN
 • Apple TV: swipe on the Siri Remote, or play with a game controller. Settings, Stats and About open full screen, and the score is easy to read from the couch
-• Mac: keyboard, mouse, trackpad or game controller
+• Mac: keyboard, mouse, trackpad or game controller, in a window or in full screen
 • iPhone and iPad: drag to move your paddle. On a partially folded dual-screen iPhone, the fold becomes the net
 • Game controllers such as the PlayStation DualSense and Xbox controllers work on every device, menus included, and vibrate on hits
 
@@ -93,6 +93,8 @@ The words from the app name (PingPong, Retro) are left out, because the App Stor
 • Afterimages behind the ball that change color as the rally speeds up, and a short pause before each serve.
 • VoiceOver announces points, controllers vibrate on hits, and Reduce Motion calms the effects.
 • Tips for new players, and a refreshed start screen.
+• Mac: a Quit button on the start screen, wider Settings, Stats and About windows, and the Full Screen setting now works.
+• Apple TV: Stats and About use the whole width of the screen.
 ```
 
 ## URLs

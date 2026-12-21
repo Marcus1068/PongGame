@@ -12,7 +12,7 @@ Ein Arcade-Tischtennisspiel im Retro-Stil, gebaut mit SwiftUI, SpriteKit und AVF
 
 ## Funktionen
 
-- **1-Spieler-, 2-Spieler- und Endlos-Modus** - gegen den Computer, lokal mit einem zweiten Spieler oder allein gegen eine Wand im Endlos-Modus, in dem jeder Rückschlag zählt und der erste Fehler den Lauf beendet
+- **1-Spieler-, 2-Spieler- und Endlos-Modus** - gegen den Computer, lokal mit einem zweiten Spieler oder allein gegen eine Wand im Endlos-Modus, in dem jeder Rückschlag zählt und der erste Fehler den Lauf beendet; danach spielst du gleich noch einmal oder wählst einen anderen Modus
 - **Schwierigkeitsgrade und Spielstile der KI** - stell den Gegner mit `Leicht`, `Mittel` oder `Schwer` und den Stilen `Ausgewogen`, `Defensiv`, `Aggressiv` oder `Spiegelnd` ein
 - **Eigene Matchregeln** - Zielpunktzahl, Zeitmatches mit Verlängerung, in der der nächste Punkt entscheidet, wahlweise zwei Punkte Vorsprung zum Sieg und wahlweise Tempoboosts im Ballwechsel
 - **Spin** - bewegst du den Schläger beim Treffer, zieht der Ball in diese Richtung davon; auf `Mittel` und `Schwer` schneidet auch der Computer seine Bälle an
@@ -25,9 +25,10 @@ Ein Arcade-Tischtennisspiel im Retro-Stil, gebaut mit SwiftUI, SpriteKit und AVF
 - **Musik, Ton und Haptik** - eine optionale Synthwave-Musikschleife während des Matches mit eigener Lautstärke, Soundeffekte mit eigener Lautstärke, Melodien für Sieg, Niederlage und Rekord sowie Haptik. Alle Töne werden im Code erzeugt; auf iPhone und iPad mischen sie sich mit laufender Musik, die Spielmusik bleibt still, solange eine andere App Ton abspielt, und der Stummmodus wird beachtet
 - **Retro-Look** - wähle zwischen den Themen `Synthwave`, `Retro-Grün-CRT`, `Bernsteinmonitor` und `Minimal Monochrom` und einem dezenten Spielfeld-Hintergrund: `Schlicht`, `Spielfeld-Markierungen`, `Röhrenbildschirm`, `Synthwave-Gitter` (Standard), `Reagierender Hintergrund` oder `Sternenfeld`
 - **Freie Schlägerbewegung** - eine optionale Einstellung, mit der sich die Schläger auch Richtung Netz bewegen, mit sicherem Abstand zur Mittellinie; per Touch, Maus, Tastatur, Fernbedienung oder Controller. Der Computer rückt dann ebenfalls vor
-- **Game-Controller** - spiel mit einem Gamepad wie dem PlayStation DualSense oder einem Xbox-Controller auf Apple TV, Mac, iPhone und iPad, auch in den Menüs; eine kurze Meldung nennt jeden Controller, sobald er verbunden ist, und Controller vibrieren bei Treffern
+- **Game-Controller** - spiel mit einem Gamepad wie dem PlayStation DualSense oder einem Xbox-Controller auf Apple TV, Mac, iPhone und iPad, auch in den Menüs; eine kurze Meldung nennt jeden Controller, sobald er verbunden ist, der Steuerungshinweis unter dem Spielfeld stellt sich darauf ein, und Controller vibrieren bei Treffern
 - **Pause und Match beenden** - der Pausenbildschirm bietet „Fortsetzen“ und „Match beenden“, womit du ein Match vorzeitig verlässt, ohne dass ein Ergebnis gespeichert wird
-- **Für Apple TV gemacht** - Einstellungen, Statistik und Info öffnen sich im Vollbild und lassen sich mit Fernbedienung oder Controller durchblättern, ausgewählte Schaltflächen bekommen einen Neonring, und der Punktestand steht groß oben, gut lesbar vom Sofa aus
+- **Auf dem Mac zu Hause** - spiel im Fenster oder im Vollbild; Einstellungen, Statistik und Info öffnen sich breit mit ihren Karten in zwei Spalten, und der Startbildschirm hat einen eigenen Beenden-Knopf
+- **Für Apple TV gemacht** - Einstellungen, Statistik und Info öffnen sich im Vollbild und lassen sich mit Fernbedienung oder Controller durchblättern, Statistik und Info in zwei Spalten, ausgewählte Schaltflächen bekommen einen Neonring, und der Punktestand steht groß oben, gut lesbar vom Sofa aus
 - **Bedienungshilfen** - VoiceOver sagt jeden Punkt und jeden Matchball an, und „Bewegung reduzieren“ beruhigt die Effekte des Spiels, auch den Matchball-Zoom
 - **Tipps für Einsteiger** - kurze Hinweise stellen nach den ersten Matches Spin, freie Bewegung und Power-ups vor; später bittet die App einmal pro Version um eine Bewertung
 - **Automatische Pause** - ein laufendes Match pausiert, wenn die App in den Hintergrund geht oder auf dem Mac eine andere App in den Vordergrund kommt
@@ -38,7 +39,7 @@ Ein Arcade-Tischtennisspiel im Retro-Stil, gebaut mit SwiftUI, SpriteKit und AVF
 
 | Plattform | Steuerung |
 |-----------|-----------|
-| macOS | Spieler 1: **W / S** oder **↑ / ↓**, oder mit Maus oder Trackpad ziehen. Spieler 2: **I / K**. **Leertaste** oder **Esc** pausiert. Vollbild lässt sich in den Einstellungen umschalten. |
+| macOS | Spieler 1: **W / S** oder **↑ / ↓**, oder mit Maus oder Trackpad ziehen. Spieler 2: **I / K**. **Leertaste** oder **Esc** pausiert. Vollbild lässt sich in den Einstellungen umschalten, und **Beenden** auf dem Startbildschirm schließt das Spiel. |
 | iOS / iPadOS | Spieler 1 zieht auf der **rechten Seite**. Im 2-Spieler-Modus zieht Spieler 2 auf der **linken Seite**. |
 | tvOS | Auf der Touch-Oberfläche der Siri Remote nach oben und unten wischen, wie auf einem Trackpad. **Play/Pause** pausiert; **Zurück** pausiert, setzt fort und verlässt den Siegerbildschirm. Die Menüs nutzen den Systemfokus und funktionieren daher mit der Fernbedienung und jedem Controller. In den Einstellungen wählen oben und unten eine Einstellung, links und rechts ändern ihren Wert, und Auswählen schaltet sie um. |
 | Game-Controller (alle Plattformen) | Linker Stick oder Steuerkreuz bewegen den Schläger; **Menü** (Options beim DualSense) pausiert. Im 2-Spieler-Match spielt der erste Controller rechts und der zweite links. Auf iPhone und iPad lassen sich Touch und Controller mischen. |
@@ -86,6 +87,7 @@ Alle Quelltexte der App liegen in `PingPongGame/`; das Xcode-Projekt übernimmt 
 - `PongScene+Input.swift` - Touch-Eingabe unter iOS, Tastatur und Maus unter macOS
 - `PongScene+Controllers.swift` - Schlägersteuerung per Gamepad und Siri Remote auf allen Plattformen
 - `PongScene+ControllerRumble.swift`, `ControllerRumble.swift`, `ControllerRumbleEvent.swift`, `ControllerRumbleTargets.swift` - Vibration der Controller
+- `PongScene+Playfield.swift` - der Bereich, in dem Ball und Schläger bleiben; auf dem Mac endet er unter der Werkzeugleiste
 - `PongScene+PaddleZone.swift`, `PaddleZone.swift`, `PaddleEdgeInsets.swift` - wie weit sich jeder Schläger Richtung Netz bewegen darf und wie weit seine Grundlinie von der Wand entfernt ist
 - `PongScene+TVInput.swift` - Tastatureingabe und Bewegungsbefehle der Fernbedienung auf dem Apple TV
 - `PaddleInputMath.swift`, `TouchSurfaceTracker.swift`, `CGVector+Scaling.swift` - Totzone des Sticks, Schlägertempo und trackpadartige Bewegung mit der Fernbedienung
@@ -104,27 +106,29 @@ Alle Quelltexte der App liegen in `PingPongGame/`; das Xcode-Projekt übernimmt 
 
 **Oberfläche (SwiftUI)**
 - `PongGameView.swift` - Host-View für SpriteKit mit Punkteleiste, HUD und Overlays
-- `ScoreHeaderView.swift`, `GameHUDView.swift`, `ControlsHint.swift` - Live-Punktestand, Timer, Power-up-Chip, Werkzeugleiste und der Steuerungshinweis
-- `ModeSelectionOverlay.swift`, `ModeSelectionParts.swift`, `MatchRuleRow.swift`, `GameModeCard.swift`, `GameModeCardBackground.swift`, `EndlessCardButton.swift`, `EndlessCardLabel.swift` - Startbildschirm
+- `ScoreHeaderView.swift`, `GameHUDView.swift` - Live-Punktestand, Timer, Power-up-Chip und Werkzeugleiste
+- `ControlsHint.swift`, `BuiltInControlsHint.swift`, `ControlsHintKind.swift` - der Steuerungshinweis, der Tastatur, Touch oder die verbundenen Controller nennt
+- `ModeSelectionOverlay.swift`, `ModeSelectionParts.swift`, `MatchRuleRow.swift`, `GameModeCard.swift`, `GameModeCardBackground.swift`, `StartScreenSmallButtons.swift`, `SmallCardLabel.swift`, `QuitCardButton.swift` - Startbildschirm, mit dem Einstellungen-Knopf und auf dem Mac „Beenden“
 - `PauseOverlay.swift`, `PauseEndMatchLabel.swift` - Pausenbildschirm
 - `WinnerOverlay.swift`, `WinnerOverlayParts.swift`, `WinnerHeadlineText.swift`, `WinnerMainButtons.swift`, `WinnerMatchHighlights.swift`, `WinnerCapsuleButtonStyle.swift`, `WinnerCapsuleLabel.swift` - Siegerbildschirm
 - `OptionsView.swift`, `OptionsSection.swift`, `SettingsToggleRow.swift`, `PowerUpsOptionsCard.swift`, `AudioOptionsCard.swift`, `MusicVolumeRow.swift` - Einstellungs-Sheet
 - `StatsView.swift`, `StatsHeaderCard.swift`, `StatsLayout.swift` - Statistik-Sheet
 - `AboutView.swift`, `AboutInfoSection.swift`, `AboutLinksSection.swift`, `AboutLinkButtons.swift`, `AboutLinkButton.swift`, `AboutQRCodeTile.swift`, `QRCode.swift` - Info-Sheet, auf dem Apple TV mit QR-Codes statt Links
 - `ActiveSheet.swift`, `ActiveSheetContent.swift`, `SheetDoneToolbarItem.swift` - welches Sheet offen ist und seine Fertig-Taste; auf dem Apple TV füllt es den ganzen Bildschirm
+- `SheetLayout.swift`, `SheetColumns.swift` - Größen der Sheets und zwei Kartenspalten auf Mac und Apple TV
 - `LoadingScreenView.swift` - animierter Startbildschirm mit erzeugtem Jingle
 - `ScreenReservations.swift` - reservierte Bildschirmbereiche, die das SwiftUI-Layout mitbenutzt
-- `RetroSheetStyle.swift`, `PressScaleButtonStyle.swift`, `PressScaleButtonLabel.swift`, `FullScreenToggleRow.swift` - gemeinsames Styling und die Vollbild-Einstellung unter macOS
+- `RetroSheetStyle.swift`, `PressScaleButtonStyle.swift`, `PressScaleButtonLabel.swift`, `FullScreenToggleRow.swift`, `GameWindowFullScreen.swift` - gemeinsames Styling und die Vollbild-Einstellung unter macOS
 - `InfoChip.swift`, `ChipFlowLayout.swift` - Übersichts-Chips, die in die nächste Zeile rutschen, statt mitten im Wort umzubrechen
 - `ValueSlider.swift`, `ValueStepper.swift` - Schieberegler, auf dem Apple TV ohne Schieberegler durch Minus- und Plus-Tasten ersetzt
 - `TVRemoteCommands.swift` - was Zurück und Play/Pause auf jedem Bildschirm der Apple-TV-App tun
 - `TVOptionsView.swift`, `TVOptionsRow.swift`, `TVOptionsRowLabel.swift`, `TVOptionsRowButtonStyle.swift`, `OptionsGamepadItem+Display.swift` - die Vollbildliste der Einstellungen auf dem Apple TV
 - `TVScrollStop.swift`, `TVScreenTitle.swift` - fokussierbare Karten, mit denen Statistik und Info auf dem Apple TV scrollen, und deren Seitentitel
-- `SettingsCardLabel.swift`, `HUDButtonLabel.swift` - die Schaltflächen für Einstellungen und Werkzeugleiste, mit Neon-Fokusring auf dem Apple TV
+- `HUDButtonLabel.swift` - die Schaltflächen der Werkzeugleiste, mit Neon-Fokusring auf dem Apple TV
 
 **Tipps und Bewertung**
 - `OnboardingTips.swift`, `OnboardingTipRules.swift`, `OnboardingEventReporting.swift`, `GameState+Onboarding.swift` - wann welcher Tipp erscheint
-- `SpinTip.swift`, `FreeMovementTip.swift`, `PowerUpTip.swift`, `StartScreenTip.swift` - die Tipps
+- `SpinTip.swift`, `FreeMovementTip.swift`, `PowerUpTip.swift`, `StartScreenTip.swift`, `TVTipViewStyle.swift` - die Tipps
 - `ReviewPrompt.swift`, `ReviewRequestModifier.swift` - wann die App um eine Bewertung bittet
 
 **Controller-Menüs und Hinweise**
@@ -143,6 +147,7 @@ Alle Quelltexte der App liegen in `PingPongGame/`; das Xcode-Projekt übernimmt 
 - `PingPongRetroTests/` - Unit-Tests
 - `docs/` - die Marketing-Website auf GitHub Pages samt Datenschutzseite, die deutschen Seiten in `docs/de/`
 - `docs/appstore/` - Texte und Screenshots für den App Store; `docs/GameCenter.md` und `docs/appstore/game-center/` - Einrichtung und Grafiken für Game Center
+- `tools/GameCenterArt/` - das Skript, das die Game-Center-Grafiken zeichnet
 
 ## Speicherung und iCloud-Abgleich
 
@@ -171,7 +176,7 @@ Die App erhebt keine personenbezogenen Daten. Sie hat keine Konten, keine Werbun
 Öffne `PingPongRetro.xcodeproj` in Xcode, wähle ein Ziel für macOS, iPhone, iPad oder Apple TV und klick auf **Run**.
 
 - Das Schema `PongGame` startet die App auf Englisch, `PongGameDeutsch` auf Deutsch.
-- **⌘U** führt die Unit-Tests in `PingPongRetroTests/` aus. Sie nutzen Swift Testing und decken Matchablauf, Punktwertung mit zwei Punkten Vorsprung und Matchbällen, das Matchball-Finale, Endlos-Läufe, Spin, die Musikschleife, Timer, Statusmeldungen, Erfolge, gespeicherte Daten älterer Versionen, Schlägertreffer und -zonen, Wiederholungen, die Spiegel-KI, die freie Bewegung des Computers und die Ballvorhersage, das Zusammenführen beim iCloud-Abgleich, das Bildschirmlayout, Eingaben von Controller und Fernbedienung sowie die Menüsteuerung per Controller ab. Das Test-Target läuft unter iOS, wähle zum Ausführen also einen iPhone- oder iPad-Simulator.
+- **⌘U** führt die Unit-Tests in `PingPongRetroTests/` aus. Sie nutzen Swift Testing und decken Matchablauf, Punktwertung mit zwei Punkten Vorsprung und Matchbällen, das Matchball-Finale, Endlos-Läufe, Spin, die Musikschleife, Timer, Statusmeldungen, Erfolge, gespeicherte Daten älterer Versionen, Schlägertreffer und -zonen, Wiederholungen, die Spiegel-KI, die freie Bewegung des Computers und die Ballvorhersage, das Zusammenführen beim iCloud-Abgleich, das Bildschirmlayout, den Steuerungshinweis, Eingaben von Controller und Fernbedienung sowie die Menüsteuerung per Controller ab. Die Tests laufen auf dem Mac und im iPhone- oder iPad-Simulator, aber nicht auf dem Apple TV.
 - Der Apple-TV-Simulator reicht einen am Mac angeschlossenen Controller nicht an die App weiter. Teste Controller auf einem echten Apple TV oder auf dem Mac.
 - Führe vor jedem Commit `swiftlint` im Projektordner aus. `.swiftlint.yml` beschränkt es auf die Quelltexte von App und Tests; das Projekt hat derzeit keine Warnungen.
 

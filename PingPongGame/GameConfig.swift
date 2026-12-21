@@ -35,6 +35,11 @@ enum GameConfig {
     /// Seconds between two afterimages. It's a time, not a distance, so the
     /// gaps between them grow with the ball's speed.
     static let ballTrailGhostInterval: TimeInterval = 0.025
+    /// How far the trail turns toward its boost color with the first rally
+    /// speed boost, so the change is visible right away.
+    static let ballTrailFirstBoostProgress: CGFloat = 0.45
+    /// Extra opacity of a fully boosted trail, as a share of its normal opacity.
+    static let ballTrailBoostOpacityGain: CGFloat = 0.5
     static let replayFrameLimit = 480
     static let replayPlaybackFramesPerSecond: Double = 60
     static let paddleCollisionCooldown: TimeInterval = 0.08

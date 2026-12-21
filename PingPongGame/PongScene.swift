@@ -36,6 +36,8 @@ final class PongScene: SKScene {
     var centerLineContainer = SKNode()
     /// Fading afterimages behind the ball; see PongScene+BallTrail.swift.
     var ballTrailGhosts: [SKShapeNode] = []
+    /// Boost progress the afterimages were last colored for.
+    var appliedTrailBoostProgress: CGFloat = 0
     var ballTrailHistory = BallTrailHistory(
         maxAge: GameConfig.ballTrailGhostInterval * Double(GameConfig.ballTrailGhostCountRange.upperBound)
     )

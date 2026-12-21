@@ -20,9 +20,12 @@ extension PongScene {
         }
     }
 
-    /// Colors the afterimages to match the ball in the given theme.
+    /// Colors the afterimages for the given theme and the rally's speed boosts.
     func applyBallTrailTheme(_ theme: VisualTheme) {
-        ballTrailGhosts.forEach { $0.fillColor = theme.sceneBallTrailColor }
+        let progress = BallTrailHistory.boostProgress(forRallyMultiplier: currentSpeedMultiplier)
+        let color = theme.ballTrailColor(boostProgress: progress).skColor
+        ballTrailGhosts.forEach { $0.fillColor = color }
+        appliedTrailBoostProgress = progress
     }
 
     /// Records this frame's ball position and places the afterimages behind it.
@@ -35,7 +38,12 @@ extension PongScene {
         }
         ballTrailHistory.record(ball.position, at: playTime)
         let count = BallTrailHistory.ghostCount(forSpeedRatio: ballSpeedRatio)
+        let boostProgress = BallTrailHistory.boostProgress(forRallyMultiplier: currentSpeedMultiplier)
+        if boostProgress != appliedTrailBoostProgress {
+            applyBallTrailTheme(currentVisualTheme)
+        }
         let opacity = currentVisualTheme.ballTrailOpacity
+            * (1 + GameConfig.ballTrailBoostOpacityGain * boostProgress)
 
         for (index, ghost) in ballTrailGhosts.enumerated() {
             let number = index + 1
@@ -47,7 +55,7 @@ extension PongScene {
             }
             let fade = BallTrailHistory.fade(forGhost: number, of: count)
             ghost.position = position
-            ghost.alpha = opacity * fade
+            ghost.alpha = min(1, opacity * fade)
             ghost.setScale(0.45 + 0.55 * fade)
             ghost.isHidden = false
         }

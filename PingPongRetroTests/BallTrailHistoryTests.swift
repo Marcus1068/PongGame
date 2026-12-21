@@ -73,4 +73,34 @@ struct BallTrailHistoryTests {
         #expect(abs(last - 0.2) < 0.0001)
         #expect(BallTrailHistory.fade(forGhost: 1, of: 0) == 0)
     }
+
+    @Test func trailKeepsItsColorBeforeTheFirstBoost() {
+        #expect(BallTrailHistory.boostProgress(forRallyMultiplier: 1) == 0)
+    }
+
+    @Test func firstBoostAlreadyChangesTheTrailClearly() {
+        let progress = BallTrailHistory.boostProgress(forRallyMultiplier: GameConfig.speedBoostStep)
+        #expect(progress >= GameConfig.ballTrailFirstBoostProgress)
+        #expect(progress < 1)
+    }
+
+    @Test func fastestRallyShowsTheFullBoostLook() {
+        let progress = BallTrailHistory.boostProgress(forRallyMultiplier: GameConfig.maxRallySpeedMultiplier)
+        #expect(abs(progress - 1) < 0.0001)
+    }
+
+    @Test func boostColorDiffersFromTheServeColorInColorThemes() {
+        for theme in VisualTheme.allCases where theme != .minimalMono {
+            #expect(theme.ballTrailColor(boostProgress: 0) == theme.ballTrailColor)
+            #expect(theme.ballTrailColor(boostProgress: 1) == theme.ballTrailBoostColor)
+            #expect(theme.ballTrailBoostColor != theme.ballTrailColor)
+        }
+    }
+
+    @Test func colorsMixHalfway() {
+        let black = RGBColor(red: 0, green: 0, blue: 0)
+        let white = RGBColor(red: 1, green: 1, blue: 1)
+        #expect(black.mixed(with: white, by: 0.5) == RGBColor(red: 0.5, green: 0.5, blue: 0.5))
+        #expect(black.mixed(with: white, by: 3) == white)
+    }
 }

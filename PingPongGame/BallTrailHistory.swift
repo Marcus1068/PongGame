@@ -69,6 +69,15 @@ struct BallTrailHistory {
         return range.lowerBound + Int((CGFloat(range.upperBound - range.lowerBound) * clamped).rounded())
     }
 
+    /// How far the trail has turned toward its boost look, from 0 at serve
+    /// speed to 1 at the fastest rally. The first boost already shows clearly.
+    static func boostProgress(forRallyMultiplier multiplier: CGFloat) -> CGFloat {
+        guard multiplier > 1 else { return 0 }
+        let rallyProgress = (multiplier - 1) / (GameConfig.maxRallySpeedMultiplier - 1)
+        let first = GameConfig.ballTrailFirstBoostProgress
+        return min(1, first + (1 - first) * rallyProgress)
+    }
+
     /// How strongly afterimage `number` (1 is right behind the ball) shows,
     /// from just under 1 down toward 0 for the last of `count`.
     static func fade(forGhost number: Int, of count: Int) -> CGFloat {

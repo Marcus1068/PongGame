@@ -104,13 +104,32 @@ enum VisualTheme: String, CaseIterable, Codable, Identifiable {
         }
     }
 
-    var sceneBallTrailColor: SKColor {
+    /// Color of the ball's afterimages at serve speed.
+    var ballTrailColor: RGBColor {
         switch self {
-        case .synthwave: .cyan
-        case .retroGreenCRT: SKColor(red: 0.45, green: 1.0, blue: 0.58, alpha: 1)
-        case .amberMonitor: SKColor(red: 1.0, green: 0.74, blue: 0.32, alpha: 1)
-        case .minimalMono: .white
+        case .synthwave: RGBColor(red: 0, green: 1, blue: 1)
+        case .retroGreenCRT: RGBColor(red: 0.45, green: 1.0, blue: 0.58)
+        case .amberMonitor: RGBColor(red: 1.0, green: 0.74, blue: 0.32)
+        case .minimalMono: RGBColor(red: 1, green: 1, blue: 1)
         }
+    }
+
+    /// Warmer color the afterimages turn as rally speed boosts stack up, so
+    /// the trail shows the ball's speed. Minimal Mono stays white and only
+    /// grows more opaque.
+    var ballTrailBoostColor: RGBColor {
+        switch self {
+        case .synthwave: RGBColor(red: 1.0, green: 0.3, blue: 0.75)
+        case .retroGreenCRT: RGBColor(red: 0.92, green: 1.0, blue: 0.45)
+        case .amberMonitor: RGBColor(red: 1.0, green: 0.38, blue: 0.15)
+        case .minimalMono: RGBColor(red: 1, green: 1, blue: 1)
+        }
+    }
+
+    /// Afterimage color for a trail `boostProgress` of the way (0...1) from
+    /// serve speed to the fastest rally.
+    func ballTrailColor(boostProgress: CGFloat) -> RGBColor {
+        ballTrailColor.mixed(with: ballTrailBoostColor, by: boostProgress)
     }
 
     var sceneCenterLineColor: SKColor {

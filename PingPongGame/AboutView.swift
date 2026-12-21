@@ -175,6 +175,7 @@ struct AboutView: View {
                 controlRow(title: .aboutControlFreeMovementTitle, detail: .aboutControlFreeMovementTouch)
                 controlRow(title: .aboutControlControllerTitle, detail: .aboutControlController)
                 #endif
+                controlRow(title: .aboutControlSpinTitle, detail: .aboutControlSpin)
             }
         }
     }

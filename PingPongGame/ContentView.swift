@@ -14,6 +14,7 @@ struct ContentView: View {
     @State private var gamepad = GamepadMenuInput()
     @State private var controllerMonitor = ControllerConnectionMonitor()
     @State private var gameCenter = GameCenterService()
+    @State private var onboardingTips = OnboardingTips()
     /// Set when the stats close to open the Game Center dashboard.
     @State private var showsGameCenterAfterSheet = false
     @Environment(\.scenePhase) private var scenePhase
@@ -61,8 +62,11 @@ struct ContentView: View {
         .task { await controllerMonitor.run() }
         .task {
             gameState.progressReporter = gameCenter
+            gameState.onboardingReporter = onboardingTips
             gameCenter.signIn(sending: gameState.savedProgress)
         }
+        .onChange(of: gameState.isFreeMovementEnabled, initial: true, updateTipRules)
+        .onChange(of: gameState.enabledPowerUps.isEmpty, initial: true, updateTipRules)
         .publishesScreenReservations()
         // A sheet in front takes the controller; the screens behind it wait.
         .environment(\.gamepadEventsEnabled, activeSheet == nil)
@@ -161,6 +165,14 @@ struct ContentView: View {
             showsGameCenterAfterSheet = false
             gameCenter.showDashboard()
         }
+    }
+
+    /// Lets the start screen's tips know which features are switched on.
+    private func updateTipRules() {
+        OnboardingTips.update(
+            isFreeMovementOn: gameState.isFreeMovementEnabled,
+            arePowerUpsOn: !gameState.enabledPowerUps.isEmpty
+        )
     }
 
     /// Dismisses the active sheet and resumes the match if it was paused for presentation.

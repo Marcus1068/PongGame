@@ -5,6 +5,7 @@
 // player choose between solo and local multiplayer by calling
 // `gameState.startMatch(mode:)`.
 import SwiftUI
+import TipKit
 
 /// Presents the pre-game mode picker and a quick summary of the current match settings.
 struct ModeSelectionOverlay: View {
@@ -15,6 +16,12 @@ struct ModeSelectionOverlay: View {
     @Environment(GamepadMenuInput.self) private var gamepad: GamepadMenuInput?
     /// The controller selection, once the player has moved it.
     @State private var gamepadSelection: StartScreenTarget?
+    /// The onboarding tips, shown one at a time next to the 1 Player card.
+    @State private var tips = TipGroup(.firstAvailable) {
+        SpinTip()
+        FreeMovementTip()
+        PowerUpTip()
+    }
 
     var body: some View {
         ZStack {
@@ -41,6 +48,9 @@ struct ModeSelectionOverlay: View {
         }
         .transition(.opacity)
         .environment(\.gamepadSelection, shownSelection)
+        .environment(\.startScreenTip, StartScreenTip(tip: tips.currentTip) { [gameState] action in
+            Self.handleTipAction(action, gameState: gameState)
+        })
         .onGamepadCommand(perform: handle)
     }
 
@@ -70,6 +80,13 @@ struct ModeSelectionOverlay: View {
         case .back:
             break
         }
+    }
+
+    /// Runs a tip's button: the free-movement tip switches the setting on.
+    private static func handleTipAction(_ action: Tips.Action, gameState: GameState) {
+        guard action.id == FreeMovementTip.enableActionID else { return }
+        gameState.isFreeMovementEnabled = true
+        FreeMovementTip().invalidate(reason: .actionPerformed)
     }
 
     private func content(_ arrangement: ModeSelectionContent.Arrangement) -> ModeSelectionContent {

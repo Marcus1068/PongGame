@@ -43,6 +43,16 @@ enum Difficulty: String, CaseIterable, Codable, Identifiable {
         }
     }
 
+    /// How much of its paddle movement the computer turns into spin. Easy
+    /// plays every ball straight.
+    var spinShare: CGFloat {
+        switch self {
+        case .easy: 0
+        case .medium: 0.35
+        case .hard: 0.6
+        }
+    }
+
     // MARK: - Free Movement
 
     /// How far toward the net the computer may go with free movement on, as a

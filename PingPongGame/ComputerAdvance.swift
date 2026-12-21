@@ -77,8 +77,7 @@ struct ComputerAdvance {
         guard let time = BallPrediction.time(toReach: faceLine, from: situation.ball, velocity: situation.ballVelocity),
               let arrival = BallPrediction.height(
                 atLine: faceLine,
-                from: situation.ball,
-                velocity: situation.ballVelocity,
+                for: situation.ballFlight,
                 court: situation.court,
                 ballRadius: situation.ballRadius
               )

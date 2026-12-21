@@ -576,6 +576,76 @@
         }
       }
     },
+    "aboutControlSpin" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move the paddle up or down as you hit to curve the ball"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schläger beim Treffen nach oben oder unten bewegen, damit der Ball eine Kurve fliegt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mueve la pala hacia arriba o abajo al golpear para curvar la bola"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déplacez la raquette vers le haut ou le bas en frappant pour courber la balle"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muovi la racchetta in su o in giù mentre colpisci per far curvare la palla"
+          }
+        }
+      }
+    },
+    "aboutControlSpinTitle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spin"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Effet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Efecto"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Effet"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Effetto"
+          }
+        }
+      }
+    },
     "controllerConnected" : {
       "comment" : "Message shown briefly when a game controller connects. The argument is the controller's name, such as \"DualSense Wireless Controller\".",
       "extractionState" : "manual",
@@ -1243,6 +1313,251 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sposta le racchette anche verso la rete, fino a una distanza di sicurezza dalla linea centrale."
+          }
+        }
+      }
+    },
+    "tipFreeMovementAction" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn On"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einschalten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attiva"
+          }
+        }
+      }
+    },
+    "tipFreeMovementMessage" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With free movement, your paddle can also move forward, up to just before the center line, to take the ball early."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit freier Bewegung fährt dein Schläger auch nach vorn, bis kurz vor die Mittellinie, und du erwischst den Ball früher."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con el movimiento libre, tu pala también avanza hasta poco antes de la línea central para golpear la bola antes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avec le déplacement libre, votre raquette avance aussi jusqu’à peu avant la ligne centrale pour prendre la balle plus tôt."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con il movimento libero la tua racchetta avanza anche fino a poco prima della linea centrale, così prendi la palla prima."
+          }
+        }
+      }
+    },
+    "tipFreeMovementTitle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Step Up to the Net"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rück ans Netz vor"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acércate a la red"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Montez au filet"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avanza verso la rete"
+          }
+        }
+      }
+    },
+    "tipPowerUpsMessage" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send the ball through a glowing symbol after your hit, and its power-up is yours."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spiel den Ball nach deinem Treffer durch ein leuchtendes Symbol, dann gehört dir das Power-up."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haz pasar la bola por un símbolo brillante después de tu golpe y el potenciador será tuyo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faites passer la balle sur un symbole lumineux après votre frappe, et le bonus est à vous."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fai passare la palla su un simbolo luminoso dopo il tuo colpo e il potenziamento è tuo."
+          }
+        }
+      }
+    },
+    "tipPowerUpsTitle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collect Power-Ups"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Power-ups einsammeln"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recoge potenciadores"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Récupérez des bonus"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raccogli potenziamenti"
+          }
+        }
+      }
+    },
+    "tipSpinMessage" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move your paddle quickly up or down as you hit, and the ball curves that way."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bewege deinen Schläger beim Treffen schnell nach oben oder unten, dann fliegt der Ball eine Kurve in diese Richtung."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mueve la pala rápido hacia arriba o hacia abajo al golpear y la bola se curvará en esa dirección."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déplacez vite votre raquette vers le haut ou le bas en frappant, et la balle s’incurve dans ce sens."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muovi rapidamente la racchetta in su o in giù mentre colpisci e la palla curverà in quella direzione."
+          }
+        }
+      }
+    },
+    "tipSpinTitle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Put Spin on the Ball"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib dem Ball Effet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dale efecto a la bola"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Donnez de l’effet à la balle"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dai effetto alla palla"
           }
         }
       }

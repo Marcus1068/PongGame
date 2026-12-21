@@ -4,6 +4,7 @@
 // them vertically when there is room, and side by side on short displays such
 // as a landscape iPhone or the outer display of a dual-screen iPhone.
 import SwiftUI
+import TipKit
 
 /// Game title with the tagline and a shortcut to the settings.
 struct ModeSelectionHeader: View {
@@ -112,6 +113,7 @@ struct ModeCardRow: View {
     var focusedMode: FocusState<GameMode?>.Binding
 
     @Environment(\.screenReservations) private var reservations
+    @Environment(\.startScreenTip) private var startScreenTip
 
     var body: some View {
         if reservations.fold != nil {
@@ -163,6 +165,7 @@ struct ModeCardRow: View {
         }
         .focused(focusedMode, equals: .onePlayer)
         .gamepadTarget(StartScreenTarget.mode(.onePlayer))
+        .popoverTip(startScreenTip.tip, action: startScreenTip.onAction)
     }
 
     private func twoPlayerCard(_ style: GameModeCard.Style) -> some View {

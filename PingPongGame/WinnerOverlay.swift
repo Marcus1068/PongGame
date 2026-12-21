@@ -46,6 +46,7 @@ struct WinnerOverlay: View {
         .transition(reduceMotion ? .opacity : .opacity.combined(with: .scale))
         .onAppear { playJingle() }
         .onDisappear(perform: stopJingle)
+        .requestsReviewAfterGoodMoments(winner: winner, gameState: gameState)
         .environment(\.gamepadSelection, shownSelection)
         .onGamepadCommand(perform: handle)
     }

@@ -50,6 +50,9 @@ final class PongScene: SKScene {
     // MARK: - Ball & Match State
 
     var ballVelocity = CGVector(dx: 0, dy: 0)
+    /// Spin from the last return, -1...1, which curves the ball up or down;
+    /// see BallSpin.swift.
+    var ballSpin: CGFloat = 0
     /// Where the ball was before this frame's move, so collisions can check the
     /// whole path instead of only the end point.
     var ballPositionBeforeMove = CGPoint.zero
@@ -111,6 +114,9 @@ final class PongScene: SKScene {
     /// can account for a paddle that moved toward the ball.
     var playerPaddleLastPosition = CGPoint.zero
     var opponentPaddleLastPosition = CGPoint.zero
+    /// How fast each paddle moves up and down, which sets the spin of a hit.
+    var playerPaddleMotion = PaddleMotion()
+    var opponentPaddleMotion = PaddleMotion()
 
     // MARK: - Audio
 
@@ -302,6 +308,7 @@ final class PongScene: SKScene {
         updatePaddlesForControllers(deltaTime: CGFloat(deltaTime))
 
         checkPowerUpCollection(currentTime: playTime)
+        trackPaddleMotion(deltaTime: CGFloat(deltaTime))
         checkCollisions(currentTime: currentTime)
         recordPaddlePositions()
         checkScore()

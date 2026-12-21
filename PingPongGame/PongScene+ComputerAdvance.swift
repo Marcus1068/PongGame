@@ -25,7 +25,10 @@ extension PongScene {
             paddle: opponentPaddle.position,
             paddleSize: CGSize(width: basePaddleWidth, height: opponentPaddleHeight),
             verticalSpeed: difficulty.trackingSpeed * courtSpeedScale,
-            playerAdvanceShare: playerShare
+            playerAdvanceShare: playerShare,
+            ballSpin: ballSpin,
+            baseBallSpeed: scaledBaseBallSpeed,
+            ballSpeedMultiplier: multiplier
         )
         let planner = ComputerAdvance(
             zone: paddleXRange(for: .playerTwo),

@@ -37,6 +37,7 @@ struct PongGameApp: App {
         // instead of the default category that stops other apps' audio.
         try? AVAudioSession.sharedInstance().setCategory(.ambient)
         #endif
+        OnboardingTips.configure()
     }
 
     var body: some Scene {

@@ -101,6 +101,9 @@ extension PongScene {
         rallyHitCount = 0
         lastHitter = nil
         currentSpeedMultiplier = 1
+        ballSpin = 0
+        playerPaddleMotion.reset()
+        opponentPaddleMotion.reset()
         spawnedPowerUp = nil
         removePowerUpNode()
         clearActivePowerUpVisuals()

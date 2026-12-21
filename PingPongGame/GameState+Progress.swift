@@ -16,6 +16,7 @@ extension GameState {
             announceMatchEnd(winner: winner)
         }
         finalizeProgress(winner: winner)
+        onboardingReporter?.matchDidFinish()
     }
 
     /// Folds the completed match into lifetime stats, achievements, and the local leaderboard.

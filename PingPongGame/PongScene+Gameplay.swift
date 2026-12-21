@@ -11,11 +11,14 @@ extension PongScene {
     func updateBallPosition(deltaTime: CGFloat) {
         let speedMultiplier = ballSpeedMultiplier
         ballPositionBeforeMove = ball.position
+        applyBallSpin(ballTime: deltaTime * speedMultiplier)
         ball.position.x += ballVelocity.dx * deltaTime * speedMultiplier
         ball.position.y += ballVelocity.dy * deltaTime * speedMultiplier
 
         if ball.position.y <= frame.minY + ballRadius || ball.position.y >= frame.maxY - ballRadius {
             ballVelocity.dy *= -1
+            // The wall takes the spin off the ball, so it doesn't curve back into it.
+            ballSpin = 0
             ball.position.y = max(frame.minY + ballRadius, min(frame.maxY - ballRadius, ball.position.y))
             playWallSound()
             flashBall()
@@ -160,20 +163,14 @@ extension PongScene {
         // the angle changes. Rally speed-ups come from `currentSpeedMultiplier`,
         // which is capped, so the speed cannot compound on off-center hits.
         let baseMagnitude = scaledBaseBallSpeed
-        var verticalComponent = hitPosition * baseMagnitude * 0.82
-
-        if pendingCurveOwner == side {
-            // Curve shot adds an extra vertical kick on the owner's next return,
-            // then immediately consumes the stored effect.
-            verticalComponent += (side == .playerOne ? -1 : 1) * baseMagnitude * GameConfig.curveShotStrength
-            pendingCurveOwner = nil
-            gameState?.showHighlight(String(localized: "Curve shot released"))
-        }
+        let verticalComponent = hitPosition * baseMagnitude * 0.82
+            + releaseCurveShot(for: side, baseMagnitude: baseMagnitude)
 
         // Rescale (dx, dy) back to the base speed, keeping the chosen angle.
         let scale = baseMagnitude / hypot(baseMagnitude, verticalComponent)
         ballVelocity.dx = baseMagnitude * scale * horizontalDirection
         ballVelocity.dy = verticalComponent * scale
+        applyReturnSpin(by: side)
         // Snap the ball just outside the paddle face so the next frame does not
         // start with the ball still intersecting the same paddle.
         let faceOffset = basePaddleWidth / 2 + ballRadius
@@ -216,6 +213,15 @@ extension PongScene {
         } else {
             rumbleControllers(.paddleHit, for: side)
         }
+    }
+
+    /// The extra vertical kick of a pending Curve Shot power-up on its
+    /// owner's return, or 0. Releasing it uses it up.
+    func releaseCurveShot(for side: WinnerSide, baseMagnitude: CGFloat) -> CGFloat {
+        guard pendingCurveOwner == side else { return 0 }
+        pendingCurveOwner = nil
+        gameState?.showHighlight(String(localized: "Curve shot released"))
+        return (side == .playerOne ? -1 : 1) * baseMagnitude * GameConfig.curveShotStrength
     }
 
     /// Whether returns speed the ball up: always in Endless, otherwise when

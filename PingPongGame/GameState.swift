@@ -103,6 +103,8 @@ final class GameState {
     /// Receives saved progress, such as Game Center, which mirrors
     /// achievements and records. Set by the app; tests leave it empty.
     @ObservationIgnored var progressReporter: (any PlayerProgressReporting)?
+    /// Learns what the player has discovered, for the onboarding tips.
+    @ObservationIgnored var onboardingReporter: (any OnboardingEventReporting)?
 
     // Storage state, internal so the persistence and iCloud extensions in
     // GameState+Persistence.swift and GameState+CloudSync.swift can reach it.
@@ -290,6 +292,7 @@ final class GameState {
         // stats and achievements are always from playerOne's perspective (see
         // finalizeProgress), so a power-up grabbed by the AI/Player 2 must not count.
         guard owner == .playerOne else { return }
+        onboardingReporter?.playerDidCollectPowerUp()
         currentMatchStats.powerUpsCollected += 1
         currentMatchStats.lastPowerUpsCollected.insert(powerUp)
         lifetimeStats.totalPowerUpsCollected += 1

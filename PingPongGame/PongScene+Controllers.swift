@@ -47,7 +47,7 @@ extension PongScene {
 
     /// How far one controller moves its paddle this frame.
     private func paddleMovement(for controller: GCController, deltaTime: CGFloat) -> CGVector {
-        let courtHeight = frame.height
+        let courtHeight = playfield.height
 
         if let gamepad = controller.extendedGamepad {
             var axis = CGVector(

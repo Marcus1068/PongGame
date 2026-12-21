@@ -53,7 +53,7 @@ extension PongScene {
         ball.strokeColor = currentVisualTheme.sceneBallStrokeColor
         ball.lineWidth = 2
         ball.glowWidth = currentVisualTheme.showsGlow ? 3 : 0
-        ball.position = CGPoint(x: frame.midX, y: frame.midY)
+        ball.position = CGPoint(x: frame.midX, y: playfield.midY)
 
         addChild(ball)
     }
@@ -64,11 +64,11 @@ extension PongScene {
         appliedPaddleInsets = paddleInsets
 
         playerPaddle = makePaddle(color: currentVisualTheme.scenePlayerColor, height: playerPaddleHeight)
-        playerPaddle.position = CGPoint(x: frame.maxX - paddleInsets.right, y: frame.midY)
+        playerPaddle.position = CGPoint(x: frame.maxX - paddleInsets.right, y: playfield.midY)
         addChild(playerPaddle)
 
         opponentPaddle = makePaddle(color: currentVisualTheme.sceneOpponentColor, height: opponentPaddleHeight)
-        opponentPaddle.position = CGPoint(x: frame.minX + paddleInsets.left, y: frame.midY)
+        opponentPaddle.position = CGPoint(x: frame.minX + paddleInsets.left, y: playfield.midY)
         addChild(opponentPaddle)
         recordPaddlePositions()
     }
@@ -95,7 +95,7 @@ extension PongScene {
     /// Resets the ball to center court and launches a new serve with a shallow,
     /// randomized angle so the rally starts quickly.
     func resetBall() {
-        ball.position = CGPoint(x: frame.midX, y: frame.midY)
+        ball.position = CGPoint(x: frame.midX, y: playfield.midY)
         clearBallTrail()
         returnPaddlesToBaseline()
         rallyHitCount = 0
@@ -174,15 +174,15 @@ extension PongScene {
             replayBuffer.removeAll(keepingCapacity: true)
             lastPointReplay.removeAll(keepingCapacity: true)
             gameState.storeReplayAvailability(false)
-            playerPaddle.position.y = frame.midY
-            opponentPaddle.position.y = frame.midY
+            playerPaddle.position.y = playfield.midY
+            opponentPaddle.position.y = playfield.midY
             applyOpponentPaddleShape()
             resetBall()
         case .playing:
             // A new match starts from the menu, or straight from the result
             // screen when another Endless run follows.
             if previousPhase == .modeSelection || previousPhase?.isWinner == true {
-                playerPaddle.position.y = frame.midY
+                playerPaddle.position.y = playfield.midY
                 applyOpponentPaddleShape()
                 resetBall()
             } else {
@@ -270,20 +270,20 @@ extension PongScene {
         )
         playerPaddle.position.y = clamp(
             playerPaddle.position.y,
-            min: frame.minY + playerPaddleHeight / 2,
-            max: frame.maxY - playerPaddleHeight / 2
+            min: playfield.minY + playerPaddleHeight / 2,
+            max: playfield.maxY - playerPaddleHeight / 2
         )
         opponentPaddle.position.y = clamp(
             opponentPaddle.position.y,
-            min: frame.minY + opponentPaddleHeight / 2,
-            max: frame.maxY - opponentPaddleHeight / 2
+            min: playfield.minY + opponentPaddleHeight / 2,
+            max: playfield.maxY - opponentPaddleHeight / 2
         )
     }
 
     /// Clamps the ball back inside the court after a size change.
     func clampBallToBounds() {
         ball.position.x = clamp(ball.position.x, min: frame.minX + ballRadius, max: frame.maxX - ballRadius)
-        ball.position.y = clamp(ball.position.y, min: frame.minY + ballRadius, max: frame.maxY - ballRadius)
+        ball.position.y = clamp(ball.position.y, min: playfield.minY + ballRadius, max: playfield.maxY - ballRadius)
     }
 
     /// Returns `value` limited to the inclusive `min...max` range.

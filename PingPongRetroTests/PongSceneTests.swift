@@ -92,9 +92,27 @@ struct PongSceneTests {
         let (scene, state) = makeLiveScene(mode: .endless)
         scene.update(10 + 1.0 / 60.0)
 
-        #expect(scene.opponentPaddleHeight == scene.size.height)
+        #expect(scene.opponentPaddleHeight == scene.playfield.height)
         #expect(state.gamePhase == .playing)
     }
+
+    #if os(macOS)
+    @Test func macCourtEndsBelowTheToolbarAndAboveTheWindowCorners() throws {
+        let (scene, _) = makeLiveScene(mode: .onePlayer)
+        let insets = GameConfig.macPlayfieldInsets
+        #expect(scene.playfield.maxY == scene.frame.maxY - insets.top)
+        #expect(scene.playfield.minY == scene.frame.minY + insets.bottom)
+
+        // A paddle pushed past either edge stops inside the court.
+        let paddle = try #require(scene.playerPaddle)
+        paddle.position.y = scene.frame.maxY
+        scene.clampPaddlesToBounds()
+        #expect(paddle.position.y + scene.playerPaddleHeight / 2 <= scene.playfield.maxY + 0.5)
+        paddle.position.y = scene.frame.minY
+        scene.clampPaddlesToBounds()
+        #expect(paddle.position.y - scene.playerPaddleHeight / 2 >= scene.playfield.minY - 0.5)
+    }
+    #endif
 
     @Test func onlyThePlayersReturnsCountInEndless() throws {
         let (scene, state) = makeLiveScene(mode: .endless)

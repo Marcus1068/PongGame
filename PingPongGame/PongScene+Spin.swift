@@ -10,7 +10,7 @@ extension PongScene {
     /// Measures how far each paddle moved up or down since the last frame,
     /// before the collision test decides whether one of them hit the ball.
     func trackPaddleMotion(deltaTime: CGFloat) {
-        let height = frame.height
+        let height = playfield.height
         playerPaddleMotion.record(
             verticalDistance: playerPaddle.position.y - playerPaddleLastPosition.y,
             deltaTime: deltaTime,
@@ -48,7 +48,7 @@ extension PongScene {
     func spinForReturn(by side: WinnerSide) -> CGFloat {
         guard let gameState else { return 0 }
         let motion = side == .playerOne ? playerPaddleMotion : opponentPaddleMotion
-        let spin = BallSpin.spin(forPaddleSpeed: motion.verticalSpeed, courtHeight: frame.height)
+        let spin = BallSpin.spin(forPaddleSpeed: motion.verticalSpeed, courtHeight: playfield.height)
         guard side == .playerTwo else { return spin }
         switch gameState.gameMode {
         case .twoPlayers: return spin

@@ -15,11 +15,11 @@ extension PongScene {
         ball.position.x += ballVelocity.dx * deltaTime * speedMultiplier
         ball.position.y += ballVelocity.dy * deltaTime * speedMultiplier
 
-        if ball.position.y <= frame.minY + ballRadius || ball.position.y >= frame.maxY - ballRadius {
+        if ball.position.y <= playfield.minY + ballRadius || ball.position.y >= playfield.maxY - ballRadius {
             ballVelocity.dy *= -1
             // The wall takes the spin off the ball, so it doesn't curve back into it.
             ballSpin = 0
-            ball.position.y = max(frame.minY + ballRadius, min(frame.maxY - ballRadius, ball.position.y))
+            ball.position.y = max(playfield.minY + ballRadius, min(playfield.maxY - ballRadius, ball.position.y))
             playWallSound()
             flashBall()
             triggerBounceHaptics()
@@ -65,7 +65,7 @@ extension PongScene {
             targetY = ball.position.y
         case .defensive:
             // Stay closer to center so the AI overcommits less on steep angles.
-            targetY = frame.midY + (ball.position.y - frame.midY) * 0.6
+            targetY = playfield.midY + (ball.position.y - playfield.midY) * 0.6
         case .aggressive:
             // Look slightly ahead in the ball's path, especially when the ball
             // is already traveling toward the AI paddle.
@@ -78,14 +78,14 @@ extension PongScene {
                 ball: ball.position,
                 ballVelocity: ballVelocity,
                 playerPaddleY: playerPaddle.position.y,
-                court: frame
+                court: playfield
             )
         }
 
         // Reaction bias lets lower difficulties drift partway back toward center
         // instead of perfectly chasing the computed target.
         let reactionBias = gameState.difficulty.reactionBias
-        let adjustedTarget = targetY * reactionBias + frame.midY * (1 - reactionBias)
+        let adjustedTarget = targetY * reactionBias + playfield.midY * (1 - reactionBias)
         if opponentPaddle.position.y < adjustedTarget - 4 {
             opponentPaddle.position.y += speed
         } else if opponentPaddle.position.y > adjustedTarget + 4 {

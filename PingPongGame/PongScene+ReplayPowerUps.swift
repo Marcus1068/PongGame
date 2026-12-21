@@ -61,7 +61,7 @@ extension PongScene {
         node.glowWidth = currentVisualTheme.showsGlow ? 6 : 0
         node.position = CGPoint(
             x: positionAvoidingFold(frame.midX),
-            y: CGFloat.random(in: frame.minY + 80 ... frame.maxY - 80)
+            y: CGFloat.random(in: playfield.minY + 80 ... max(playfield.minY + 80, playfield.maxY - 80))
         )
         node.zPosition = 3
         addChild(node)

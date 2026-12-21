@@ -25,7 +25,7 @@ extension PongScene {
             keyboard?.button(forKeyCode: key)?.isPressed ?? false
         }
         guard !remoteIsReadDirectly, !arrowIsHeld else { return }
-        let step = PaddleInputMath.moveCommandCourtHeights * frame.height
+        let step = PaddleInputMath.moveCommandCourtHeights * playfield.height
         pendingMoveCommandOffset.dx += direction.dx * step
         pendingMoveCommandOffset.dy += direction.dy * step
     }
@@ -33,7 +33,7 @@ extension PongScene {
     /// Plays out queued move-command nudges a little each frame.
     func applyPendingMoveCommands(deltaTime: CGFloat) {
         guard pendingMoveCommandOffset != .zero else { return }
-        let maxStep = PaddleInputMath.moveCommandCourtHeightsPerSecond * frame.height * deltaTime
+        let maxStep = PaddleInputMath.moveCommandCourtHeightsPerSecond * playfield.height * deltaTime
         let horizontal = PaddleInputMath.drainPendingMovement(pendingMoveCommandOffset.dx, maxStep: maxStep)
         let vertical = PaddleInputMath.drainPendingMovement(pendingMoveCommandOffset.dy, maxStep: maxStep)
         movePaddle(.playerOne, by: CGVector(dx: horizontal.movement, dy: vertical.movement))
@@ -74,7 +74,7 @@ extension PongScene {
         func isPressed(_ keys: GCKeyCode...) -> Bool {
             keys.contains { keyboard.button(forKeyCode: $0)?.isPressed ?? false }
         }
-        let courtHeight = frame.height
+        let courtHeight = playfield.height
 
         let playerDirection = PaddleInputMath.keyDirection(
             upPressed: isPressed(.keyW, .upArrow),

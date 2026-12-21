@@ -62,6 +62,13 @@ enum GameConfig {
     static let compactPhonePaddleEdgeInset: CGFloat = 56
     static let phoneSafeAreaPaddlePadding: CGFloat = 16
 
+    #if os(macOS)
+    /// How far the Mac court stays from the top and bottom of the window's
+    /// content: below the toolbar, which spans the window, and clear of the
+    /// rounded corners. The title bar comes on top of this.
+    static let macPlayfieldInsets: (top: CGFloat, bottom: CGFloat) = (top: 90, bottom: 16)
+    #endif
+
     /// Factor applied to ball and computer-paddle speed so a ball crosses a wide
     /// court in about the same time as a narrow one.
     static func courtSpeedScale(forWidth width: CGFloat) -> CGFloat {

@@ -21,6 +21,11 @@ final class GameState {
         didSet { persistPreferences() }
     }
 
+    /// The backdrop the scene draws behind the court.
+    var courtBackground: CourtBackground {
+        didSet { persistPreferences() }
+    }
+
     var ballSpeed: Double {
         didSet { persistPreferences() }
     }
@@ -134,6 +139,7 @@ final class GameState {
         ) ?? PlayerProgress()
 
         visualTheme = preferences.visualTheme
+        courtBackground = preferences.courtBackground
         ballSpeed = preferences.baseBallSpeed
         difficulty = preferences.difficulty
         aiStyle = preferences.aiStyle
@@ -293,10 +299,6 @@ final class GameState {
         persistProgress()
     }
 
-    func storeReplayAvailability(_ available: Bool) {
-        canReplayLastPoint = available
-    }
-
     /// Adds live (unpaused) frame time to the current match's played duration.
     func registerPlayTime(_ deltaTime: TimeInterval) {
         guard case .playing = gamePhase else { return }
@@ -325,11 +327,6 @@ final class GameState {
         } else {
             completeMatch(winner: .playerTwo)
         }
-    }
-
-    func setActivePowerUp(_ powerUp: PowerUpType?) {
-        activePowerUp = powerUp
-        powerUpStatusText = powerUp?.title
     }
 
     /// Shows a footer message. A message with a duration clears itself after that

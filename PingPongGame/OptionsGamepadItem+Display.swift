@@ -10,6 +10,7 @@ extension OptionsGamepadItem {
     var title: String {
         switch self {
         case .theme: String(localized: "Theme")
+        case .courtBackground: String(localized: .courtBackgroundTitle)
         case .haptics: String(localized: "Enable Haptics")
         case .fullScreen: String(localized: .fullScreenTitle)
         case .endScore: String(localized: "End Score")
@@ -29,6 +30,7 @@ extension OptionsGamepadItem {
     func subtitle(in gameState: GameState) -> String? {
         switch self {
         case .theme: gameState.visualTheme.detail
+        case .courtBackground: gameState.courtBackground.detail
         case .haptics: String(localized: "Use tactile feedback on supported devices.")
         case .speedBoosts: String(localized: "Increase rally intensity every few alternating hits.")
         case .ballSpeed: String(localized: "Sets the baseline pace before boosts and power-ups kick in.")
@@ -46,6 +48,7 @@ extension OptionsGamepadItem {
         }
         switch self {
         case .theme: return gameState.visualTheme.title
+        case .courtBackground: return gameState.courtBackground.title
         case .endScore: return gameState.maxScore.formatted()
         case .matchDuration: return gameState.matchDuration.title
         case .difficulty: return gameState.difficulty.title

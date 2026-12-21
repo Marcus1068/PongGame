@@ -13,6 +13,7 @@ extension GameState {
         // instead of encoding + writing on every intermediate frame.
         let preferences = GamePreferences(
             visualTheme: visualTheme,
+            courtBackground: courtBackground,
             baseBallSpeed: ballSpeed,
             difficulty: difficulty,
             aiStyle: aiStyle,

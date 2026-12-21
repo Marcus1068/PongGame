@@ -11,10 +11,11 @@ import UIKit
 #endif
 
 extension PongScene {
-    /// Emits a short burst of particles from the contact point when the ball hits a paddle.
-    /// Skipped with Reduce Motion, like the paddle pulse.
+    /// Emits a short burst of particles from the contact point when the ball hits a paddle,
+    /// and a ripple when the reactive backdrop is on. Skipped with Reduce Motion, like the paddle pulse.
     func createPaddleHitEffect(at position: CGPoint, color: SKColor) {
         guard !reducesMotion else { return }
+        addCourtBackgroundRipple(at: position, color: color)
         let particles = SKEmitterNode()
         particles.particleBirthRate = 180
         particles.numParticlesToEmit = 12

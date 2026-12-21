@@ -7,6 +7,7 @@ import Foundation
 /// User-adjustable settings that control visuals, difficulty, sound, and optional mechanics.
 struct GamePreferences: Codable, Hashable {
     var visualTheme: VisualTheme = .synthwave
+    var courtBackground: CourtBackground = .standard
     var baseBallSpeed: Double = 1.0
     var difficulty: Difficulty = .medium
     var aiStyle: AIStyle = .balanced
@@ -22,6 +23,7 @@ struct GamePreferences: Codable, Hashable {
 
     init(
         visualTheme: VisualTheme = .synthwave,
+        courtBackground: CourtBackground = .standard,
         baseBallSpeed: Double = 1.0,
         difficulty: Difficulty = .medium,
         aiStyle: AIStyle = .balanced,
@@ -35,6 +37,7 @@ struct GamePreferences: Codable, Hashable {
         enabledPowerUps: Set<PowerUpType> = Set(PowerUpType.allCases)
     ) {
         self.visualTheme = visualTheme
+        self.courtBackground = courtBackground
         self.baseBallSpeed = baseBallSpeed
         self.difficulty = difficulty
         self.aiStyle = aiStyle
@@ -50,6 +53,7 @@ struct GamePreferences: Codable, Hashable {
 
     private enum CodingKeys: String, CodingKey {
         case visualTheme
+        case courtBackground
         case isBlackAndWhite
         case baseBallSpeed
         case difficulty
@@ -73,6 +77,9 @@ struct GamePreferences: Codable, Hashable {
 
         visualTheme = try container.decodeIfPresent(VisualTheme.self, forKey: .visualTheme)
             ?? (legacyMonoMode ? .minimalMono : .synthwave)
+        // Saves from before the backdrop setting, or with an option this
+        // version doesn't know, start with the standard backdrop.
+        courtBackground = (try? container.decodeIfPresent(CourtBackground.self, forKey: .courtBackground)) ?? .standard
         baseBallSpeed = try container.decodeIfPresent(Double.self, forKey: .baseBallSpeed) ?? 1.0
         difficulty = try container.decodeIfPresent(Difficulty.self, forKey: .difficulty) ?? .medium
         aiStyle = try container.decodeIfPresent(AIStyle.self, forKey: .aiStyle) ?? .balanced
@@ -91,6 +98,7 @@ struct GamePreferences: Codable, Hashable {
     func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(visualTheme, forKey: .visualTheme)
+        try container.encode(courtBackground, forKey: .courtBackground)
         try container.encode(baseBallSpeed, forKey: .baseBallSpeed)
         try container.encode(difficulty, forKey: .difficulty)
         try container.encode(aiStyle, forKey: .aiStyle)

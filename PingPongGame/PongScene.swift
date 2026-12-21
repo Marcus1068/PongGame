@@ -42,6 +42,8 @@ final class PongScene: SKScene {
         maxAge: GameConfig.ballTrailGhostInterval * Double(GameConfig.ballTrailGhostCountRange.upperBound)
     )
     var sceneBackground: SKShapeNode!
+    /// The backdrop behind the court; see PongScene+CourtBackground.swift.
+    var courtBackgroundNodes = CourtBackgroundNodes()
     var powerUpNode: SKShapeNode?
     var powerUpLabel: SKLabelNode?
 
@@ -176,6 +178,7 @@ final class PongScene: SKScene {
     override func didMove(to view: SKView) {
         backgroundColor = .clear
         setupScene()
+        setupCourtBackground()
         setupCenterLine()
         setupBall()
         setupBallTrail()
@@ -199,6 +202,7 @@ final class PongScene: SKScene {
 
         centerLineContainer.removeAllChildren()
         setupCenterLine()
+        rebuildCourtBackground()
 
         // Keep a rally going at the same crossing time when the court is resized,
         // for example when a dual-screen iPhone opens or closes.
@@ -260,7 +264,9 @@ final class PongScene: SKScene {
         refreshReservedRegionLayoutIfNeeded(currentTime: currentTime)
         applyLiveSettingsIfNeeded()
         applyVisualThemeIfNeeded()
+        applyCourtBackgroundIfNeeded()
         handlePhaseTransitionIfNeeded()
+        updateCourtBackground(deltaTime: deltaTime)
 
         if isReplayingLastPoint {
             updateReplayFrame()

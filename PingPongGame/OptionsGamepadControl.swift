@@ -18,7 +18,7 @@ enum OptionsGamepadControl {
     /// volume is skipped while sound is off, since its slider is disabled.
     /// Haptics shows everywhere: it also switches game controller vibration.
     static func items(for gameState: GameState) -> [OptionsGamepadItem] {
-        var items: [OptionsGamepadItem] = [.theme, .haptics]
+        var items: [OptionsGamepadItem] = [.theme, .courtBackground, .haptics]
         #if os(macOS)
         items.append(.fullScreen)
         #endif
@@ -91,6 +91,8 @@ enum OptionsGamepadControl {
         }
         switch item {
         case .theme: gameState.visualTheme = next(gameState.visualTheme, in: VisualTheme.allCases)
+        case .courtBackground:
+            gameState.courtBackground = next(gameState.courtBackground, in: CourtBackground.allCases)
         case .endScore: gameState.maxScore = next(gameState.maxScore, in: endScores)
         case .matchDuration: gameState.matchDuration = next(gameState.matchDuration, in: MatchDuration.allCases)
         case .difficulty: gameState.difficulty = next(gameState.difficulty, in: Difficulty.allCases)

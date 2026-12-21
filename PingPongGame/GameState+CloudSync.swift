@@ -42,6 +42,7 @@ extension GameState {
         if let preferences {
             isApplyingCloudChange = true
             visualTheme = preferences.visualTheme
+            courtBackground = preferences.courtBackground
             ballSpeed = preferences.baseBallSpeed
             difficulty = preferences.difficulty
             aiStyle = preferences.aiStyle

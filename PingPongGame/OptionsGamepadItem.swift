@@ -7,6 +7,7 @@ import Foundation
 /// A selectable row on the Settings screen.
 enum OptionsGamepadItem: Hashable {
     case theme
+    case courtBackground
     case haptics
     case fullScreen
     case endScore
@@ -36,7 +37,7 @@ extension OptionsGamepadItem {
     /// The card this row sits in.
     var section: Section {
         switch self {
-        case .theme, .haptics, .fullScreen: .visuals
+        case .theme, .courtBackground, .haptics, .fullScreen: .visuals
         case .endScore, .matchDuration, .speedBoosts: .matchRules
         case .difficulty, .aiStyle, .ballSpeed, .freeMovement: .gameplay
         case .powerUp: .powerUps

@@ -106,6 +106,23 @@ struct OptionsView: View {
                         .foregroundStyle(.secondary)
                 }
                 .optionsGamepadRow(.theme)
+                VStack(alignment: .leading, spacing: 10) {
+                    Text(.courtBackgroundTitle)
+                        .font(.headline)
+                    Picker(selection: $gameState.courtBackground) {
+                        ForEach(CourtBackground.allCases) { background in
+                            Text(background.title).tag(background)
+                        }
+                    } label: {
+                        Text(.courtBackgroundTitle)
+                    }
+                    .pickerStyle(.menu)
+
+                    Text(gameState.courtBackground.detail)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+                .optionsGamepadRow(.courtBackground)
                 SettingsToggleRow(
                     title: "Enable Haptics",
                     subtitle: "Use tactile feedback on supported devices.",

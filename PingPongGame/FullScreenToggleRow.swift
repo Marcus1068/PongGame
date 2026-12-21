@@ -9,7 +9,13 @@ import AppKit
 import SwiftUI
 
 /// A toggle that enters or leaves full-screen mode for the main game window.
+///
+/// macOS can't switch a window to full screen while Settings is attached to it
+/// as a sheet, so changing the toggle closes Settings and then switches.
 struct FullScreenToggleRow: View {
+    /// Closes the Settings sheet.
+    let onCloseSettings: () -> Void
+
     @State private var isFullScreen = false
 
     var body: some View {
@@ -21,11 +27,9 @@ struct FullScreenToggleRow: View {
                     .foregroundStyle(.secondary)
             }
         }
-        .onAppear { isFullScreen = Self.gameWindow?.styleMask.contains(.fullScreen) ?? false }
+        .onAppear { isFullScreen = GameWindowFullScreen.isFullScreen }
         .onChange(of: isFullScreen) { _, newValue in
-            guard let window = Self.gameWindow,
-                  window.styleMask.contains(.fullScreen) != newValue else { return }
-            window.toggleFullScreen(nil)
+            GameWindowFullScreen.set(newValue, closeSheet: onCloseSettings)
         }
         .task {
             // Keep the toggle in sync with the green button / keyboard shortcut.
@@ -40,11 +44,6 @@ struct FullScreenToggleRow: View {
                 isFullScreen = false
             }
         }
-    }
-
-    /// The main game window (the sheet itself is a separate child window).
-    static var gameWindow: NSWindow? {
-        NSApp.mainWindow ?? NSApp.windows.first { $0.styleMask.contains(.titled) }
     }
 }
 #endif

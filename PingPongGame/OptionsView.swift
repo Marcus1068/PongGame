@@ -130,7 +130,7 @@ struct OptionsView: View {
                 )
                 .optionsGamepadRow(.haptics)
                 #if os(macOS)
-                FullScreenToggleRow()
+                FullScreenToggleRow(onCloseSettings: onDismiss)
                     .optionsGamepadRow(.fullScreen)
                 #endif
             }
@@ -301,7 +301,7 @@ extension OptionsView {
         case .activate:
             guard let selection = shownSelection else { return }
             if selection == .fullScreen {
-                toggleFullScreen()
+                setFullScreen(!isFullScreen)
             } else {
                 OptionsGamepadControl.activate(selection, in: gameState)
             }
@@ -310,18 +310,20 @@ extension OptionsView {
         }
     }
 
-    /// Enters or leaves full screen; the Full Screen switch follows the window.
+    /// Enters or leaves full screen. Settings close first, since macOS can't
+    /// switch a window with an open sheet.
     private func setFullScreen(_ isOn: Bool) {
         #if os(macOS)
-        guard let window = FullScreenToggleRow.gameWindow,
-              window.styleMask.contains(.fullScreen) != isOn else { return }
-        window.toggleFullScreen(nil)
+        GameWindowFullScreen.set(isOn, closeSheet: onDismiss)
         #endif
     }
 
-    private func toggleFullScreen() {
+    /// Whether the game window is in full-screen mode.
+    private var isFullScreen: Bool {
         #if os(macOS)
-        FullScreenToggleRow.gameWindow?.toggleFullScreen(nil)
+        GameWindowFullScreen.isFullScreen
+        #else
+        false
         #endif
     }
 }

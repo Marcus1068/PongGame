@@ -2241,6 +2241,150 @@
         }
       }
     },
+    "controlsHintController" : {
+      "comment" : "Control hint under the court on Mac, iPhone and iPad in a one-player match while a game controller is connected.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stick oder Steuerkreuz bewegt   •   Menütaste pausiert"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stick or D-pad moves   •   Menu button pauses"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El stick o la cruceta mueven   •   El botón Menú pausa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stick ou croix directionnelle pour bouger   •   Le bouton Menu met en pause"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stick o croce direzionale per muoverti   •   Il tasto Menu mette in pausa"
+          }
+        }
+      }
+    },
+    "controlsHintControllerAndTouch" : {
+      "comment" : "iPhone and iPad control hint in a two-player match with one game controller: the controller moves the right paddle, touching the left half of the screen moves the left one.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controller: rechter Schläger   •   Linke Bildschirmseite: linker Schläger   •   Menütaste pausiert"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controller: right paddle   •   Left side of the screen: left paddle   •   Menu button pauses"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controlador: pala derecha   •   Lado izquierdo de la pantalla: pala izquierda   •   El botón Menú pausa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manette : raquette droite   •   Côté gauche de l'écran : raquette gauche   •   Le bouton Menu met en pause"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controller: racchetta destra   •   Lato sinistro dello schermo: racchetta sinistra   •   Il tasto Menu mette in pausa"
+          }
+        }
+      }
+    },
+    "controlsHintMacControllerAndKeys" : {
+      "comment" : "Mac control hint in a two-player match with one game controller: the controller moves the right paddle, the I/K keys the left one.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controller: rechter Schläger   •   I/K: linker Schläger   •   Menütaste oder Leertaste pausiert"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controller: right paddle   •   I/K: left paddle   •   Menu button or Space pauses"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controlador: pala derecha   •   I/K: pala izquierda   •   El botón Menú o Espacio pausa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manette : raquette droite   •   I/K : raquette gauche   •   Bouton Menu ou Espace met en pause"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controller: racchetta destra   •   I/K: racchetta sinistra   •   Tasto Menu o Spazio mette in pausa"
+          }
+        }
+      }
+    },
+    "controlsHintMacControllerAndKeysFree" : {
+      "comment" : "Mac control hint in a two-player match with one game controller and free paddle movement: the controller moves the right paddle, the I/J/K/L keys the left one.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controller: rechter Schläger   •   I/J/K/L: linker Schläger   •   Menütaste oder Leertaste pausiert"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controller: right paddle   •   I/J/K/L: left paddle   •   Menu button or Space pauses"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controlador: pala derecha   •   I/J/K/L: pala izquierda   •   El botón Menú o Espacio pausa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manette : raquette droite   •   I/J/K/L : raquette gauche   •   Bouton Menu ou Espace met en pause"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controller: racchetta destra   •   I/J/K/L: racchetta sinistra   •   Tasto Menu o Spazio mette in pausa"
+          }
+        }
+      }
+    },
     "controlsHintMacFree" : {
       "comment" : "Mac control hint under the court in a one-player match with free paddle movement.",
       "extractionState" : "manual",
@@ -2309,6 +2453,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Giocatore 1: W/A/S/D o frecce   •   Giocatore 2: I/J/K/L   •   Spazio mette in pausa"
+          }
+        }
+      }
+    },
+    "controlsHintTwoControllers" : {
+      "comment" : "Control hint under the court on Mac, iPhone and iPad in a two-player match with two game controllers connected.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erster Controller: rechter Schläger   •   Zweiter Controller: linker Schläger   •   Menütaste pausiert"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "First controller: right paddle   •   Second controller: left paddle   •   Menu button pauses"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Primer controlador: pala derecha   •   Segundo controlador: pala izquierda   •   El botón Menú pausa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Première manette : raquette droite   •   Deuxième manette : raquette gauche   •   Le bouton Menu met en pause"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Primo controller: racchetta destra   •   Secondo controller: racchetta sinistra   •   Il tasto Menu mette in pausa"
           }
         }
       }

@@ -1,6 +1,8 @@
 // ControlsHint.swift
 //
 // The short reminder of the controls shown below the court during a match.
+// On the Mac, iPhone and iPad it switches to the controller buttons as soon
+// as a game controller is connected.
 
 import SwiftUI
 
@@ -9,20 +11,11 @@ import SwiftUI
 struct ControlsHint: View {
     let isTwoPlayers: Bool
     let isFreeMovementEnabled: Bool
+    /// Connected game controllers; Apple TV names them in every hint anyway.
+    var controllerCount = 0
 
     var body: some View {
-        #if os(macOS)
-        Group {
-            switch (isTwoPlayers, isFreeMovementEnabled) {
-            case (true, true): Text(.controlsHintMacTwoPlayersFree)
-            case (true, false): Text("Player 1: W/S or ↑↓   •   Player 2: I/K   •   Space pauses")
-            case (false, true): Text(.controlsHintMacFree)
-            case (false, false): Text("Use W/S or Arrow Keys to move   •   Space pauses")
-            }
-        }
-        .font(.caption)
-        .foregroundStyle(.white.opacity(0.5))
-        #elseif os(tvOS)
+        #if os(tvOS)
         // Fainter than elsewhere: it stays on screen for the whole match.
         Group {
             if isTwoPlayers {
@@ -36,9 +29,24 @@ struct ControlsHint: View {
         .font(.caption)
         .foregroundStyle(.white.opacity(0.3))
         #else
-        Text(isTwoPlayers ? "Left side controls Player 2   •   Right side controls Player 1" : "Touch and drag to move")
-            .font(.caption)
-            .foregroundStyle(.white.opacity(0.5))
+        Group {
+            switch ControlsHintKind.kind(isTwoPlayers: isTwoPlayers, controllerCount: controllerCount) {
+            case .builtIn:
+                BuiltInControlsHint(isTwoPlayers: isTwoPlayers, isFreeMovementEnabled: isFreeMovementEnabled)
+            case .controller:
+                Text(.controlsHintController)
+            case .controllerAndBuiltIn:
+                #if os(macOS)
+                Text(isFreeMovementEnabled ? .controlsHintMacControllerAndKeysFree : .controlsHintMacControllerAndKeys)
+                #else
+                Text(.controlsHintControllerAndTouch)
+                #endif
+            case .twoControllers:
+                Text(.controlsHintTwoControllers)
+            }
+        }
+        .font(.caption)
+        .foregroundStyle(.white.opacity(0.5))
         #endif
     }
 }

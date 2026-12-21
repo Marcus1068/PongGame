@@ -190,7 +190,8 @@ struct PongGameView: View {
 
             ControlsHint(
                 isTwoPlayers: gameState.gameMode == .twoPlayers,
-                isFreeMovementEnabled: gameState.isFreeMovementEnabled
+                isFreeMovementEnabled: gameState.isFreeMovementEnabled,
+                controllerCount: gamepad?.connectedCount ?? 0
             )
         }
     }

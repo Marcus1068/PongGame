@@ -14,9 +14,12 @@ import Observation
 final class GamepadMenuInput {
     /// The most recent command, or `nil` before the first one.
     private(set) var latestEvent: GamepadMenuEvent?
+    /// How many gamepads are connected.
+    private(set) var connectedCount = 0
+
     /// Whether a gamepad is connected. Screens only show their selection
     /// highlight then, so mouse and keyboard players never see it.
-    private(set) var isConnected = false
+    var isConnected: Bool { connectedCount > 0 }
 
     /// Deflection of the left stick that counts as a direction.
     private static let stickThreshold: Float = 0.5
@@ -27,8 +30,8 @@ final class GamepadMenuInput {
         var serial = 0
         while !Task.isCancelled {
             let gamepads = GCController.controllers().compactMap(\.extendedGamepad)
-            if isConnected == gamepads.isEmpty {
-                isConnected = !gamepads.isEmpty
+            if connectedCount != gamepads.count {
+                connectedCount = gamepads.count
             }
 
             let held = gamepads.reduce(into: Set<GamepadMenuCommand>()) { held, gamepad in

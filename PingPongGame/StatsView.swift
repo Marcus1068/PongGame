@@ -74,9 +74,11 @@ struct StatsView: View {
                                     .tvScrollStop()
                             }
                             lifetimeBreakdownCard.tvScrollStop()
-                            leaderboardCard.tvScrollStop()
+                            // Balances the columns; a single column ends with it.
+                            if SheetLayout.usesTwoColumns { leaderboardCard.tvScrollStop() }
                         } trailing: {
                             achievementsCard.tvScrollStop()
+                            if !SheetLayout.usesTwoColumns { leaderboardCard.tvScrollStop() }
                         }
                     } else {
                         SheetColumns {

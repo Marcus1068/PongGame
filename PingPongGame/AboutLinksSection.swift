@@ -14,6 +14,8 @@ struct AboutLinksSection: View {
             #if os(tvOS)
             VStack(alignment: .leading, spacing: 6) {
                 Text(.aboutLinksDetailTV)
+                    // Wraps in the narrow column instead of being cut off.
+                    .fixedSize(horizontal: false, vertical: true)
                 // The address is the same in every language.
                 Text(verbatim: "marcus1068.github.io/PongGame")
                     .foregroundStyle(.cyan)
@@ -22,7 +24,7 @@ struct AboutLinksSection: View {
             .foregroundStyle(.secondary)
 
             // Each code gets an equal share of the card's width.
-            HStack(alignment: .top) {
+            HStack(alignment: .top, spacing: 12) {
                 AboutQRCodeTile(title: .aboutWebsiteButton, destination: AppLinks.website)
                     .frame(maxWidth: .infinity)
                 AboutQRCodeTile(title: .aboutSupportButton, destination: AppLinks.support)

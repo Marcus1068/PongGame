@@ -28,8 +28,9 @@ struct AboutQRCodeTile: View {
                     .padding(14)
                     .background(.white, in: .rect(cornerRadius: 16))
             }
+            // Small enough for the longest page name to fit in half the screen.
             Text(title)
-                .font(.headline)
+                .font(.callout.bold())
                 .foregroundStyle(.white)
         }
         .accessibilityElement(children: .combine)

@@ -243,7 +243,14 @@ extension PongScene {
     /// Displays a short banner in the middle of the court when a rally speed
     /// boost activates, clear of the score header and the controls.
     func showSpeedBoostEffect() {
-        let label = SKLabelNode(text: String(localized: "SPEED BOOST"))
+        showCourtBanner(String(localized: "SPEED BOOST"))
+    }
+
+    /// Flashes `text` in a rounded box in the middle of the court for about
+    /// eight tenths of a second by default, in the theme's banner colors.
+    /// - Parameter hold: How long the banner stays fully visible.
+    func showCourtBanner(_ text: String, hold: TimeInterval = 0.5) {
+        let label = SKLabelNode(text: text)
         label.fontName = "AvenirNext-Bold"
         label.fontSize = 30
         label.fontColor = currentVisualTheme.speedBoostTextColor
@@ -252,7 +259,10 @@ extension PongScene {
         label.position = CGPoint(x: bannerCenterX, y: frame.midY)
         label.zPosition = 999
 
-        let background = SKShapeNode(rectOf: CGSize(width: 250, height: 52), cornerRadius: 18)
+        // Wide enough for the longest translation, but never narrower than
+        // the original banner.
+        let width = max(250, label.frame.width + 48)
+        let background = SKShapeNode(rectOf: CGSize(width: width, height: 52), cornerRadius: 18)
         background.fillColor = currentVisualTheme.speedBoostBackgroundColor
         background.strokeColor = .clear
         background.alpha = 0
@@ -264,13 +274,13 @@ extension PongScene {
 
         background.run(.sequence([
             .fadeAlpha(to: 0.9, duration: 0.1),
-            .wait(forDuration: 0.5),
+            .wait(forDuration: hold),
             .fadeOut(withDuration: 0.2),
             .removeFromParent()
         ]))
         label.run(.sequence([
             .fadeIn(withDuration: 0.1),
-            .wait(forDuration: 0.5),
+            .wait(forDuration: hold),
             .fadeOut(withDuration: 0.2),
             .removeFromParent()
         ]))

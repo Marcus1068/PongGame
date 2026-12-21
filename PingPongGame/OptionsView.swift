@@ -43,7 +43,7 @@ struct OptionsView: View {
                         .id(OptionsGamepadItem.Section.gameplay)
                     PowerUpsOptionsCard(gameState: gameState)
                         .id(OptionsGamepadItem.Section.powerUps)
-                    audioCard
+                    AudioOptionsCard(gameState: gameState)
                         .id(OptionsGamepadItem.Section.audio)
                 }
                 .scrollTargetLayout()
@@ -165,6 +165,13 @@ struct OptionsView: View {
                     isOn: $gameState.isSpeedBoostEnabled
                 )
                 .optionsGamepadRow(.speedBoosts)
+
+                SettingsToggleRow(
+                    title: .winByTwoTitle,
+                    detail: .winByTwoDetail,
+                    isOn: $gameState.isWinByTwoEnabled
+                )
+                .optionsGamepadRow(.winByTwo)
             }
         }
     }
@@ -225,37 +232,6 @@ struct OptionsView: View {
                     isOn: $gameState.isFreeMovementEnabled
                 )
                 .optionsGamepadRow(.freeMovement)
-            }
-        }
-    }
-
-    private var audioCard: some View {
-        OptionsSection(title: "Audio") {
-            VStack(alignment: .leading, spacing: 14) {
-                SettingsToggleRow(
-                    title: "Sound Effects",
-                    subtitle: "Enable synthesized paddle hits, wall bounces, and celebration sounds.",
-                    isOn: $gameState.isSoundEnabled
-                )
-                .optionsGamepadRow(.sound)
-
-                VStack(alignment: .leading, spacing: 10) {
-                    Text("Volume")
-                        .font(.headline)
-
-                    ValueSlider(value: $gameState.soundVolume, range: 0 ... 1, buttonStep: 0.1)
-                        .accessibilityLabel("Volume")
-                        .disabled(!gameState.isSoundEnabled)
-
-                    Text(
-                        gameState.isSoundEnabled
-                            ? "\(Int((gameState.soundVolume * 100).rounded()))%"
-                            : String(localized: "Muted")
-                    )
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                }
-                .optionsGamepadRow(.volume)
             }
         }
     }

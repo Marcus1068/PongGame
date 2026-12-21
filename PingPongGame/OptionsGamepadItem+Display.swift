@@ -16,6 +16,7 @@ extension OptionsGamepadItem {
         case .endScore: String(localized: "End Score")
         case .matchDuration: String(localized: "Match Duration")
         case .speedBoosts: String(localized: "Rally Speed Boosts")
+        case .winByTwo: String(localized: .winByTwoTitle)
         case .difficulty: String(localized: "Difficulty")
         case .aiStyle: String(localized: "AI Style")
         case .ballSpeed: String(localized: "Base Ball Speed")
@@ -23,6 +24,8 @@ extension OptionsGamepadItem {
         case .powerUp(let powerUp): powerUp.title
         case .sound: String(localized: "Sound Effects")
         case .volume: String(localized: "Volume")
+        case .music: String(localized: .musicTitle)
+        case .musicVolume: String(localized: .musicVolumeTitle)
         }
     }
 
@@ -31,13 +34,22 @@ extension OptionsGamepadItem {
         switch self {
         case .theme: gameState.visualTheme.detail
         case .courtBackground: gameState.courtBackground.detail
+        case .powerUp(let powerUp): powerUp.detail
+        default: fixedSubtitle
+        }
+    }
+
+    /// The explanation of a setting whose text doesn't depend on its value.
+    private var fixedSubtitle: String? {
+        switch self {
         case .haptics: String(localized: "Use tactile feedback on supported devices.")
         case .speedBoosts: String(localized: "Increase rally intensity every few alternating hits.")
+        case .winByTwo: String(localized: .winByTwoDetail)
         case .ballSpeed: String(localized: "Sets the baseline pace before boosts and power-ups kick in.")
         case .freeMovement: String(localized: .freeMovementDetail)
-        case .powerUp(let powerUp): powerUp.detail
         case .sound: String(localized: "Enable synthesized paddle hits, wall bounces, and celebration sounds.")
-        case .fullScreen, .endScore, .matchDuration, .difficulty, .aiStyle, .volume: nil
+        case .music: String(localized: .musicDetail)
+        default: nil
         }
     }
 
@@ -56,7 +68,9 @@ extension OptionsGamepadItem {
         case .ballSpeed:
             let speed = gameState.ballSpeed.formatted(.number.precision(.fractionLength(1)))
             return String(localized: "\(speed)x")
-        case .volume: return gameState.soundVolume.formatted(.percent.precision(.fractionLength(0)))
+        case .volume, .musicVolume:
+            let volume = self == .volume ? gameState.soundVolume : gameState.musicVolume
+            return volume.formatted(.percent.precision(.fractionLength(0)))
         default: return ""
         }
     }

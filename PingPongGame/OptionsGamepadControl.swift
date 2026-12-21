@@ -14,19 +14,24 @@ enum OptionsGamepadControl {
     /// Step of the volume, which ranges from 0 to 1.
     static let volumeStep = 0.1
 
-    /// The rows in screen order. Full screen only exists on the Mac, and the
-    /// volume is skipped while sound is off, since its slider is disabled.
+    /// The rows in screen order. Full screen only exists on the Mac, and each
+    /// volume is skipped while its sound is off, since its slider is disabled.
     /// Haptics shows everywhere: it also switches game controller vibration.
     static func items(for gameState: GameState) -> [OptionsGamepadItem] {
         var items: [OptionsGamepadItem] = [.theme, .courtBackground, .haptics]
         #if os(macOS)
         items.append(.fullScreen)
         #endif
-        items += [.endScore, .matchDuration, .speedBoosts, .difficulty, .aiStyle, .ballSpeed, .freeMovement]
+        items += [.endScore, .matchDuration, .speedBoosts, .winByTwo]
+        items += [.difficulty, .aiStyle, .ballSpeed, .freeMovement]
         items += PowerUpType.allCases.map(OptionsGamepadItem.powerUp)
         items.append(.sound)
         if gameState.isSoundEnabled {
             items.append(.volume)
+        }
+        items.append(.music)
+        if gameState.isMusicEnabled {
+            items.append(.musicVolume)
         }
         return items
     }
@@ -46,6 +51,9 @@ enum OptionsGamepadControl {
         case .volume:
             let change = Double(step) * volumeStep
             gameState.soundVolume = ValueStepper.stepped(gameState.soundVolume, by: change, in: 0 ... 1)
+        case .musicVolume:
+            let change = Double(step) * volumeStep
+            gameState.musicVolume = ValueStepper.stepped(gameState.musicVolume, by: change, in: 0 ... 1)
         default:
             stepChoice(item, by: step, wrapping: false, in: gameState)
         }
@@ -66,9 +74,11 @@ enum OptionsGamepadControl {
         switch item {
         case .haptics: gameState.isHapticsEnabled
         case .speedBoosts: gameState.isSpeedBoostEnabled
+        case .winByTwo: gameState.isWinByTwoEnabled
         case .freeMovement: gameState.isFreeMovementEnabled
         case .powerUp(let powerUp): gameState.enabledPowerUps.contains(powerUp)
         case .sound: gameState.isSoundEnabled
+        case .music: gameState.isMusicEnabled
         default: nil
         }
     }
@@ -77,9 +87,11 @@ enum OptionsGamepadControl {
         switch item {
         case .haptics: gameState.isHapticsEnabled = isOn
         case .speedBoosts: gameState.isSpeedBoostEnabled = isOn
+        case .winByTwo: gameState.isWinByTwoEnabled = isOn
         case .freeMovement: gameState.isFreeMovementEnabled = isOn
         case .powerUp(let powerUp): setPowerUp(powerUp, enabled: isOn, in: gameState)
         case .sound: gameState.isSoundEnabled = isOn
+        case .music: gameState.isMusicEnabled = isOn
         default: break
         }
     }

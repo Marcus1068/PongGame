@@ -14,9 +14,10 @@ extension GameState {
     }
 
     /// Announces who won the point and the new score.
-    func announcePoint(for side: WinnerSide) {
+    func announcePoint(for side: WinnerSide, isMatchPoint: Bool = false) {
         let pointFor = String(localized: .pointAnnouncement(gameMode.displayName(for: side)))
-        announce("\(pointFor) \(spokenScore)")
+        let matchPoint = isMatchPoint ? " " + String(localized: .matchPointHighlight) : ""
+        announce("\(pointFor) \(spokenScore)\(matchPoint)")
     }
 
     /// Announces the winner together with the final score.

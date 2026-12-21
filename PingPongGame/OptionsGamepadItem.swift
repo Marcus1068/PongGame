@@ -13,6 +13,7 @@ enum OptionsGamepadItem: Hashable {
     case endScore
     case matchDuration
     case speedBoosts
+    case winByTwo
     case difficulty
     case aiStyle
     case ballSpeed
@@ -20,6 +21,8 @@ enum OptionsGamepadItem: Hashable {
     case powerUp(PowerUpType)
     case sound
     case volume
+    case music
+    case musicVolume
 }
 
 extension OptionsGamepadItem {
@@ -38,10 +41,10 @@ extension OptionsGamepadItem {
     var section: Section {
         switch self {
         case .theme, .courtBackground, .haptics, .fullScreen: .visuals
-        case .endScore, .matchDuration, .speedBoosts: .matchRules
+        case .endScore, .matchDuration, .speedBoosts, .winByTwo: .matchRules
         case .difficulty, .aiStyle, .ballSpeed, .freeMovement: .gameplay
         case .powerUp: .powerUps
-        case .sound, .volume: .audio
+        case .sound, .volume, .music, .musicVolume: .audio
         }
     }
 }

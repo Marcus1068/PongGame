@@ -50,8 +50,11 @@ extension GameState {
             matchDuration = preferences.matchDuration
             isSpeedBoostEnabled = preferences.speedBoostEnabled
             isFreeMovementEnabled = preferences.freeMovementEnabled
+            isWinByTwoEnabled = preferences.winByTwoEnabled
             isSoundEnabled = preferences.soundEnabled
             soundVolume = preferences.soundVolume
+            isMusicEnabled = preferences.musicEnabled
+            musicVolume = preferences.musicVolume
             isHapticsEnabled = preferences.hapticsEnabled
             enabledPowerUps = preferences.enabledPowerUps
             isApplyingCloudChange = false

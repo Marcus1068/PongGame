@@ -87,7 +87,12 @@ struct MatchRulesSummary: View {
     var body: some View {
         // Flush rows on the same glass panel as the mode cards.
         VStack(alignment: .leading, spacing: 6) {
-            MatchRuleRow(text: String(localized: "First to \(gameState.maxScore)"), systemImage: "target")
+            MatchRuleRow(
+                text: gameState.isWinByTwoEnabled
+                    ? String(localized: .rulesFirstToWinByTwo(gameState.maxScore))
+                    : String(localized: "First to \(gameState.maxScore)"),
+                systemImage: "target"
+            )
             MatchRuleRow(text: gameState.matchDuration.title, systemImage: "timer")
             MatchRuleRow(text: String(localized: "AI: \(gameState.aiStyle.title)"), systemImage: "brain")
             MatchRuleRow(

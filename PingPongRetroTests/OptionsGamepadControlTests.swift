@@ -18,9 +18,10 @@ struct OptionsGamepadControlTests {
     @Test func volumeRowIsOnlyOfferedWithSoundOn() {
         let state = makeState()
         state.isSoundEnabled = true
-        #expect(OptionsGamepadControl.items(for: state).last == .volume)
+        #expect(OptionsGamepadControl.items(for: state).contains(.volume))
         state.isSoundEnabled = false
-        #expect(OptionsGamepadControl.items(for: state).last == .sound)
+        #expect(!OptionsGamepadControl.items(for: state).contains(.volume))
+        #expect(OptionsGamepadControl.items(for: state).contains(.sound))
     }
 
     @Test func leftAndRightStepThroughChoicesAndStopAtTheEnds() {

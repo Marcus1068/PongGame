@@ -15,6 +15,7 @@ struct ContentView: View {
     @State private var controllerMonitor = ControllerConnectionMonitor()
     @State private var gameCenter = GameCenterService()
     @State private var onboardingTips = OnboardingTips()
+    @State private var music = BackgroundMusicPlayer()
     /// Set when the stats close to open the Game Center dashboard.
     @State private var showsGameCenterAfterSheet = false
     @Environment(\.scenePhase) private var scenePhase
@@ -67,6 +68,9 @@ struct ContentView: View {
         }
         .onChange(of: gameState.isFreeMovementEnabled, initial: true, updateTipRules)
         .onChange(of: gameState.enabledPowerUps.isEmpty, initial: true, updateTipRules)
+        .onChange(of: gameState.gamePhase, initial: true, updateMusic)
+        .onChange(of: gameState.isMusicEnabled, updateMusic)
+        .onChange(of: gameState.musicVolume, updateMusic)
         .publishesScreenReservations()
         // A sheet in front takes the controller; the screens behind it wait.
         .environment(\.gamepadEventsEnabled, activeSheet == nil)
@@ -173,6 +177,12 @@ struct ContentView: View {
             isFreeMovementOn: gameState.isFreeMovementEnabled,
             arePowerUpsOn: !gameState.enabledPowerUps.isEmpty
         )
+    }
+
+    /// Plays, pauses or stops the background loop to match the game.
+    private func updateMusic() {
+        let action = BackgroundMusicPolicy.action(for: gameState.gamePhase, isEnabled: gameState.isMusicEnabled)
+        music.apply(action, volume: gameState.musicVolume)
     }
 
     /// Dismisses the active sheet and resumes the match if it was paused for presentation.

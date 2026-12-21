@@ -71,6 +71,11 @@ final class PongScene: SKScene {
     var playTime: TimeInterval = 0
     /// Seconds the ball still waits at center court before the serve flies.
     var serveHoldRemaining: TimeInterval = 0
+    /// Whether the deciding ball of a match is sailing over the line in slow
+    /// motion; see PongScene+MatchFinale.swift.
+    var isMatchFinale = false
+    /// Zooms in during the finale; the scene uses no camera otherwise.
+    let finaleCamera = SKCameraNode()
     /// Mirrors the system's Reduce Motion setting, which `PongGameView` passes
     /// in. When on, the scene drops effects that scale or scatter.
     var reducesMotion = false
@@ -234,6 +239,7 @@ final class PongScene: SKScene {
         clampBallToBounds()
         // The court just changed size, so old positions no longer line up.
         clearBallTrail()
+        endMatchFinale()
         layoutPowerUpIfNeeded()
     }
 
@@ -297,7 +303,8 @@ final class PongScene: SKScene {
             // from where the last rally ended.
             ballPositionBeforeMove = ball.position
         } else {
-            updateBallPosition(deltaTime: CGFloat(deltaTime))
+            updateMatchFinale()
+            updateBallPosition(deltaTime: CGFloat(deltaTime) * ballTimeScale)
         }
 
         updateOpponentPaddle(deltaTime: CGFloat(deltaTime))
@@ -327,6 +334,7 @@ final class PongScene: SKScene {
             opponentPaddlePosition: opponentPaddle.position
         )
         isReplayingLastPoint = true
+        endMatchFinale()
         replayIndex = 0
         gameState.beginReplay()
         gameState.showHighlight(String(localized: "Replaying last point"), duration: nil)

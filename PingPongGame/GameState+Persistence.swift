@@ -20,9 +20,12 @@ extension GameState {
             maxScore: maxScore,
             matchDuration: matchDuration,
             speedBoostEnabled: isSpeedBoostEnabled,
+            winByTwoEnabled: isWinByTwoEnabled,
             freeMovementEnabled: isFreeMovementEnabled,
             soundEnabled: isSoundEnabled,
             soundVolume: soundVolume,
+            musicEnabled: isMusicEnabled,
+            musicVolume: musicVolume,
             hapticsEnabled: isHapticsEnabled,
             enabledPowerUps: enabledPowerUps
         )

@@ -61,11 +61,25 @@ final class GameState {
         didSet { persistPreferences() }
     }
 
+    /// Whether a match also needs a two-point lead to be won.
+    var isWinByTwoEnabled: Bool {
+        didSet { persistPreferences() }
+    }
+
     var isSoundEnabled: Bool {
         didSet { persistPreferences() }
     }
 
     var soundVolume: Double {
+        didSet { persistPreferences() }
+    }
+
+    /// Whether the synthwave loop plays during matches.
+    var isMusicEnabled: Bool {
+        didSet { persistPreferences() }
+    }
+
+    var musicVolume: Double {
         didSet { persistPreferences() }
     }
 
@@ -149,8 +163,11 @@ final class GameState {
         matchDuration = preferences.matchDuration
         isSpeedBoostEnabled = preferences.speedBoostEnabled
         isFreeMovementEnabled = preferences.freeMovementEnabled
+        isWinByTwoEnabled = preferences.winByTwoEnabled
         isSoundEnabled = preferences.soundEnabled
         soundVolume = preferences.soundVolume
+        isMusicEnabled = preferences.musicEnabled
+        musicVolume = preferences.musicVolume
         isHapticsEnabled = preferences.hapticsEnabled
         enabledPowerUps = preferences.enabledPowerUps
         lifetimeStats = progress.lifetimeStats
@@ -240,37 +257,6 @@ final class GameState {
     /// Leaves replay mode, restoring either paused or active gameplay.
     func endReplay(returningToPaused paused: Bool) {
         gamePhase = paused ? .paused : .playing
-    }
-
-    /// Applies a scored point, including sudden-death overtime and normal win checks.
-    func registerPoint(for side: WinnerSide) {
-        // In Endless the only way to lose the ball is to miss it, which ends the run.
-        if gameMode == .endless {
-            completeMatch(winner: side)
-            return
-        }
-
-        switch side {
-        case .playerOne:
-            playerScore += 1
-        case .playerTwo:
-            opponentScore += 1
-        }
-
-        // Once overtime starts, the clock has already expired; the very next point
-        // ends the match immediately instead of checking the normal score target.
-        if currentMatchStats.reachedOvertime {
-            completeMatch(winner: side)
-            return
-        }
-
-        if playerScore >= maxScore {
-            completeMatch(winner: .playerOne)
-        } else if opponentScore >= maxScore {
-            completeMatch(winner: .playerTwo)
-        } else {
-            announcePoint(for: side)
-        }
     }
 
     func registerHit() {

@@ -17,22 +17,28 @@ Neon-Arcade-Tischtennis
 ## Werbetext (170 Zeichen)
 
 ```
-Schnelle Ballwechsel im Neonlicht, Power-ups und ein Computergegner mit Charakter. Spiel auf Apple TV, Mac, iPhone und iPad mit Touch, Fernbedienung oder Controller.
+Neu: Endlos-Modus, Spin, Matchball-Spannung, Game Center und Synthwave-Musik. Schnelle Ballwechsel im Neonlicht auf Apple TV, Mac, iPhone und iPad.
 ```
 
 ## Beschreibung (4.000 Zeichen)
 
 ```
-PingPong Retro ist Arcade-Tischtennis im Neonlicht. Modus wählen, Schläger schnappen und los geht's mit schnellen Ballwechseln gegen den Computer oder gegen jemanden auf demselben Bildschirm.
+PingPong Retro ist Arcade-Tischtennis im Neonlicht. Modus wählen, Schläger schnappen und los geht's mit schnellen Ballwechseln gegen den Computer, gegen jemanden auf demselben Bildschirm oder im Endlos-Modus gegen eine Wand.
 
 SPIEL, WIE DU WILLST
 • 1 Spieler gegen den Computer oder 2 Spieler lokal an einem Gerät
-• Lege die Zielpunktzahl fest oder spiel auf Zeit mit Verlängerung, in der der nächste Punkt entscheidet
+• Endlos: trainiere allein gegen eine Wand, zähl deine Rückschläge und jag deinen Rekord
+• Lege die Zielpunktzahl fest, verlange zwei Punkte Vorsprung zum Sieg oder spiel auf Zeit mit Verlängerung, in der der nächste Punkt entscheidet
 • Mit Tempoboosts wird der Ball in langen Ballwechseln alle paar Treffer schneller
+
+SPIN UND MATCHBALL-SPANNUNG
+• Bewegst du den Schläger beim Treffer, zieht der Ball in einer Kurve davon
+• Ein MATCHBALL-Banner zeigt, worum es geht, und der entscheidende Ball läuft in Zeitlupe, während das Bild heranzoomt
 
 EIN GEGNER MIT CHARAKTER
 • Drei Schwierigkeitsstufen: Leicht, Mittel und Schwer
 • Vier Spielstile: Ausgewogen, Defensiv, Aggressiv und Spiegelnd, der deine Bewegungen nachahmt, bis der Ball zu ihm kommt
+• Auf Mittel und Schwer schneidet auch der Computer seine Bälle an
 
 POWER-UPS UND WIEDERHOLUNGEN
 • Sammle in langen Ballwechseln Paddle-Boost, Langsamer Ball und Kurvenschuss
@@ -45,16 +51,22 @@ FÜR JEDEN BILDSCHIRM GEMACHT
 • Apple TV: auf der Siri Remote wischen oder mit Game-Controller spielen. Einstellungen, Statistik und Info öffnen sich im Vollbild, und der Punktestand ist vom Sofa aus gut lesbar
 • Mac: Tastatur, Maus, Trackpad oder Game-Controller
 • iPhone und iPad: Schläger mit dem Finger ziehen. Auf einem halb aufgeklappten iPhone mit zwei Bildschirmen wird der Falz zum Netz
-• Game-Controller wie der PlayStation DualSense und Xbox-Controller funktionieren auf allen Geräten, auch in den Menüs
+• Game-Controller wie der PlayStation DualSense und Xbox-Controller funktionieren auf allen Geräten, auch in den Menüs, und vibrieren bei Treffern
 
-STATISTIK UND ERFOLGE
-Behalte Siege, längste Ballwechsel und deine letzten Matches im Blick, schalte sechs Erfolge frei und führe eine lokale Bestenliste. iCloud hält deinen Fortschritt auf all deinen Geräten auf demselben Stand.
+STATISTIK, ERFOLGE UND GAME CENTER
+Behalte Siege, längste Ballwechsel, deinen besten Endlos-Lauf und deine letzten Matches im Blick und schalte sechs Erfolge frei. Miss dich in den Game-Center-Bestenlisten. iCloud hält deinen Fortschritt auf all deinen Geräten auf demselben Stand.
 
 RETRO-LOOK UND SOUND
-Vier Themen – Synthwave, Retro-Grün-CRT, Bernsteinmonitor und Minimal Monochrom – mit passenden Farben, Partikeleffekten und im Code erzeugten Arcade-Sounds. Lautstärke und Haptik lassen sich einstellen, der Ton lässt sich ausschalten.
+• Vier Themen – Synthwave, Retro-Grün-CRT, Bernsteinmonitor und Minimal Monochrom – mit passenden Farben und Partikeleffekten
+• Sechs dezente Spielfeld-Hintergründe, vom Synthwave-Gitter bis zum Sternenfeld
+• Verblassende Nachbilder helfen, einem schnellen Ball zu folgen
+• Entspannte Synthwave-Musik, im Code erzeugte Arcade-Sounds und Melodien für Sieg und Rekord, jeweils mit eigener Lautstärke
+
+LEICHTER EINSTIEG
+Kurze Tipps stellen Spin, freie Bewegung und Power-ups vor. VoiceOver sagt Spielstand und Matchbälle an, und „Bewegung reduzieren“ beruhigt die Effekte.
 
 KEINE WERBUNG, KEIN TRACKING
-PingPong Retro hat keine Werbung, keine Konten, keine In-App-Käufe und kein Tracking. Deine Einstellungen und dein Fortschritt bleiben auf deinen Geräten und in deinem eigenen iCloud.
+PingPong Retro hat keine Werbung, keine Registrierung, keine In-App-Käufe und kein Tracking. Deine Einstellungen und dein Fortschritt bleiben auf deinen Geräten und in deinem eigenen iCloud. Game Center ist freiwillig.
 
 Verfügbar auf Deutsch, Englisch, Spanisch, Französisch und Italienisch.
 ```
@@ -62,7 +74,7 @@ Verfügbar auf Deutsch, Englisch, Spanisch, Französisch und Italienisch.
 ## Keywords (100 Zeichen, durch Kommas getrennt)
 
 ```
-Tischtennis,Arcade,Neon,Schläger,Controller,2 Spieler,Mehrspieler,Synthwave,Couch,Klassiker,Tennis
+Tischtennis,Arcade,Neon,Schläger,Controller,2 Spieler,Mehrspieler,Synthwave,Endlos,Spin,Tennis
 ```
 
 Die Wörter aus dem App-Namen (PingPong, Retro) fehlen absichtlich, weil der App Store den Namen ohnehin durchsucht. „Pong“ gehört nicht hinein: Es ist eine geschützte Marke, und Apple lehnt Keywords ab, die andere Produkte nennen.
@@ -70,9 +82,17 @@ Die Wörter aus dem App-Namen (PingPong, Retro) fehlen absichtlich, weil der App
 ## Neuerungen in dieser Version (4.000 Zeichen)
 
 ```
-• Die Buttons Statistik, Info und Einstellungen auf dem Startbildschirm öffnen jetzt ihre Ansichten.
-• Mac: Einstellungen, Statistik und Info haben jetzt einen Fertig-Button, und Escape schließt sie.
-• Deutsch: Lange Wörter werden in den kleinen Kacheln von Statistik und Einstellungen nicht mehr mitten im Wort getrennt.
+• Endlos-Modus: spiel allein gegen eine Wand und jag deinen besten Lauf.
+• Spin: Bewegst du den Schläger beim Treffer, zieht der Ball in einer Kurve davon. Auf Mittel und Schwer schneidet auch der Computer an.
+• Matchball: ein Banner beim Aufschlag und der entscheidende Ball in Zeitlupe mit Zoom.
+• Zwei Punkte Vorsprung: eine optionale Regel, bei der du mit zwei Punkten Abstand gewinnen musst.
+• Musik: eine Synthwave-Schleife während des Matches, mit eigenem Schalter und eigener Lautstärke.
+• Game Center: Erfolge und Bestenlisten für deinen besten Endlos-Lauf und deine Siege.
+• Melodien für Sieg, Niederlage und Rekord auf dem Siegerbildschirm.
+• Sechs Spielfeld-Hintergründe zur Auswahl.
+• Nachbilder hinter dem Ball, die mit dem Tempo die Farbe wechseln, und eine kurze Pause vor jedem Aufschlag.
+• VoiceOver sagt Punkte an, Controller vibrieren bei Treffern, und „Bewegung reduzieren“ beruhigt die Effekte.
+• Tipps für Einsteiger und ein überarbeiteter Startbildschirm.
 ```
 
 ## URLs

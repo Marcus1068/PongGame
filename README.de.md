@@ -12,18 +12,24 @@ Ein Arcade-Tischtennisspiel im Retro-Stil, gebaut mit SwiftUI, SpriteKit und AVF
 
 ## Funktionen
 
-- **1-Spieler- und 2-Spieler-Modus** - gegen den Computer oder lokal mit einem zweiten Spieler
+- **1-Spieler-, 2-Spieler- und Endlos-Modus** - gegen den Computer, lokal mit einem zweiten Spieler oder allein gegen eine Wand im Endlos-Modus, in dem jeder Rückschlag zählt und der erste Fehler den Lauf beendet
 - **Schwierigkeitsgrade und Spielstile der KI** - stell den Gegner mit `Leicht`, `Mittel` oder `Schwer` und den Stilen `Ausgewogen`, `Defensiv`, `Aggressiv` oder `Spiegelnd` ein
-- **Eigene Matchregeln** - Zielpunktzahl, Zeitmatches mit Verlängerung, in der der nächste Punkt entscheidet, und wahlweise Tempoboosts im Ballwechsel
+- **Eigene Matchregeln** - Zielpunktzahl, Zeitmatches mit Verlängerung, in der der nächste Punkt entscheidet, wahlweise zwei Punkte Vorsprung zum Sieg und wahlweise Tempoboosts im Ballwechsel
+- **Spin** - bewegst du den Schläger beim Treffer, zieht der Ball in diese Richtung davon; auf `Mittel` und `Schwer` schneidet auch der Computer seine Bälle an
+- **Matchball-Spannung** - beim Aufschlag erscheint ein MATCHBALL-Banner, und der entscheidende Ball läuft in Zeitlupe, während das Bild heranzoomt
 - **Power-ups** - sammle in langen Ballwechseln `Paddle-Boost`, `Langsamer Ball` und `Kurvenschuss`
+- **Gut zu verfolgen** - der Ball zieht verblassende Nachbilder hinter sich her, die mit jedem Tempoboost länger werden und die Farbe wechseln, und vor jedem Aufschlag wartet er kurz in der Feldmitte
 - **Wiederholung** - spiel den letzten Punkt aus einem Highlight-Puffer im Speicher noch einmal ab
-- **Fortschritt** - Gesamtstatistik, Erfolge und eine lokale Bestenliste, per iCloud auf allen Geräten abgeglichen
-- **Ton und Haptik** - Soundeffekte ein- und ausschalten, Lautstärke regeln und Haptik aktivieren. Alle Töne werden im Code erzeugt; auf iPhone und iPad mischen sie sich mit laufender Musik und bleiben im Stummmodus still
-- **Retro-Look** - wähle zwischen den Themen `Synthwave`, `Retro-Grün-CRT`, `Bernsteinmonitor` und `Minimal Monochrom` mit passenden Spielfarben, Partikeleffekten und Arcade-Präsentation
+- **Fortschritt** - Gesamtstatistik, Erfolge, eine lokale Bestenliste und dein bester Endlos-Lauf, per iCloud auf allen Geräten abgeglichen
+- **Game Center** - Erfolge und zwei Bestenlisten, für den besten Endlos-Lauf und für die Zahl der Siege, wenn du angemeldet bist
+- **Musik, Ton und Haptik** - eine optionale Synthwave-Musikschleife während des Matches mit eigener Lautstärke, Soundeffekte mit eigener Lautstärke, Melodien für Sieg, Niederlage und Rekord sowie Haptik. Alle Töne werden im Code erzeugt; auf iPhone und iPad mischen sie sich mit laufender Musik, die Spielmusik bleibt still, solange eine andere App Ton abspielt, und der Stummmodus wird beachtet
+- **Retro-Look** - wähle zwischen den Themen `Synthwave`, `Retro-Grün-CRT`, `Bernsteinmonitor` und `Minimal Monochrom` und einem dezenten Spielfeld-Hintergrund: `Schlicht`, `Spielfeld-Markierungen`, `Röhrenbildschirm`, `Synthwave-Gitter` (Standard), `Reagierender Hintergrund` oder `Sternenfeld`
 - **Freie Schlägerbewegung** - eine optionale Einstellung, mit der sich die Schläger auch Richtung Netz bewegen, mit sicherem Abstand zur Mittellinie; per Touch, Maus, Tastatur, Fernbedienung oder Controller. Der Computer rückt dann ebenfalls vor
-- **Game-Controller** - spiel mit einem Gamepad wie dem PlayStation DualSense oder einem Xbox-Controller auf Apple TV, Mac, iPhone und iPad, auch in den Menüs; eine kurze Meldung nennt jeden Controller, sobald er verbunden ist
+- **Game-Controller** - spiel mit einem Gamepad wie dem PlayStation DualSense oder einem Xbox-Controller auf Apple TV, Mac, iPhone und iPad, auch in den Menüs; eine kurze Meldung nennt jeden Controller, sobald er verbunden ist, und Controller vibrieren bei Treffern
 - **Pause und Match beenden** - der Pausenbildschirm bietet „Fortsetzen“ und „Match beenden“, womit du ein Match vorzeitig verlässt, ohne dass ein Ergebnis gespeichert wird
 - **Für Apple TV gemacht** - Einstellungen, Statistik und Info öffnen sich im Vollbild und lassen sich mit Fernbedienung oder Controller durchblättern, ausgewählte Schaltflächen bekommen einen Neonring, und der Punktestand steht groß oben, gut lesbar vom Sofa aus
+- **Bedienungshilfen** - VoiceOver sagt jeden Punkt und jeden Matchball an, und „Bewegung reduzieren“ beruhigt die Effekte des Spiels, auch den Matchball-Zoom
+- **Tipps für Einsteiger** - kurze Hinweise stellen nach den ersten Matches Spin, freie Bewegung und Power-ups vor; später bittet die App einmal pro Version um eine Bewertung
 - **Automatische Pause** - ein laufendes Match pausiert, wenn die App in den Hintergrund geht oder auf dem Mac eine andere App in den Vordergrund kommt
 - **Bildschirmgerechtes Layout** - die Schläger halten Abstand zum Kamerabereich, und auf einem halb aufgeklappten iPhone mit zwei Bildschirmen wird der Falz zum Netz
 - **Lokalisierung** - Deutsch, Englisch, Spanisch, Französisch und Italienisch
@@ -38,6 +44,8 @@ Ein Arcade-Tischtennisspiel im Retro-Stil, gebaut mit SwiftUI, SpriteKit und AVF
 | Game-Controller (alle Plattformen) | Linker Stick oder Steuerkreuz bewegen den Schläger; **Menü** (Options beim DualSense) pausiert. Im 2-Spieler-Match spielt der erste Controller rechts und der zweite links. Auf iPhone und iPad lassen sich Touch und Controller mischen. |
 | Tastatur am Apple TV | Dieselben Tasten wie am Mac: **W / S** oder **↑ / ↓**, **I / K** für Spieler 2, **Leertaste** zum Pausieren. |
 
+**Spin**: Das Tempo deines Schlägers im Moment des Treffers bestimmt den Spin. Bewegst du ihn beim Schlag nach oben, zieht der Ball nach oben, nach unten entsprechend nach unten; ein ruhiger Schläger spielt den Ball gerade. Der Spin lässt im Flug nach.
+
 **Freie Schlägerbewegung** (Einstellungen → Spiel, standardmäßig aus) ergänzt die Bewegung zur Seite: Richtung Netz ziehen, Stick oder Steuerkreuz nach links und rechts drücken, auf der Siri Remote nach links und rechts wischen oder **A / D** bzw. **← / →** (Spieler 2: **J / L**). Jeder Schläger hält 12 % der Spielfeldbreite vor der Mittellinie an, bzw. vor dem Falz eines halb aufgeklappten iPhones mit zwei Bildschirmen, und kehrt bei jedem Aufschlag zu seiner Grundlinie zurück.
 
 Mit freier Bewegung rückt auch der Computergegner Richtung Netz vor. Wie weit, hängt von Schwierigkeitsgrad und Spielstil ab. Kommt der Ball zurück, bleibt `Leicht` stehen und kann dabei erwischt werden. `Mittel` weicht vor steilen Bällen zurück. `Schwer` berechnet, wo der Ball ankommt, Abpraller an der Bande eingeschlossen, und bleibt nur so weit vorne, wie er ihn von dort noch erreicht. `Defensiv` bleibt eher hinten, `Aggressiv` stürmt ans Netz, und `Spiegelnd` rückt so weit vor wie du.
@@ -50,51 +58,74 @@ Alle Quelltexte der App liegen in `PingPongGame/`; das Xcode-Projekt übernimmt 
 
 **App und Zustand**
 - `PongGameApp.swift` - Einstiegspunkt der App; richtet die Audio-Session unter iOS ein
-- `ContentView.swift` - Wurzel der App, Ladeablauf, Anzeige der Sheets und automatische Pause
+- `ContentView.swift` - Wurzel der App, Ladeablauf, Anzeige der Sheets, automatische Pause, Musik und Tipps
 - `GameState.swift` - beobachtbarer Zustand, Matchablauf und Statusmeldungen
-- `GameState+Display.swift` - abgeleitete Werte für HUD und Overlays, etwa der formatierte Timer
+- `GameState+Scoring.swift`, `MatchScoring.swift` - Punkte, der Endstand mit wahlweise zwei Punkten Vorsprung und Matchbälle
+- `GameState+Endless.swift`, `EndlessRunResult.swift` - Endlos-Läufe und der Rekord
+- `GameState+Display.swift`, `GameState+SceneStatus.swift` - abgeleitete Werte für HUD und Overlays und was die Szene zurückmeldet
+- `GameState+Announcements.swift`, `GameAnnouncement.swift` - Ansagen für VoiceOver
 - `GameState+Progress.swift` - Matchende: Gesamtstatistik, Erfolge und Bestenliste
 - `GameState+Persistence.swift`, `GameState+CloudSync.swift` - Speichern und Laden sowie Übernehmen von Änderungen anderer Geräte
-- `GameMode.swift`, `Difficulty.swift`, `AIStyle.swift`, `MatchDuration.swift`, `VisualTheme.swift`, `PowerUpType.swift`, `AchievementID.swift`, `WinnerSide.swift`, `GamePhase.swift` - Spieloptionen und Zustände
+- `GameMode.swift`, `Difficulty.swift`, `AIStyle.swift`, `MatchDuration.swift`, `VisualTheme.swift`, `CourtBackground.swift`, `PowerUpType.swift`, `AchievementID.swift`, `WinnerSide.swift`, `GamePhase.swift` - Spieloptionen und Zustände
 - `GamePreferences.swift`, `PlayerProgress.swift`, `LifetimeStatistics.swift`, `MatchStatistics.swift`, `LeaderboardEntry.swift` - gespeicherte Einstellungen und Statistik
-- `GameConfig.swift` - Spielkonstanten
+- `GameConfig.swift`, `RGBColor.swift` - Spielkonstanten und Themenfarben, die sich mischen lassen
 - `PlayerProgress+Merge.swift`, `LifetimeStatistics+Merge.swift` - führen Fortschritt von einem anderen Gerät zusammen
+- `GameCenterService.swift`, `GameCenterIDs.swift`, `PlayerProgressReporting.swift` - Anmeldung, Erfolge und Bestenlisten in Game Center
+- `AppLinks.swift`, `AppVersion.swift` - Adressen der Website und die installierte Version
 
 **Spiel (SpriteKit)**
 - `PongScene.swift` - Zustand der Szene und die Update-Schleife pro Frame
 - `PongScene+Setup.swift` - Aufbau der Nodes, Themen, Live-Einstellungen und Phasenwechsel
-- `PongScene+Gameplay.swift` - Ballbewegung, Computer-KI, Schlägertreffer, Tempoboosts und Punktwertung
+- `PongScene+Gameplay.swift` - Ballbewegung, Computer-KI, Schlägertreffer, Tempoboosts, Banner und Punktwertung
+- `PongScene+Serve.swift` - die kurze Pause in der Feldmitte vor jedem Aufschlag
+- `PongScene+Spin.swift`, `BallSpin.swift`, `PaddleMotion.swift` - Spin aus der Schlägerbewegung und die Kurve, die er dem Ball gibt
+- `PongScene+MatchFinale.swift` - das Matchball-Banner und der Zeitlupen-Zoom auf den entscheidenden Ball
+- `PongScene+Endless.swift` - die Wand und die Regeln eines Endlos-Laufs
+- `PongScene+BallTrail.swift`, `BallTrailHistory.swift` - verblassende Nachbilder hinter dem Ball
+- `PongScene+CourtBackground.swift`, `CourtBackgroundBuilder.swift`, `CourtBackgroundNodes.swift`, `SynthwaveFloor.swift` - die Spielfeld-Hintergründe
 - `PongScene+Input.swift` - Touch-Eingabe unter iOS, Tastatur und Maus unter macOS
 - `PongScene+Controllers.swift` - Schlägersteuerung per Gamepad und Siri Remote auf allen Plattformen
-- `PongScene+PaddleZone.swift`, `PaddleZone.swift` - wie weit sich jeder Schläger Richtung Netz bewegen darf
+- `PongScene+ControllerRumble.swift`, `ControllerRumble.swift`, `ControllerRumbleEvent.swift`, `ControllerRumbleTargets.swift` - Vibration der Controller
+- `PongScene+PaddleZone.swift`, `PaddleZone.swift`, `PaddleEdgeInsets.swift` - wie weit sich jeder Schläger Richtung Netz bewegen darf und wie weit seine Grundlinie von der Wand entfernt ist
 - `PongScene+TVInput.swift` - Tastatureingabe und Bewegungsbefehle der Fernbedienung auf dem Apple TV
-- `PaddleInputMath.swift`, `TouchSurfaceTracker.swift` - Totzone des Sticks, Schlägertempo und trackpadartige Bewegung mit der Fernbedienung
+- `PaddleInputMath.swift`, `TouchSurfaceTracker.swift`, `CGVector+Scaling.swift` - Totzone des Sticks, Schlägertempo und trackpadartige Bewegung mit der Fernbedienung
 - `PongScene+ReplayPowerUps.swift` - Wiederholung des letzten Punkts und Power-ups
 - `PongScene+EffectsAudio.swift` - Partikeleffekte, erzeugte Soundeffekte und Haptik
 - `PongScene+ReservedRegions.swift` - Abstand zu Kamera und Falz
 - `PaddleCollision.swift` - durchlaufender Test Ball gegen Schläger, damit schnelle Bälle nicht durch einen Schläger rutschen, auch nicht durch einen, der sich auf den Ball zubewegt
 - `MirrorAI.swift` - Ziel für den Computerstil „Spiegelnd“: ahmt den Spieler nach und folgt dann dem ankommenden Ball
 - `PongScene+ComputerAdvance.swift`, `ComputerAdvance.swift`, `ComputerAdvanceSituation.swift`, `AIApproachReading.swift` - wie weit der Computer bei freier Bewegung Richtung Netz vorrückt
-- `BallPrediction.swift` - wo der Ball eine Linie kreuzt, Abpraller an der Bande eingeschlossen
+- `BallPrediction.swift`, `BallFlight.swift` - wo der Ball eine Linie kreuzt, Abpraller an der Bande und Spin eingeschlossen
+
+**Audio**
+- `BackgroundMusicTrack.swift`, `BackgroundMusicNote.swift`, `BackgroundMusicRenderer.swift`, `MusicNoiseGenerator.swift` - die Noten der Musikschleife und wie daraus Klang wird
+- `BackgroundMusicPlayer.swift`, `BackgroundMusicPolicy.swift` - wann die Musik spielt, pausiert oder stoppt
+- `WinnerJingle.swift`, `JingleRenderer.swift`, `JingleNote.swift`, `PinkNoiseFilter.swift` - erzeugte Melodien für Sieg, Niederlage und Endlos-Rekord auf dem Siegerbildschirm
 
 **Oberfläche (SwiftUI)**
 - `PongGameView.swift` - Host-View für SpriteKit mit Punkteleiste, HUD und Overlays
-- `ScoreHeaderView.swift`, `GameHUDView.swift` - Live-Punktestand, Timer, Power-up-Chip und Werkzeugleiste
-- `ModeSelectionOverlay.swift`, `ModeSelectionParts.swift`, `GameModeCard.swift` - Startbildschirm
-- `PauseOverlay.swift`, `PauseEndMatchLabel.swift`, `WinnerOverlay.swift`, `WinnerOverlayParts.swift`, `WinnerCapsuleButtonStyle.swift` - Pausen- und Siegerbildschirm
-- `WinnerJingle.swift`, `JingleRenderer.swift` - erzeugte Melodien für Sieg, Niederlage und Endlos-Rekord auf dem Siegerbildschirm
-- `OptionsView.swift`, `OptionsSection.swift`, `SettingsToggleRow.swift`, `PowerUpsOptionsCard.swift` - Einstellungs-Sheet
-- `StatsView.swift`, `AboutView.swift` - Sheets für Statistik und Info
-- `ActiveSheet.swift`, `ActiveSheetContent.swift` - welches Sheet offen ist; auf dem Apple TV füllt es den ganzen Bildschirm
+- `ScoreHeaderView.swift`, `GameHUDView.swift`, `ControlsHint.swift` - Live-Punktestand, Timer, Power-up-Chip, Werkzeugleiste und der Steuerungshinweis
+- `ModeSelectionOverlay.swift`, `ModeSelectionParts.swift`, `MatchRuleRow.swift`, `GameModeCard.swift`, `GameModeCardBackground.swift`, `EndlessCardButton.swift`, `EndlessCardLabel.swift` - Startbildschirm
+- `PauseOverlay.swift`, `PauseEndMatchLabel.swift` - Pausenbildschirm
+- `WinnerOverlay.swift`, `WinnerOverlayParts.swift`, `WinnerHeadlineText.swift`, `WinnerMainButtons.swift`, `WinnerMatchHighlights.swift`, `WinnerCapsuleButtonStyle.swift`, `WinnerCapsuleLabel.swift` - Siegerbildschirm
+- `OptionsView.swift`, `OptionsSection.swift`, `SettingsToggleRow.swift`, `PowerUpsOptionsCard.swift`, `AudioOptionsCard.swift`, `MusicVolumeRow.swift` - Einstellungs-Sheet
+- `StatsView.swift`, `StatsHeaderCard.swift`, `StatsLayout.swift` - Statistik-Sheet
+- `AboutView.swift`, `AboutInfoSection.swift`, `AboutLinksSection.swift`, `AboutLinkButtons.swift`, `AboutLinkButton.swift`, `AboutQRCodeTile.swift`, `QRCode.swift` - Info-Sheet, auf dem Apple TV mit QR-Codes statt Links
+- `ActiveSheet.swift`, `ActiveSheetContent.swift`, `SheetDoneToolbarItem.swift` - welches Sheet offen ist und seine Fertig-Taste; auf dem Apple TV füllt es den ganzen Bildschirm
 - `LoadingScreenView.swift` - animierter Startbildschirm mit erzeugtem Jingle
 - `ScreenReservations.swift` - reservierte Bildschirmbereiche, die das SwiftUI-Layout mitbenutzt
-- `RetroSheetStyle.swift`, `PressScaleButtonStyle.swift`, `FullScreenToggleRow.swift` - gemeinsames Styling und die Vollbild-Einstellung unter macOS
+- `RetroSheetStyle.swift`, `PressScaleButtonStyle.swift`, `PressScaleButtonLabel.swift`, `FullScreenToggleRow.swift` - gemeinsames Styling und die Vollbild-Einstellung unter macOS
 - `InfoChip.swift`, `ChipFlowLayout.swift` - Übersichts-Chips, die in die nächste Zeile rutschen, statt mitten im Wort umzubrechen
 - `ValueSlider.swift`, `ValueStepper.swift` - Schieberegler, auf dem Apple TV ohne Schieberegler durch Minus- und Plus-Tasten ersetzt
 - `TVRemoteCommands.swift` - was Zurück und Play/Pause auf jedem Bildschirm der Apple-TV-App tun
 - `TVOptionsView.swift`, `TVOptionsRow.swift`, `TVOptionsRowLabel.swift`, `TVOptionsRowButtonStyle.swift`, `OptionsGamepadItem+Display.swift` - die Vollbildliste der Einstellungen auf dem Apple TV
 - `TVScrollStop.swift`, `TVScreenTitle.swift` - fokussierbare Karten, mit denen Statistik und Info auf dem Apple TV scrollen, und deren Seitentitel
-- `SettingsCapsuleLabel.swift`, `HUDButtonLabel.swift` - die Schaltflächen für Einstellungen und Werkzeugleiste, mit Neon-Fokusring auf dem Apple TV
+- `SettingsCardLabel.swift`, `HUDButtonLabel.swift` - die Schaltflächen für Einstellungen und Werkzeugleiste, mit Neon-Fokusring auf dem Apple TV
+
+**Tipps und Bewertung**
+- `OnboardingTips.swift`, `OnboardingTipRules.swift`, `OnboardingEventReporting.swift`, `GameState+Onboarding.swift` - wann welcher Tipp erscheint
+- `SpinTip.swift`, `FreeMovementTip.swift`, `PowerUpTip.swift`, `StartScreenTip.swift` - die Tipps
+- `ReviewPrompt.swift`, `ReviewRequestModifier.swift` - wann die App um eine Bewertung bittet
 
 **Controller-Menüs und Hinweise**
 - `GamepadMenuInput.swift`, `GamepadMenuReader.swift`, `GamepadMenuCommand.swift`, `GamepadMenuEvent.swift` - lesen den Controller auf Mac, iPhone und iPad und machen daraus Menübefehle mit Tastenwiederholung
@@ -111,6 +142,7 @@ Alle Quelltexte der App liegen in `PingPongGame/`; das Xcode-Projekt übernimmt 
 **Außerhalb der App**
 - `PingPongRetroTests/` - Unit-Tests
 - `docs/` - die Marketing-Website auf GitHub Pages samt Datenschutzseite, die deutschen Seiten in `docs/de/`
+- `docs/appstore/` - Texte und Screenshots für den App Store; `docs/GameCenter.md` und `docs/appstore/game-center/` - Einrichtung und Grafiken für Game Center
 
 ## Speicherung und iCloud-Abgleich
 
@@ -121,9 +153,11 @@ Einstellungen, Statistik, Erfolge und Einträge der Bestenliste werden lokal in 
 - Während die App läuft, werden Änderungen von einem anderen Gerät sofort übernommen: Einstellungen übernehmen die Werte des anderen Geräts, und der Fortschritt wird zusammengeführt (Erfolge vereint, Matches anhand ihrer ID vereint und bei jeder Gesamtzahl der höhere Wert).
 - Ohne iCloud-Konto funktioniert alles weiter lokal.
 
+Wer in Game Center angemeldet ist, meldet dort außerdem freigeschaltete Erfolge, den besten Endlos-Lauf und die Zahl der Siege. Ohne Game Center ändert sich im Spiel nichts.
+
 ## Datenschutz
 
-Die App erhebt keine personenbezogenen Daten. Sie hat keine Konten, keine Werbung, keine Analyse und kein Tracking und keinen eigenen Netzwerkcode; die einzigen Daten, die das Gerät verlassen, sind der oben beschriebene iCloud-Abgleich. Die vollständige Erklärung steht in [PRIVACY.de.md](PRIVACY.de.md).
+Die App erhebt keine personenbezogenen Daten. Sie hat keine Konten, keine Werbung, keine Analyse und kein Tracking und keinen eigenen Netzwerkcode; die einzigen Daten, die das Gerät verlassen, sind der oben beschriebene iCloud-Abgleich und, wenn du Game Center nutzt, deine Erfolge und Bestenlisten-Werte. Die vollständige Erklärung steht in [PRIVACY.de.md](PRIVACY.de.md).
 
 ## Voraussetzungen
 
@@ -137,7 +171,7 @@ Die App erhebt keine personenbezogenen Daten. Sie hat keine Konten, keine Werbun
 Öffne `PingPongRetro.xcodeproj` in Xcode, wähle ein Ziel für macOS, iPhone, iPad oder Apple TV und klick auf **Run**.
 
 - Das Schema `PongGame` startet die App auf Englisch, `PongGameDeutsch` auf Deutsch.
-- **⌘U** führt die Unit-Tests in `PingPongRetroTests/` aus. Sie nutzen Swift Testing und decken Matchablauf, Punktwertung, Timer, Statusmeldungen, Erfolge, gespeicherte Daten älterer Versionen, Schlägertreffer und -zonen, Wiederholungen, die Spiegel-KI, die freie Bewegung des Computers und die Ballvorhersage, das Zusammenführen beim iCloud-Abgleich, das Bildschirmlayout, Eingaben von Controller und Fernbedienung sowie die Menüsteuerung per Controller ab. Das Test-Target läuft unter iOS, wähle zum Ausführen also einen iPhone- oder iPad-Simulator.
+- **⌘U** führt die Unit-Tests in `PingPongRetroTests/` aus. Sie nutzen Swift Testing und decken Matchablauf, Punktwertung mit zwei Punkten Vorsprung und Matchbällen, das Matchball-Finale, Endlos-Läufe, Spin, die Musikschleife, Timer, Statusmeldungen, Erfolge, gespeicherte Daten älterer Versionen, Schlägertreffer und -zonen, Wiederholungen, die Spiegel-KI, die freie Bewegung des Computers und die Ballvorhersage, das Zusammenführen beim iCloud-Abgleich, das Bildschirmlayout, Eingaben von Controller und Fernbedienung sowie die Menüsteuerung per Controller ab. Das Test-Target läuft unter iOS, wähle zum Ausführen also einen iPhone- oder iPad-Simulator.
 - Der Apple-TV-Simulator reicht einen am Mac angeschlossenen Controller nicht an die App weiter. Teste Controller auf einem echten Apple TV oder auf dem Mac.
 - Führe vor jedem Commit `swiftlint` im Projektordner aus. `.swiftlint.yml` beschränkt es auf die Quelltexte von App und Tests; das Projekt hat derzeit keine Warnungen.
 

@@ -138,6 +138,16 @@ struct AboutView: View {
                     symbol: "chart.bar.fill"
                 )
                 featureRow(
+                    title: .aboutGameCenterTitle,
+                    detail: .aboutGameCenterDetail,
+                    symbol: "trophy.fill"
+                )
+                featureRow(
+                    title: .aboutSoundTitle,
+                    detail: .aboutSoundDetail,
+                    symbol: "music.note"
+                )
+                featureRow(
                     title: .aboutSyncTitle,
                     detail: .aboutSyncDetail,
                     symbol: "icloud.fill"

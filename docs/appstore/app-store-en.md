@@ -17,22 +17,28 @@ Neon arcade table tennis
 ## Promotional Text (170 characters)
 
 ```
-Fast neon rallies, power-ups and a computer opponent with real character. Play on Apple TV, Mac, iPhone and iPad with touch, remote or game controller.
+New: Endless mode, spin, match point drama, Game Center and a synthwave soundtrack. Fast neon rallies on Apple TV, Mac, iPhone and iPad.
 ```
 
 ## Description (4,000 characters)
 
 ```
-PingPong Retro is arcade table tennis in glowing neon. Pick a mode, grab your paddle and get into fast rallies against the computer or a friend on the same screen.
+PingPong Retro is arcade table tennis in glowing neon. Pick a mode, grab your paddle and get into fast rallies against the computer, a friend on the same screen, or a wall in Endless mode.
 
 PLAY YOUR WAY
 • 1 Player against the computer, or 2 Players locally on one device
-• Set the score target, or play timed matches with sudden-death overtime
+• Endless: practice alone against a wall, count your returns and chase your record
+• Set the score target, add a two-point lead to win, or play timed matches with sudden-death overtime
 • Speed boosts make the ball faster every few hits in a long rally
+
+SPIN AND MATCH POINT DRAMA
+• Move your paddle as you hit and the ball curves away
+• A MATCH POINT banner raises the stakes, and the deciding ball plays out in slow motion as the view zooms in
 
 AN OPPONENT WITH CHARACTER
 • Three difficulty levels: Easy, Medium and Hard
 • Four play styles: Balanced, Defensive, Aggressive, and Mirror, which copies your moves until the ball comes its way
+• On Medium and Hard the computer puts spin on its shots, too
 
 POWER-UPS AND REPLAYS
 • Collect Paddle Boost, Slow Ball and Curve Shot during long rallies
@@ -45,16 +51,22 @@ MADE FOR EVERY SCREEN
 • Apple TV: swipe on the Siri Remote, or play with a game controller. Settings, Stats and About open full screen, and the score is easy to read from the couch
 • Mac: keyboard, mouse, trackpad or game controller
 • iPhone and iPad: drag to move your paddle. On a partially folded dual-screen iPhone, the fold becomes the net
-• Game controllers such as the PlayStation DualSense and Xbox controllers work on every device, menus included
+• Game controllers such as the PlayStation DualSense and Xbox controllers work on every device, menus included, and vibrate on hits
 
-STATS AND ACHIEVEMENTS
-Track wins, longest rallies and recent matches, unlock six achievements and keep a local leaderboard. iCloud keeps your progress in step across your devices.
+STATS, ACHIEVEMENTS AND GAME CENTER
+Track wins, longest rallies, your best Endless run and recent matches, and unlock six achievements. Compare records on the Game Center leaderboards. iCloud keeps your progress in step across your devices.
 
 RETRO LOOK AND SOUND
-Four themes – Synthwave, Retro Green CRT, Amber Monitor and Minimal Mono – with matching colors, particle effects and synthesized arcade sounds. Adjust the volume and haptics, or switch the sound off.
+• Four themes – Synthwave, Retro Green CRT, Amber Monitor and Minimal Mono – with matching colors and particle effects
+• Six subtle court backgrounds, from a synthwave grid to a starfield
+• Fading afterimages help you follow a fast ball
+• A laid-back synthwave soundtrack, synthesized arcade sounds, and victory and record jingles, each with its own volume
+
+EASY TO GET INTO
+Short tips introduce spin, free movement and power-ups. VoiceOver announces the score and match points, and Reduce Motion calms the effects.
 
 NO ADS, NO TRACKING
-PingPong Retro has no ads, no accounts, no in-app purchases and no tracking. Your settings and progress stay on your devices and in your own iCloud.
+PingPong Retro has no ads, no sign-up, no in-app purchases and no tracking. Your settings and progress stay on your devices and in your own iCloud. Game Center is optional.
 
 Available in English, German, Spanish, French and Italian.
 ```
@@ -62,7 +74,7 @@ Available in English, German, Spanish, French and Italian.
 ## Keywords (100 characters, separated by commas)
 
 ```
-table tennis,arcade,neon,paddle,game controller,2 player,multiplayer,synthwave,couch,classic,tennis
+table tennis,arcade,neon,paddle,game controller,2 player,multiplayer,synthwave,endless,spin,tennis
 ```
 
 The words from the app name (PingPong, Retro) are left out, because the App Store already searches the name. Leave out "Pong": it is a trademark, and Apple rejects keywords that name other products.
@@ -70,9 +82,17 @@ The words from the app name (PingPong, Retro) are left out, because the App Stor
 ## What's New in This Version (4,000 characters)
 
 ```
-• The Stats, About and Settings buttons on the start screen now open their screens.
-• Mac: the Settings, Stats and About screens now have a Done button, and Escape closes them.
-• German: long words no longer break in the middle of the small tiles on the Stats and Settings screens.
+• Endless mode: play alone against a wall and chase your best run.
+• Spin: move your paddle as you hit and the ball curves away. The computer spins its shots on Medium and Hard.
+• Match point: a banner at the serve, and the deciding ball in slow motion with a zoom.
+• Win by Two: an optional rule that needs a two-point lead to win.
+• Music: a synthwave loop during matches, with its own switch and volume.
+• Game Center: achievements and leaderboards for your best Endless run and your wins.
+• Victory, defeat and record jingles on the winner screen.
+• Six court backgrounds to choose from.
+• Afterimages behind the ball that change color as the rally speeds up, and a short pause before each serve.
+• VoiceOver announces points, controllers vibrate on hits, and Reduce Motion calms the effects.
+• Tips for new players, and a refreshed start screen.
 ```
 
 ## URLs

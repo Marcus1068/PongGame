@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PingPong Retro – Retro-Arcade-Tischtennis für Mac, iPhone, iPad und Apple TV</title>
-  <meta name="description" content="Neon-Arcade-Tischtennis für Mac, iPhone, iPad und Apple TV mit Power-ups, Wiederholungen, Erfolgen, Controller-Unterstützung und iCloud-Sync. Keine Werbung, kein Tracking.">
+  <meta name="description" content="Neon-Arcade-Tischtennis für Mac, iPhone, iPad und Apple TV mit Spin, Power-ups, Endlos-Modus, Wiederholungen, Game-Center-Erfolgen, Controller-Unterstützung, Synthwave-Musik und iCloud-Sync. Keine Werbung, kein Tracking.">
   <meta property="og:title" content="PingPong Retro">
   <meta property="og:description" content="Neon-Arcade-Tischtennis für Mac, iPhone, iPad und Apple TV. Keine Werbung, kein Tracking.">
   <meta property="og:locale" content="de_DE">
@@ -107,10 +107,10 @@
     .duo.flip img { order: 2; }
     @media (max-width: 800px) { .duo, .duo.flip { grid-template-columns: 1fr; } .duo.flip img { order: 0; } }
 
-    .shots { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; }
+    .shots { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
     .shots figure { margin: 0; text-align: center; }
     .shots img {
-      width: 240px; height: auto; border-radius: 32px; border: 1px solid var(--border);
+      display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--border);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
     }
     .shots figcaption { color: var(--muted); margin-top: 12px; font-size: 0.95rem; }
@@ -141,7 +141,6 @@
 
     @media (max-width: 640px) {
       nav a:not(:last-child):not(.lang) { display: none; }
-      .shots img { width: 200px; }
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -167,7 +166,7 @@
     <main>
       <section class="hero" aria-labelledby="title">
         <h1 id="title" class="gradient">PingPong Retro</h1>
-        <p class="lead">Arcade-Tischtennis im Neonlicht. Schnelle Ballwechsel, Power-ups, Sofort-Wiederholungen und ein Computergegner mit echtem Charakter.</p>
+        <p class="lead">Arcade-Tischtennis im Neonlicht. Schnelle Ballwechsel, Spin, Power-ups, spannende Matchbälle und ein Computergegner mit echtem Charakter.</p>
         <div class="platforms">
           <span class="chip">Mac</span>
           <span class="chip">iPhone</span>
@@ -189,21 +188,25 @@
         <h2 id="features-title">Alles, was ein Ballwechsel braucht</h2>
         <p class="sub">Schnell gelernt und mit genug Tiefe, dass du immer noch ein Match spielen willst.</p>
         <div class="grid">
-          <div class="card"><div class="icon" aria-hidden="true">🎮</div><h3>Allein oder zu zweit</h3><p>Spiel gegen den Computer oder überlass die andere Bildschirmhälfte einem Freund. Auf dem Mac teilen sich zwei Spieler die Tastatur, auf dem Apple TV nimmst du einen zweiten Controller.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true">🎮</div><h3>Allein, zu zweit oder endlos</h3><p>Spiel gegen den Computer oder überlass die andere Bildschirmhälfte einem Freund. Auf dem Mac teilen sich zwei Spieler die Tastatur, auf dem Apple TV nimmst du einen zweiten Controller. Oder trainier im Endlos-Modus allein gegen eine Wand und jag deinen Rekord.</p></div>
           <div class="card"><div class="icon" aria-hidden="true">🕹️</div><h3>Controller willkommen</h3><p>Spiel mit einem PlayStation- oder Xbox-Controller auf Apple TV, Mac, iPhone und iPad, auch in den Menüs. Sobald ein Controller verbunden ist, zeigt das Spiel an, welchen es erkannt hat.</p></div>
           <div class="card"><div class="icon" aria-hidden="true">🧠</div><h3>Gegner mit Stil</h3><p>Drei Schwierigkeitsgrade und vier Spielstile: Ausgewogen, Defensiv, Aggressiv und Spiegelnd, der deine Bewegungen nachahmt, bis der Ball zu ihm kommt.</p></div>
-          <div class="card"><div class="icon" aria-hidden="true">⏱️</div><h3>Deine Regeln</h3><p>Spiel bis 3, 5, 7, 10, 15 oder 21 Punkte oder gegen die Uhr in Matches über 1, 3 oder 5 Minuten, mit Verlängerung, in der der nächste Punkt entscheidet. Mit freier Schlägerbewegung stürmst du auch ans Netz.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true">⏱️</div><h3>Deine Regeln</h3><p>Spiel bis 3, 5, 7, 10, 15 oder 21 Punkte oder gegen die Uhr in Matches über 1, 3 oder 5 Minuten, mit Verlängerung, in der der nächste Punkt entscheidet. Wahlweise brauchst du zwei Punkte Vorsprung zum Sieg, und mit freier Schlägerbewegung stürmst du auch ans Netz.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true">🌀</div><h3>Spin</h3><p>Bewegst du den Schläger beim Treffer, zieht der Ball in einer Kurve davon. Auf Mittel und Schwer schneidet auch der Computer seine Bälle an.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true">🎯</div><h3>Matchball-Spannung</h3><p>Beim Aufschlag zeigt ein MATCHBALL-Banner, worum es geht, und der entscheidende Ball läuft in Zeitlupe, während das Bild heranzoomt.</p></div>
           <div class="card"><div class="icon" aria-hidden="true">⚡</div><h3>Power-ups und Tempoboosts</h3><p>Schnapp dir in langen Ballwechseln Paddle-Boost, Langsamer Ball und Kurvenschuss. Mit Tempoboosts wird der Ball alle paar Treffer schneller.</p></div>
           <div class="card"><div class="icon" aria-hidden="true">🔁</div><h3>Sofort-Wiederholung</h3><p>Nicht gesehen, wie der Punkt gefallen ist? Sieh dir den letzten Punkt gleich noch einmal an. Genug gespielt? Beende das Match im Pausenbildschirm.</p></div>
-          <div class="card"><div class="icon" aria-hidden="true">🏆</div><h3>Statistik und Erfolge</h3><p>Behalte Siege, längste Ballwechsel und letzte Matches im Blick, schalte sechs Erfolge frei und mach dank iCloud auf jedem deiner Geräte da weiter, wo du aufgehört hast.</p></div>
-          <div class="card"><div class="icon" aria-hidden="true">🔊</div><h3>Arcade-Sound</h3><p>Jeder Piepton, jeder Abpraller und jede Siegesfanfare wird live erzeugt. Auf iPhone und iPad läuft der Sound zu deiner Musik und bleibt im Stummmodus still.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true">🏆</div><h3>Statistik, Erfolge und Game Center</h3><p>Behalte Siege, längste Ballwechsel, deinen besten Endlos-Lauf und letzte Matches im Blick, schalte sechs Erfolge frei und miss dich in den Game-Center-Bestenlisten mit Freunden. Dank iCloud machst du auf jedem deiner Geräte da weiter, wo du aufgehört hast.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true">🔊</div><h3>Arcade-Sound und Musik</h3><p>Jeder Piepton, jeder Abpraller und jede Siegesfanfare wird live erzeugt, und während des Matches läuft eine entspannte Synthwave-Schleife mit eigener Lautstärke. Auf iPhone und iPad hat deine eigene Musik Vorrang, und im Stummmodus bleibt das Spiel still.</p></div>
           <div class="card"><div class="icon" aria-hidden="true">🌍</div><h3>Fünf Sprachen</h3><p>Deutsch, Englisch, Spanisch, Französisch und Italienisch.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true">♿</div><h3>Gut zu verfolgen</h3><p>Verblassende Nachbilder folgen dem Ball, eine kurze Pause vor jedem Aufschlag hilft, ihn wiederzufinden, VoiceOver sagt den Spielstand an, und „Bewegung reduzieren“ beruhigt die Effekte.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true">💡</div><h3>Tipps unterwegs</h3><p>Nach ein paar Matches stellen kurze Hinweise Spin, freie Bewegung und Power-ups vor.</p></div>
         </div>
       </section>
 
       <section id="themes" aria-labelledby="themes-title">
         <h2 id="themes-title">Vier Looks, ein klassisches Spielgefühl</h2>
-        <p class="sub">Mit einer einzigen Einstellung änderst du das ganze Spiel, von den Menüs bis zu den Schlägern.</p>
+        <p class="sub">Mit einer einzigen Einstellung änderst du das ganze Spiel, von den Menüs bis zu den Schlägern. Dazu wählst du einen dezenten Spielfeld-Hintergrund: Synthwave-Gitter, Sternenfeld, Röhrenbildschirm, Tischmarkierungen, ein Leuchten, das auf den Ballwechsel reagiert, oder gar nichts.</p>
         <div class="themes">
           <div class="theme t-synth"><div class="paddles" aria-hidden="true"><span class="p1"></span><span class="p2"></span></div><h3>Synthwave</h3><p>Neonblau und Magenta mit hellen Arcade-Akzenten.</p></div>
           <div class="theme t-green"><div class="paddles" aria-hidden="true"><span class="p1"></span><span class="p2"></span></div><h3>Retro-Grün-CRT</h3><p>Phosphorgrün und ein Leuchten wie auf alten Terminals.</p></div>
@@ -226,7 +229,7 @@
         </div>
         <div class="duo flip">
           <img src="../images/de/apple-tv.png" width="1600" height="900" loading="lazy"
-               alt="PingPong Retro auf dem Apple TV: ein Ballwechsel, bei dem beide Schläger Richtung Netz vorgerückt sind und der Ball gerade den cyanfarbenen Schläger des Spielers erreicht">
+               alt="PingPong Retro auf dem Apple TV: Matchball beim Stand von 4 zu 0 auf dem Neon-Gitter, das MATCHBALL-Banner am Netz und der Ball mit leuchtender Spur im Flug">
           <div>
             <h3>Ballwechsel auf dem großen Bildschirm mit Apple&nbsp;TV</h3>
             <p>Wisch auf der Siri Remote nach oben und unten, um deinen Schläger zu bewegen, ganz wie auf einem Trackpad. Schalte die freie Schlägerbewegung ein und wisch auch nach links und rechts, um den Ball näher am Netz zu nehmen. Der Computer rückt ebenfalls vor. Play/Pause hält den Ballwechsel an, und Zurück bringt dich aus einem beendeten Match heraus.</p>
@@ -236,7 +239,7 @@
         </div>
         <div class="duo">
           <img src="../images/de/apple-tv-settings.jpg" width="1600" height="900" loading="lazy"
-               alt="Einstellungen von PingPong Retro auf dem Apple TV: eine Vollbildliste, in der die Zeile für das Thema leuchtend ausgewählt ist, gefolgt von Endpunktzahl, Matchdauer und Rallye-Temposteigerungen">
+               alt="Einstellungen von PingPong Retro auf dem Apple TV: eine Vollbildliste, in der die Zeile für das Thema leuchtend ausgewählt ist, gefolgt von Spielfeld-Hintergrund, Haptik, Endpunktzahl und Matchdauer">
           <div>
             <h3>Einstellungen für die Fernbedienung</h3>
             <p>Auf dem Apple TV füllen die Einstellungen den Bildschirm als eine übersichtliche Liste. Mit oben und unten wählst du eine Einstellung, mit links und rechts änderst du sie, und mit Auswählen schaltest du sie ein oder aus.</p>
@@ -245,17 +248,17 @@
         </div>
         <div class="shots">
           <figure>
-            <img src="../images/de/settings.png" width="413" height="900" loading="lazy"
-                 alt="Einstellungen mit Zielpunktzahl, Matchdauer, Schwierigkeit, KI-Stil und Thema">
+            <img src="../images/de/settings.png" width="1400" height="643" loading="lazy"
+                 alt="Einstellungen mit der Übersicht der Spieleinstellungen, Zielpunktzahl, Matchdauer, Schwierigkeit und KI-Stil">
             <figcaption>Jedes Match nach deinem Geschmack</figcaption>
           </figure>
           <figure>
-            <img src="../images/de/stats.png" width="413" height="900" loading="lazy"
+            <img src="../images/de/stats.png" width="1400" height="643" loading="lazy"
                  alt="Statistik mit gespielten Spielen, Siegen, längster Rallye und angesehenen Replays">
             <figcaption>Verfolge deinen Fortschritt</figcaption>
           </figure>
           <figure>
-            <img src="../images/de/about.png" width="413" height="900" loading="lazy"
+            <img src="../images/de/about.png" width="1400" height="643" loading="lazy"
                  alt="Info-Bildschirm mit den Highlights des Spiels">
             <figcaption>Gebaut mit SwiftUI und SpriteKit</figcaption>
           </figure>
@@ -265,7 +268,7 @@
       <section aria-labelledby="privacy-title">
         <div class="privacy">
           <h2 id="privacy-title">Dein Spiel bleibt deins</h2>
-          <p class="sub" style="margin-bottom:0">Kein Konto, keine Werbung, keine Analyse. Einstellungen und Fortschritt liegen auf deinen Geräten und in deinem eigenen iCloud-Konto, sonst nirgends.</p>
+          <p class="sub" style="margin-bottom:0">Kein Konto, keine Werbung, keine Analyse. Einstellungen und Fortschritt liegen auf deinen Geräten und in deinem eigenen iCloud-Konto. Game Center ist freiwillig.</p>
           <ul>
             <li class="chip">Keine Datenerfassung</li>
             <li class="chip">Kein Tracking</li>

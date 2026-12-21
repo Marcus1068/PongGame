@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PingPong Retro – Retro arcade table tennis for Mac, iPhone, iPad and Apple TV</title>
-  <meta name="description" content="A neon-lit arcade table tennis game for Mac, iPhone, iPad and Apple TV with power-ups, replays, achievements, game controller support and iCloud sync. No ads, no tracking.">
+  <meta name="description" content="A neon-lit arcade table tennis game for Mac, iPhone, iPad and Apple TV with spin, power-ups, an Endless mode, replays, Game Center achievements, game controller support, synthwave music and iCloud sync. No ads, no tracking.">
   <meta property="og:title" content="PingPong Retro">
   <meta property="og:description" content="Neon arcade table tennis for Mac, iPhone, iPad and Apple TV. No ads, no tracking.">
   <meta property="og:image" content="images/start-screen.png">
@@ -106,10 +106,10 @@
     .duo.flip img { order: 2; }
     @media (max-width: 800px) { .duo, .duo.flip { grid-template-columns: 1fr; } .duo.flip img { order: 0; } }
 
-    .shots { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; }
+    .shots { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
     .shots figure { margin: 0; text-align: center; }
     .shots img {
-      width: 240px; height: auto; border-radius: 32px; border: 1px solid var(--border);
+      display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--border);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
     }
     .shots figcaption { color: var(--muted); margin-top: 12px; font-size: 0.95rem; }
@@ -140,7 +140,6 @@
 
     @media (max-width: 640px) {
       nav a:not(:last-child):not(.lang) { display: none; }
-      .shots img { width: 200px; }
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -166,7 +165,7 @@
     <main>
       <section class="hero" aria-labelledby="title">
         <h1 id="title" class="gradient">PingPong Retro</h1>
-        <p class="lead">Neon-lit arcade table tennis. Fast rallies, power-ups, instant replays and a computer opponent with real personality.</p>
+        <p class="lead">Neon-lit arcade table tennis. Fast rallies, spin, power-ups, nail-biting match points and a computer opponent with real personality.</p>
         <div class="platforms">
           <span class="chip">Mac</span>
           <span class="chip">iPhone</span>
@@ -188,21 +187,25 @@
         <h2 id="features-title">Everything a rally needs</h2>
         <p class="sub">Simple to pick up, with enough depth to keep you coming back for one more match.</p>
         <div class="grid">
-          <div class="card"><div class="icon" aria-hidden="true">🎮</div><h3>Solo or head-to-head</h3><p>Play the computer, or hand the other side of the screen to a friend. On a Mac, two players share the keyboard; on Apple TV, grab a second controller.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true">🎮</div><h3>Solo, head-to-head or Endless</h3><p>Play the computer, or hand the other side of the screen to a friend. On a Mac, two players share the keyboard; on Apple TV, grab a second controller. Or practice alone against a wall in Endless and chase your best run.</p></div>
           <div class="card"><div class="icon" aria-hidden="true">🕹️</div><h3>Controllers welcome</h3><p>Play with a PlayStation or Xbox controller on Apple TV, Mac, iPhone and iPad, menus included. The game tells you which controller it recognized the moment it connects.</p></div>
           <div class="card"><div class="icon" aria-hidden="true">🧠</div><h3>Opponents with style</h3><p>Three difficulty levels and four play styles: Balanced, Defensive, Aggressive, and Mirror, which copies your moves until the ball comes its way.</p></div>
-          <div class="card"><div class="icon" aria-hidden="true">⏱️</div><h3>Your rules</h3><p>Play first to 3, 5, 7, 10, 15 or 21, or race the clock in 1, 3 or 5 minute matches with sudden-death overtime. Turn on free movement to charge the net, too.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true">⏱️</div><h3>Your rules</h3><p>Play first to 3, 5, 7, 10, 15 or 21, or race the clock in 1, 3 or 5 minute matches with sudden-death overtime. Add a two-point lead to win, and turn on free movement to charge the net, too.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true">🌀</div><h3>Spin</h3><p>Move your paddle as you hit and the ball curves away. The computer spins its shots too, on Medium and Hard.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true">🎯</div><h3>Match point drama</h3><p>A MATCH POINT banner raises the stakes at the serve, and the deciding ball plays out in slow motion as the view zooms in.</p></div>
           <div class="card"><div class="icon" aria-hidden="true">⚡</div><h3>Power-ups and speed boosts</h3><p>Grab Paddle Boost, Slow Ball and Curve Shot during long rallies. Turn on speed boosts and the ball gets faster every few hits.</p></div>
           <div class="card"><div class="icon" aria-hidden="true">🔁</div><h3>Instant replay</h3><p>Missed how that point was won? Replay the last point right after it happens. Had enough? End the match from the pause screen.</p></div>
-          <div class="card"><div class="icon" aria-hidden="true">🏆</div><h3>Stats and achievements</h3><p>Track wins, longest rallies and recent matches, unlock six achievements, and pick up where you left off on any of your devices with iCloud.</p></div>
-          <div class="card"><div class="icon" aria-hidden="true">🔊</div><h3>Arcade sound</h3><p>Every bleep, bounce and victory fanfare is synthesized live. On iPhone and iPad it plays along with your music and respects the Silent switch.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true">🏆</div><h3>Stats, achievements and Game Center</h3><p>Track wins, longest rallies, your best Endless run and recent matches, unlock six achievements, and compare records with friends on the Game Center leaderboards. iCloud lets you pick up where you left off on any of your devices.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true">🔊</div><h3>Arcade sound and music</h3><p>Every bleep, bounce and victory fanfare is synthesized live, and a laid-back synthwave loop plays during matches, with its own volume. On iPhone and iPad the game steps aside for your own music and respects the Silent switch.</p></div>
           <div class="card"><div class="icon" aria-hidden="true">🌍</div><h3>Five languages</h3><p>English, German, Spanish, French and Italian.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true">♿</div><h3>Easy to follow</h3><p>Fading afterimages trail the ball, a short pause before each serve lets you find it again, VoiceOver calls the score, and Reduce Motion calms the effects.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true">💡</div><h3>Tips along the way</h3><p>Short hints introduce spin, free movement and power-ups once you have played a few matches.</p></div>
         </div>
       </section>
 
       <section id="themes" aria-labelledby="themes-title">
         <h2 id="themes-title">Four looks, one classic feel</h2>
-        <p class="sub">Switch the whole game, from menus to paddles, with a single setting.</p>
+        <p class="sub">Switch the whole game, from menus to paddles, with a single setting. Then pick a subtle court background: a synthwave grid, a starfield, a CRT screen, table markings, a glow that reacts to the rally, or nothing at all.</p>
         <div class="themes">
           <div class="theme t-synth"><div class="paddles" aria-hidden="true"><span class="p1"></span><span class="p2"></span></div><h3>Synthwave</h3><p>Neon blues and magentas with bright arcade highlights.</p></div>
           <div class="theme t-green"><div class="paddles" aria-hidden="true"><span class="p1"></span><span class="p2"></span></div><h3>Retro Green CRT</h3><p>Phosphor greens and a terminal-style glow.</p></div>
@@ -225,7 +228,7 @@
         </div>
         <div class="duo flip">
           <img src="images/apple-tv.png" width="1600" height="900" loading="lazy"
-               alt="PingPong Retro on Apple TV: a rally with both paddles moved forward toward the net, the ball reaching the player's cyan paddle">
+               alt="PingPong Retro on Apple TV: match point at 4 to 0 on the neon grid court, the MATCH POINT banner on the net and the ball flying with a glowing trail">
           <div>
             <h3>Big-screen rallies on Apple&nbsp;TV</h3>
             <p>Swipe up and down on the Siri Remote to move your paddle, just like on a trackpad. Turn on free movement and swipe left and right too, to meet the ball closer to the net. The computer charges forward as well. Play/Pause stops the rally, and Back takes you out of a finished match.</p>
@@ -235,7 +238,7 @@
         </div>
         <div class="duo">
           <img src="images/apple-tv-settings.jpg" width="1600" height="900" loading="lazy"
-               alt="PingPong Retro settings on Apple TV: a full-screen list with the Theme row glowing in focus, followed by End Score, Match Duration and Rally Speed Boosts">
+               alt="PingPong Retro settings on Apple TV: a full-screen list with the Theme row glowing in focus, followed by Court Background, Enable Haptics, End Score and Match Duration">
           <div>
             <h3>Settings made for the remote</h3>
             <p>On Apple TV, Settings fill the screen as one clear list. Move up and down to pick a setting, press left or right to change it, and press select to switch it on or off.</p>
@@ -244,17 +247,17 @@
         </div>
         <div class="shots">
           <figure>
-            <img src="images/settings.png" width="413" height="900" loading="lazy"
-                 alt="Settings screen with theme, target score, match duration, difficulty and AI style">
+            <img src="images/settings.png" width="1400" height="643" loading="lazy"
+                 alt="Settings screen with the game setup summary, target score, match duration, difficulty and AI style">
             <figcaption>Tune every match</figcaption>
           </figure>
           <figure>
-            <img src="images/stats.png" width="413" height="900" loading="lazy"
+            <img src="images/stats.png" width="1400" height="643" loading="lazy"
                  alt="Stats screen showing games played, wins, longest rally and replays viewed">
             <figcaption>Follow your progress</figcaption>
           </figure>
           <figure>
-            <img src="images/about.png" width="413" height="900" loading="lazy"
+            <img src="images/about.png" width="1400" height="643" loading="lazy"
                  alt="About screen listing the game's highlights">
             <figcaption>Built with SwiftUI and SpriteKit</figcaption>
           </figure>
@@ -264,7 +267,7 @@
       <section aria-labelledby="privacy-title">
         <div class="privacy">
           <h2 id="privacy-title">Your game stays yours</h2>
-          <p class="sub" style="margin-bottom:0">No account, no ads, no analytics. Settings and progress live on your devices and in your own iCloud account, nowhere else.</p>
+          <p class="sub" style="margin-bottom:0">No account, no ads, no analytics. Settings and progress live on your devices and in your own iCloud account. Game Center is optional.</p>
           <ul>
             <li class="chip">No data collected</li>
             <li class="chip">No tracking</li>

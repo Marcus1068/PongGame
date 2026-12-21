@@ -34,7 +34,11 @@ final class PongScene: SKScene {
     var playerPaddle: SKShapeNode!
     var opponentPaddle: SKShapeNode!
     var centerLineContainer = SKNode()
-    var ballTrail: SKEmitterNode!
+    /// Fading afterimages behind the ball; see PongScene+BallTrail.swift.
+    var ballTrailGhosts: [SKShapeNode] = []
+    var ballTrailHistory = BallTrailHistory(
+        maxAge: GameConfig.ballTrailGhostInterval * Double(GameConfig.ballTrailGhostCountRange.upperBound)
+    )
     var sceneBackground: SKShapeNode!
     var powerUpNode: SKShapeNode?
     var powerUpLabel: SKLabelNode?
@@ -164,6 +168,7 @@ final class PongScene: SKScene {
         setupScene()
         setupCenterLine()
         setupBall()
+        setupBallTrail()
         setupPaddles()
         setupAudio()
         resetBall()
@@ -203,6 +208,8 @@ final class PongScene: SKScene {
         clampPaddlesToBounds()
         recordPaddlePositions()
         clampBallToBounds()
+        // The court just changed size, so old positions no longer line up.
+        clearBallTrail()
         layoutPowerUpIfNeeded()
     }
 
@@ -246,8 +253,6 @@ final class PongScene: SKScene {
             return
         }
 
-        ballTrail.isPaused = gameState.gamePhase != .playing
-
         handlePolledPauseInput()
 
         guard case .playing = gameState.gamePhase else {
@@ -280,6 +285,7 @@ final class PongScene: SKScene {
         checkCollisions(currentTime: currentTime)
         recordPaddlePositions()
         checkScore()
+        updateBallTrail()
         captureReplayFrame()
     }
 
@@ -297,6 +303,6 @@ final class PongScene: SKScene {
         replayIndex = 0
         gameState.beginReplay()
         gameState.showHighlight(String(localized: "Replaying last point"), duration: nil)
-        ballTrail.isPaused = true
+        clearBallTrail()
     }
 }

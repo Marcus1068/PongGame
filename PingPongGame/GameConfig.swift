@@ -21,6 +21,15 @@ enum GameConfig {
     static let maxRallySpeedMultiplier: CGFloat = 2.35
     static let speedBoostStep: CGFloat = 1.10
     static let speedBoostEveryHits = 3
+    /// Afterimages drawn behind the ball: few at serve speed, more once speed
+    /// boosts make the ball hard to follow.
+    static let ballTrailGhostCountRange: ClosedRange<Int> = 3...7
+    /// Speed, relative to an unboosted serve at 1.0x, at which the trail has
+    /// all `ballTrailGhostCountRange.upperBound` afterimages.
+    static let ballTrailFullLengthSpeedRatio: CGFloat = 2.2
+    /// Seconds between two afterimages. It's a time, not a distance, so the
+    /// gaps between them grow with the ball's speed.
+    static let ballTrailGhostInterval: TimeInterval = 0.025
     static let replayFrameLimit = 480
     static let replayPlaybackFramesPerSecond: Double = 60
     static let paddleCollisionCooldown: TimeInterval = 0.08

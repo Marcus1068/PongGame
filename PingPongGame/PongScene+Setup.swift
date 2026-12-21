@@ -46,7 +46,7 @@ extension PongScene {
         }
     }
 
-    /// Builds the ball node and its optional particle trail emitter.
+    /// Builds the ball node. Its afterimages come from `setupBallTrail()`.
     func setupBall() {
         ball = SKShapeNode(circleOfRadius: ballRadius)
         ball.fillColor = .white
@@ -55,23 +55,6 @@ extension PongScene {
         ball.glowWidth = currentVisualTheme.showsGlow ? 3 : 0
         ball.position = CGPoint(x: frame.midX, y: frame.midY)
 
-        ballTrail = SKEmitterNode()
-        ballTrail.particleBirthRate = currentVisualTheme.showsBallTrail ? 50 : 0
-        ballTrail.particleLifetime = 0.3
-        ballTrail.particleSize = CGSize(width: 4, height: 4)
-        ballTrail.particleScale = 1
-        ballTrail.particleScaleSpeed = -0.5
-        ballTrail.particleAlpha = 0.8
-        ballTrail.particleAlphaSpeed = -2
-        ballTrail.particleColor = currentVisualTheme.sceneBallTrailColor
-        ballTrail.particleColorBlendFactor = 1
-        ballTrail.emissionAngleRange = .pi * 2
-        ballTrail.particleSpeed = 10
-        ballTrail.particleSpeedRange = 5
-        ballTrail.zPosition = -0.1
-        ballTrail.particleBlendMode = .add
-
-        ball.addChild(ballTrail)
         addChild(ball)
     }
 
@@ -113,6 +96,7 @@ extension PongScene {
     /// randomized angle so the rally starts quickly.
     func resetBall() {
         ball.position = CGPoint(x: frame.midX, y: frame.midY)
+        clearBallTrail()
         returnPaddlesToBaseline()
         rallyHitCount = 0
         lastHitter = nil
@@ -155,8 +139,7 @@ extension PongScene {
         sceneBackground.fillColor = theme.sceneBackgroundColor
         ball.strokeColor = theme.sceneBallStrokeColor
         ball.glowWidth = theme.showsGlow ? 3 : 0
-        ballTrail.particleBirthRate = theme.showsBallTrail ? 50 : 0
-        ballTrail.particleColor = theme.sceneBallTrailColor
+        applyBallTrailTheme(theme)
         updatePaddle(playerPaddle, height: playerPaddleHeight, color: theme.scenePlayerColor)
         updatePaddle(opponentPaddle, height: opponentPaddleHeight, color: theme.sceneOpponentColor)
         centerLineContainer.children.compactMap { $0 as? SKShapeNode }.forEach {
@@ -193,7 +176,10 @@ extension PongScene {
                 opponentPaddle.position.y = frame.midY
                 resetBall()
             }
-        case .paused, .replaying, .winner, .loading:
+        case .winner:
+            // The ball stops off court; don't leave its afterimages behind.
+            clearBallTrail()
+        case .paused, .replaying, .loading:
             break
         }
     }

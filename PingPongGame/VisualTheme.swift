@@ -169,7 +169,13 @@ enum VisualTheme: String, CaseIterable, Codable, Identifiable {
         self != .minimalMono
     }
 
-    var showsBallTrail: Bool {
-        self != .minimalMono
+    /// Opacity of the afterimage right behind the ball. Minimal Mono keeps a
+    /// faint trail, since it helps to follow a fast ball in every theme.
+    var ballTrailOpacity: CGFloat {
+        switch self {
+        case .synthwave: 0.55
+        case .retroGreenCRT, .amberMonitor: 0.5
+        case .minimalMono: 0.3
+        }
     }
 }

@@ -1,0 +1,64 @@
+// PongScene+BallTrail.swift
+//
+// Draws fading afterimages behind the ball. They grow in number and spread
+// out as the ball speeds up, so a fast ball stays easy to follow.
+
+import SpriteKit
+
+extension PongScene {
+    /// Creates the afterimage nodes once; `updateBallTrail()` places them.
+    func setupBallTrail() {
+        ballTrailGhosts = (0..<GameConfig.ballTrailGhostCountRange.upperBound).map { _ in
+            let ghost = SKShapeNode(circleOfRadius: ballRadius)
+            ghost.lineWidth = 0
+            ghost.strokeColor = .clear
+            // Above the center line (-1), below the ball (0).
+            ghost.zPosition = -0.5
+            ghost.isHidden = true
+            addChild(ghost)
+            return ghost
+        }
+    }
+
+    /// Colors the afterimages to match the ball in the given theme.
+    func applyBallTrailTheme(_ theme: VisualTheme) {
+        ballTrailGhosts.forEach { $0.fillColor = theme.sceneBallTrailColor }
+    }
+
+    /// Records this frame's ball position and places the afterimages behind it.
+    func updateBallTrail() {
+        ballTrailHistory.record(ball.position, at: playTime)
+        let count = BallTrailHistory.ghostCount(forSpeedRatio: ballSpeedRatio)
+        let opacity = currentVisualTheme.ballTrailOpacity
+
+        for (index, ghost) in ballTrailGhosts.enumerated() {
+            let number = index + 1
+            guard number <= count,
+                  let position = ballTrailHistory.position(ago: Double(number) * GameConfig.ballTrailGhostInterval)
+            else {
+                ghost.isHidden = true
+                continue
+            }
+            let fade = BallTrailHistory.fade(forGhost: number, of: count)
+            ghost.position = position
+            ghost.alpha = opacity * fade
+            ghost.setScale(0.45 + 0.55 * fade)
+            ghost.isHidden = false
+        }
+    }
+
+    /// Hides the afterimages and forgets the trail, so the next one starts
+    /// from wherever the ball is then.
+    func clearBallTrail() {
+        ballTrailHistory.clear()
+        ballTrailGhosts.forEach { $0.isHidden = true }
+    }
+
+    /// The ball's current speed relative to an unboosted serve at the 1.0x
+    /// speed setting on this court.
+    var ballSpeedRatio: CGFloat {
+        let reference = GameConfig.baseBallSpeed * courtSpeedScale
+        guard reference > 0 else { return 1 }
+        return hypot(ballVelocity.dx, ballVelocity.dy) * ballSpeedMultiplier / reference
+    }
+}

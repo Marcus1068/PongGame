@@ -14,6 +14,7 @@ struct ContentView: View {
     @State private var gamepad = GamepadMenuInput()
     @State private var controllerMonitor = ControllerConnectionMonitor()
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     /// Builds the top-level loading flow, game scene, overlays, and modal sheets.
     var body: some View {
@@ -41,7 +42,8 @@ struct ContentView: View {
             if let notice = controllerMonitor.notice {
                 ControllerConnectedToast(notice: notice)
                     .padding(.top, Self.toastTopPadding)
-                    .transition(.move(edge: .top).combined(with: .opacity))
+                    // With Reduce Motion the message fades in instead of sliding.
+                    .transition(reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity))
                     .allowsHitTesting(false)
                     .task(id: notice.id) {
                         AccessibilityNotification.Announcement(

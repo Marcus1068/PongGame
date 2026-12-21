@@ -21,6 +21,11 @@ enum GameConfig {
     static let maxRallySpeedMultiplier: CGFloat = 2.35
     static let speedBoostStep: CGFloat = 1.10
     static let speedBoostEveryHits = 3
+    /// Seconds the ball waits at center court before each serve, so both
+    /// players can find it again after a point.
+    static let servePauseDuration: TimeInterval = 0.8
+    /// Ball opacity during the serve pause when Reduce Motion replaces the blink.
+    static let serveHoldBallAlpha: CGFloat = 0.5
     /// Afterimages drawn behind the ball: few at serve speed, more once speed
     /// boosts make the ball hard to follow.
     static let ballTrailGhostCountRange: ClosedRange<Int> = 3...7

@@ -113,7 +113,9 @@ extension PongScene {
         let direction: CGFloat = Bool.random() ? 1 : -1
         ballVelocity = CGVector(dx: cos(randomAngle) * baseSpeed * direction, dy: sin(randomAngle) * baseSpeed)
         lastBallSpeedSetting = gameState?.ballSpeed ?? 1
+        beginServeHold()
 
+        guard !reducesMotion else { return }
         let pulse = SKAction.sequence([
             SKAction.scale(to: 1.5, duration: 0.08),
             SKAction.scale(to: 1.0, duration: 0.08)

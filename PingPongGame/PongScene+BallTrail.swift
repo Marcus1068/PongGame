@@ -27,6 +27,12 @@ extension PongScene {
 
     /// Records this frame's ball position and places the afterimages behind it.
     func updateBallTrail() {
+        // A ball waiting to be served has no trail; it would only pile up
+        // under the blinking ball.
+        guard serveHoldRemaining == 0 else {
+            clearBallTrail()
+            return
+        }
         ballTrailHistory.record(ball.position, at: playTime)
         let count = BallTrailHistory.ghostCount(forSpeedRatio: ballSpeedRatio)
         let opacity = currentVisualTheme.ballTrailOpacity

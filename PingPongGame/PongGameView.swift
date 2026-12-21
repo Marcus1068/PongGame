@@ -18,6 +18,7 @@ struct PongGameView: View {
     @Environment(GamepadMenuInput.self) private var gamepad: GamepadMenuInput?
     /// The controller selection on the pause screen, once the player has moved it.
     @State private var pauseSelection: PauseMenuTarget?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     #if os(tvOS)
     /// On Apple TV the court takes focus during play, so remote swipes and
     /// clicks don't move focus to, or trigger, any button.
@@ -92,6 +93,9 @@ struct PongGameView: View {
             if phase != .paused { pauseSelection = nil }
         }
         .onAppear(perform: setupScene)
+        .onChange(of: reduceMotion) { _, reduces in
+            scene?.reducesMotion = reduces
+        }
         #if os(tvOS)
         .onChange(of: gameState.gamePhase, initial: true) { _, phase in
             isCourtFocused = phase == .playing
@@ -208,6 +212,7 @@ struct PongGameView: View {
         guard scene == nil else { return }
         let newScene = PongScene(gameState: gameState)
         newScene.scaleMode = .resizeFill
+        newScene.reducesMotion = reduceMotion
         scene = newScene
     }
 

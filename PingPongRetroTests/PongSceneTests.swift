@@ -31,6 +31,10 @@ struct PongSceneTests {
         state.startMatch(mode: mode)
         // Start well past zero so the paddle-hit cooldown never blocks a test hit.
         scene.update(10)
+        // Skip the pause before the opening serve, so tests can move the ball
+        // right away. The serve tests start their own pause.
+        scene.serveHoldRemaining = 0
+        scene.stopServeBlink()
         return (scene, state)
     }
 
@@ -153,5 +157,56 @@ struct PongSceneTests {
 
         #expect(scene.opponentPaddle.position.x > baseline)
         #expect(scene.opponentPaddle.position.x <= scene.paddleXRange(for: .playerTwo).upperBound)
+    }
+
+    @Test func ballWaitsAtCenterCourtBeforeTheServe() {
+        let (scene, state) = makeLiveScene()
+        scene.resetBall()
+        let center = scene.ball.position
+
+        // Half a second in, the ball still waits.
+        runFrames(scene, count: 30, from: 10)
+        #expect(scene.ball.position == center)
+
+        // Past the pause, it's on its way.
+        runFrames(scene, count: 30, from: 10.5)
+        #expect(scene.ball.position != center)
+        #expect(scene.ball.alpha == 1)
+        // Keeps the weakly held state alive through the frames above.
+        #expect(state.gamePhase == .playing)
+    }
+
+    @Test func ballBlinksDuringTheServePause() {
+        let (scene, state) = makeLiveScene()
+        scene.resetBall()
+        runFrames(scene, count: 1, from: 10)
+        #expect(scene.ball.action(forKey: "serveBlink") != nil)
+        // Keeps the weakly held state alive through the frames above.
+        #expect(state.gamePhase == .playing)
+    }
+
+    @Test func reduceMotionDimsTheBallInsteadOfBlinking() {
+        let (scene, state) = makeLiveScene()
+        scene.reducesMotion = true
+        scene.resetBall()
+        runFrames(scene, count: 1, from: 10)
+        #expect(scene.ball.action(forKey: "serveBlink") == nil)
+        #expect(scene.ball.alpha == GameConfig.serveHoldBallAlpha)
+        // Keeps the weakly held state alive through the frames above.
+        #expect(state.gamePhase == .playing)
+    }
+
+    @Test func reduceMotionSkipsHitParticles() {
+        let (scene, _) = makeLiveScene()
+        let emitters = { scene.children.filter { $0 is SKEmitterNode }.count }
+        let before = emitters()
+
+        scene.reducesMotion = true
+        scene.createPaddleHitEffect(at: .zero, color: .white)
+        #expect(emitters() == before)
+
+        scene.reducesMotion = false
+        scene.createPaddleHitEffect(at: .zero, color: .white)
+        #expect(emitters() == before + 1)
     }
 }

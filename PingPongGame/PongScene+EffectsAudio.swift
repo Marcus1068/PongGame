@@ -12,7 +12,9 @@ import UIKit
 
 extension PongScene {
     /// Emits a short burst of particles from the contact point when the ball hits a paddle.
+    /// Skipped with Reduce Motion, like the paddle pulse.
     func createPaddleHitEffect(at position: CGPoint, color: SKColor) {
+        guard !reducesMotion else { return }
         let particles = SKEmitterNode()
         particles.particleBirthRate = 180
         particles.numParticlesToEmit = 12
@@ -36,6 +38,7 @@ extension PongScene {
 
     /// Briefly scales a paddle up and back down to emphasize contact.
     func pulsePaddle(_ paddle: SKShapeNode) {
+        guard !reducesMotion else { return }
         paddle.run(.sequence([.scale(to: 1.15, duration: 0.05), .scale(to: 1.0, duration: 0.05)]))
     }
 

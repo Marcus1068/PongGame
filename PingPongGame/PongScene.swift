@@ -62,6 +62,11 @@ final class PongScene: SKScene {
     /// Accumulated time spent in `.playing`. Unlike SpriteKit's `currentTime`, it
     /// does not advance during pause or replay, so timers based on it freeze too.
     var playTime: TimeInterval = 0
+    /// Seconds the ball still waits at center court before the serve flies.
+    var serveHoldRemaining: TimeInterval = 0
+    /// Mirrors the system's Reduce Motion setting, which `PongGameView` passes
+    /// in. When on, the scene drops effects that scale or scatter.
+    var reducesMotion = false
 
     // MARK: - Replay State
 
@@ -266,7 +271,13 @@ final class PongScene: SKScene {
 
         playTime += deltaTime
         updateActivePowerUpState(currentTime: playTime)
-        updateBallPosition(deltaTime: CGFloat(deltaTime))
+        if advanceServeHold(by: deltaTime) {
+            // The ball waits at center court; a collision check must not sweep
+            // from where the last rally ended.
+            ballPositionBeforeMove = ball.position
+        } else {
+            updateBallPosition(deltaTime: CGFloat(deltaTime))
+        }
 
         if gameState.gameMode == .twoPlayers {
             #if os(macOS)
@@ -304,5 +315,6 @@ final class PongScene: SKScene {
         gameState.beginReplay()
         gameState.showHighlight(String(localized: "Replaying last point"), duration: nil)
         clearBallTrail()
+        stopServeBlink()
     }
 }

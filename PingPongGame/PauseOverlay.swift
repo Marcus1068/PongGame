@@ -106,7 +106,11 @@ struct PauseOverlay: View {
             .inPrimaryArea()
         }
         #if os(tvOS)
+        // Right after a match starts, the court hasn't taken focus yet, and
+        // tvOS would pick the toolbar's New Match button instead of the
+        // default; setting the focus on appear always lands on Resume.
         .defaultFocus($focusedButton, .resume)
+        .onAppear { focusedButton = .resume }
         #endif
         .transition(.opacity)
     }

@@ -186,6 +186,9 @@ struct ModeCardRow: View {
         .focused(focusedMode, equals: .onePlayer)
         .gamepadTarget(StartScreenTarget.mode(.onePlayer))
         .popoverTip(startScreenTip.tip, action: startScreenTip.onAction)
+        #if os(tvOS)
+        .tipViewStyle(TVTipViewStyle())
+        #endif
     }
 
     private func twoPlayerCard(_ style: GameModeCard.Style) -> some View {

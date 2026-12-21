@@ -124,7 +124,7 @@ All app sources live in `PingPongGame/`; the Xcode project picks up new files in
 
 **Tips and rating**
 - `OnboardingTips.swift`, `OnboardingTipRules.swift`, `OnboardingEventReporting.swift`, `GameState+Onboarding.swift` - when each tip appears
-- `SpinTip.swift`, `FreeMovementTip.swift`, `PowerUpTip.swift`, `StartScreenTip.swift` - the tips
+- `SpinTip.swift`, `FreeMovementTip.swift`, `PowerUpTip.swift`, `StartScreenTip.swift`, `TVTipViewStyle.swift` - the tips
 - `ReviewPrompt.swift`, `ReviewRequestModifier.swift` - when the app asks for a rating
 
 **Controller menus and notices**

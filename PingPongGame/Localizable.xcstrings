@@ -7090,6 +7090,41 @@
         }
       }
     },
+    "tipFreeMovementMessageTV" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit freier Bewegung fährt dein Schläger auch nach vorn, bis kurz vor die Mittellinie. Schalte sie in den Einstellungen ein."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With free movement, your paddle can also move forward, up to just before the center line. Turn it on in Settings."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con el movimiento libre, tu pala también avanza hasta poco antes de la línea central. Actívalo en Ajustes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avec le déplacement libre, votre raquette avance aussi jusqu’à peu avant la ligne centrale. Activez-le dans les réglages."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con il movimento libero la tua racchetta avanza anche fino a poco prima della linea centrale. Attivalo nelle impostazioni."
+          }
+        }
+      }
+    },
     "tipFreeMovementTitle" : {
       "extractionState" : "manual",
       "localizations" : {

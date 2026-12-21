@@ -33,11 +33,11 @@ struct ModeSelectionHeader: View {
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: Self.buttonGap) {
                     ModeSelectionTagline()
-                    SettingsCardButton(action: onShowOptions)
+                    StartScreenSmallButtons(onShowOptions: onShowOptions)
                 }
                 VStack(spacing: 10) {
                     ModeSelectionTagline()
-                    SettingsCardButton(action: onShowOptions)
+                    StartScreenSmallButtons(onShowOptions: onShowOptions)
                 }
             }
         }
@@ -69,7 +69,7 @@ struct SettingsCardButton: View {
 
     var body: some View {
         Button(action: action) {
-            SettingsCardLabel()
+            SmallCardLabel(title: "Settings", systemImage: "gearshape.fill", accentColors: [.cyan, .purple])
         }
         // Presses like the mode cards; on Apple TV the custom style also
         // keeps the system platter from covering the label.

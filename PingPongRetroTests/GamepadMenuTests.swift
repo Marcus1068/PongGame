@@ -65,6 +65,16 @@ struct GamepadMenuTests {
         #expect(StartScreenTarget.moved(from: .mode(.endless), by: .moveUp) == .settings)
     }
 
+    @Test func quitSitsRightOfSettingsOnTheMac() {
+        #expect(StartScreenTarget.moved(from: .settings, by: .moveRight, hasQuit: true) == .quit)
+        #expect(StartScreenTarget.moved(from: .quit, by: .moveRight, hasQuit: true) == .quit)
+        #expect(StartScreenTarget.moved(from: .quit, by: .moveUp, hasQuit: true) == .quit)
+        #expect(StartScreenTarget.moved(from: .quit, by: .moveLeft, hasQuit: true) == .settings)
+        #expect(StartScreenTarget.moved(from: .quit, by: .moveDown, hasQuit: true) == .mode(.onePlayer))
+        // Without Quit, Settings stays put.
+        #expect(StartScreenTarget.moved(from: .settings, by: .moveRight, hasQuit: false) == .settings)
+    }
+
     @Test func pauseScreenMovesBetweenResumeAndTheToolbar() {
         #expect(PauseMenuTarget.moved(from: .resume, by: .moveLeft, canReplay: false) == .resume)
         #expect(PauseMenuTarget.moved(from: .resume, by: .moveUp, canReplay: false) == .newMatch)
@@ -83,5 +93,7 @@ struct GamepadMenuTests {
     @Test func winnerScreenOffersReplayOnlyWithASavedPoint() {
         #expect(WinnerTarget.items(canReplay: false) == [.playAgain, .stats])
         #expect(WinnerTarget.items(canReplay: true) == [.playAgain, .stats, .replay])
+        #expect(WinnerTarget.items(canReplay: false, isEndless: true) == [.playAgain, .changeMode, .stats])
+        #expect(WinnerTarget.items(canReplay: true, isEndless: true) == [.playAgain, .changeMode, .stats, .replay])
     }
 }

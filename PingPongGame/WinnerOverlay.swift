@@ -55,7 +55,7 @@ struct WinnerOverlay: View {
     /// without a controller.
     private var shownSelection: WinnerTarget? {
         guard gamepad?.isConnected == true else { return nil }
-        let items = WinnerTarget.items(canReplay: gameState.canReplayLastPoint)
+        let items = targets
         if let gamepadSelection, items.contains(gamepadSelection) { return gamepadSelection }
         return .playAgain
     }
@@ -63,7 +63,7 @@ struct WinnerOverlay: View {
     /// Directions move through the buttons in reading order, A presses the
     /// selected one, and B returns to the start screen.
     private func handle(_ command: GamepadMenuCommand) {
-        let items = WinnerTarget.items(canReplay: gameState.canReplayLastPoint)
+        let items = targets
         switch command {
         case .moveUp, .moveLeft:
             gamepadSelection = MenuNavigation.moved(from: shownSelection, by: -1, in: items)
@@ -72,6 +72,7 @@ struct WinnerOverlay: View {
         case .activate:
             switch shownSelection ?? .playAgain {
             case .playAgain: playAgain()
+            case .changeMode: withAnimation { gameState.resetToMenu() }
             case .stats: onShowStats()
             case .replay: onReplay()
             }
@@ -82,6 +83,11 @@ struct WinnerOverlay: View {
         case .menu:
             break
         }
+    }
+
+    /// The buttons a controller moves through, in reading order.
+    private var targets: [WinnerTarget] {
+        WinnerTarget.items(canReplay: gameState.canReplayLastPoint, isEndless: gameState.gameMode == .endless)
     }
 
     private func playAgain() {

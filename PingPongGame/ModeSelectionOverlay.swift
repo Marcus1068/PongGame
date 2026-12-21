@@ -70,6 +70,10 @@ struct ModeSelectionOverlay: View {
             switch shownSelection ?? .initial {
             case .settings:
                 onShowOptions()
+            case .quit:
+                #if os(macOS)
+                QuitCardButton.quit()
+                #endif
             case .mode(let mode):
                 withAnimation(.easeIn(duration: 0.25)) {
                     gameState.startMatch(mode: mode)

@@ -2,8 +2,8 @@
 //
 // This overlay appears after a match ends to celebrate the winner, summarize
 // the final result, and offer post-match actions such as replaying or viewing
-// stats. It also synthesizes a short celebratory audio clip on the fly instead
-// of depending on a bundled sound asset.
+// stats. It also plays a short jingle for how the match ended, synthesized on
+// the fly instead of depending on a bundled sound asset.
 import SwiftUI
 import AVFoundation
 
@@ -14,8 +14,8 @@ struct WinnerOverlay: View {
     let onReplay: () -> Void
     let onShowStats: () -> Void
 
-    @State private var cheerEngine: AVAudioEngine?
-    @State private var cheerPlayer = AVAudioPlayerNode()
+    @State private var jingleEngine: AVAudioEngine?
+    @State private var jinglePlayer = AVAudioPlayerNode()
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.screenReservations) private var reservations
     @Environment(GamepadMenuInput.self) private var gamepad: GamepadMenuInput?
@@ -44,8 +44,8 @@ struct WinnerOverlay: View {
             .padding(.vertical, 32)
         }
         .transition(reduceMotion ? .opacity : .opacity.combined(with: .scale))
-        .onAppear { playCrowdCheer() }
-        .onDisappear(perform: stopCrowdCheer)
+        .onAppear { playJingle() }
+        .onDisappear(perform: stopJingle)
         .environment(\.gamepadSelection, shownSelection)
         .onGamepadCommand(perform: handle)
     }
@@ -99,32 +99,31 @@ struct WinnerOverlay: View {
         )
     }
 
-    /// Plays a brief one-shot celebration made from synthesized crowd noise
-    /// plus a simple fanfare melody.
-    private func playCrowdCheer() {
-        // A missed ball in Endless only earns applause with a new record.
-        let isCelebration = gameState.gameMode != .endless || gameState.lastEndlessRun?.isNewRecord == true
-        guard isCelebration, gameState.isSoundEnabled,
-              let cheer = CrowdCheer.makeBuffer(volume: Float(gameState.soundVolume)) else { return }
+    /// Plays the jingle for how the match ended: a fanfare with a cheering
+    /// crowd for a win or an Endless record, a sad slide for a loss.
+    private func playJingle() {
+        let jingle = WinnerJingle.jingle(for: winner, mode: gameState.gameMode, endlessRun: gameState.lastEndlessRun)
+        guard gameState.isSoundEnabled,
+              let clip = JingleRenderer.makeBuffer(for: jingle, volume: Float(gameState.soundVolume)) else { return }
 
         let engine = AVAudioEngine()
-        engine.attach(cheerPlayer)
-        engine.connect(cheerPlayer, to: engine.mainMixerNode, format: cheer.format)
+        engine.attach(jinglePlayer)
+        engine.connect(jinglePlayer, to: engine.mainMixerNode, format: clip.format)
 
         do {
             try engine.start()
-            cheerPlayer.play()
-            cheerPlayer.scheduleBuffer(cheer.buffer, at: nil, completionHandler: nil)
-            cheerEngine = engine
+            jinglePlayer.play()
+            jinglePlayer.scheduleBuffer(clip.buffer, at: nil, completionHandler: nil)
+            jingleEngine = engine
         } catch {
-            stopCrowdCheer()
+            stopJingle()
         }
     }
 
-    /// Stops and releases the transient cheer audio graph when the overlay leaves the screen.
-    private func stopCrowdCheer() {
-        cheerPlayer.stop()
-        cheerEngine?.stop()
-        cheerEngine = nil
+    /// Stops and releases the transient jingle audio graph when the overlay leaves the screen.
+    private func stopJingle() {
+        jinglePlayer.stop()
+        jingleEngine?.stop()
+        jingleEngine = nil
     }
 }

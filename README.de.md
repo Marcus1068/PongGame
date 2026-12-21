@@ -82,7 +82,7 @@ Alle Quelltexte der App liegen in `PingPongGame/`; das Xcode-Projekt übernimmt 
 - `ScoreHeaderView.swift`, `GameHUDView.swift` - Live-Punktestand, Timer, Power-up-Chip und Werkzeugleiste
 - `ModeSelectionOverlay.swift`, `ModeSelectionParts.swift`, `GameModeCard.swift` - Startbildschirm
 - `PauseOverlay.swift`, `PauseEndMatchLabel.swift`, `WinnerOverlay.swift`, `WinnerOverlayParts.swift`, `WinnerCapsuleButtonStyle.swift` - Pausen- und Siegerbildschirm
-- `CrowdCheer.swift` - erzeugter Publikumsjubel und Fanfare für den Siegerbildschirm
+- `WinnerJingle.swift`, `JingleRenderer.swift` - erzeugte Melodien für Sieg, Niederlage und Endlos-Rekord auf dem Siegerbildschirm
 - `OptionsView.swift`, `OptionsSection.swift`, `SettingsToggleRow.swift`, `PowerUpsOptionsCard.swift` - Einstellungs-Sheet
 - `StatsView.swift`, `AboutView.swift` - Sheets für Statistik und Info
 - `ActiveSheet.swift`, `ActiveSheetContent.swift` - welches Sheet offen ist; auf dem Apple TV füllt es den ganzen Bildschirm

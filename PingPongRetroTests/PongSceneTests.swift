@@ -88,6 +88,64 @@ struct PongSceneTests {
         #expect(state.opponentScore == 0)
     }
 
+    @Test func endlessPutsAWallAlongTheLeftSide() {
+        let (scene, state) = makeLiveScene(mode: .endless)
+        scene.update(10 + 1.0 / 60.0)
+
+        #expect(scene.opponentPaddleHeight == scene.size.height)
+        #expect(state.gamePhase == .playing)
+    }
+
+    @Test func onlyThePlayersReturnsCountInEndless() throws {
+        let (scene, state) = makeLiveScene(mode: .endless)
+        scene.update(10 + 1.0 / 60.0)
+        let wall = try #require(scene.opponentPaddle)
+        let paddle = try #require(scene.playerPaddle)
+
+        // The wall plays the ball back without counting.
+        scene.ball.position = CGPoint(x: wall.position.x + 30, y: scene.size.height * 0.8)
+        scene.ballVelocity = CGVector(dx: -600, dy: 0)
+        scene.update(11)
+        #expect(scene.ballVelocity.dx > 0)
+        #expect(state.playerScore == 0)
+
+        // The player's return counts.
+        scene.ball.position = CGPoint(x: paddle.position.x - 30, y: paddle.position.y)
+        scene.ballVelocity = CGVector(dx: 600, dy: 0)
+        scene.update(12)
+        #expect(scene.ballVelocity.dx < 0)
+        #expect(state.playerScore == 1)
+    }
+
+    @Test func missingTheBallEndsTheEndlessRun() {
+        let (scene, state) = makeLiveScene(mode: .endless)
+        scene.update(10 + 1.0 / 60.0)
+
+        scene.ball.position = CGPoint(x: scene.size.width + 40, y: scene.size.height / 2)
+        scene.ballVelocity = CGVector(dx: 600, dy: 0)
+        scene.update(11)
+
+        #expect(state.gamePhase.isWinner)
+        #expect(state.lastEndlessRun != nil)
+    }
+
+    @Test func anotherEndlessRunStartsAtCenterCourt() {
+        let (scene, state) = makeLiveScene(mode: .endless)
+        scene.update(10 + 1.0 / 60.0)
+        scene.ball.position = CGPoint(x: scene.size.width + 40, y: scene.size.height / 2)
+        scene.ballVelocity = CGVector(dx: 600, dy: 0)
+        scene.update(11)
+        #expect(state.gamePhase.isWinner)
+        // The winner screen shows for a few frames.
+        runFrames(scene, count: 5, from: 11)
+
+        state.playAgain()
+        runFrames(scene, count: 30, from: 12)
+
+        #expect(state.gamePhase == .playing)
+        #expect(abs(scene.ball.position.x - scene.size.width / 2) < 1)
+    }
+
     @Test func paddleStaysOnItsBaselineWithoutFreeMovement() {
         let (scene, _) = makeLiveScene()
         let baseline = scene.playerPaddle.position.x

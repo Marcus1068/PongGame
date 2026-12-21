@@ -22,7 +22,7 @@ struct StatsHeaderCard: View {
                 .foregroundStyle(.retroBodyText)
 
             ChipFlowLayout {
-                InfoChip(verbatim: gameState.gameMode.title, symbol: "person.2.fill")
+                InfoChip(verbatim: gameState.gameMode.title, symbol: gameState.gameMode.symbolName)
                 InfoChip(verbatim: gameState.matchDuration.title, symbol: "timer")
                 InfoChip(verbatim: gameState.aiStyle.title, symbol: "brain")
             }

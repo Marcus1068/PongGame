@@ -92,6 +92,9 @@ final class GameState {
     /// through `announce(_:)` and the other helpers in GameState+Announcements.swift.
     var announcement: GameAnnouncement?
 
+    /// The outcome of the Endless run that just ended, for the result screen.
+    var lastEndlessRun: EndlessRunResult?
+
     // Storage state, internal so the persistence and iCloud extensions in
     // GameState+Persistence.swift and GameState+CloudSync.swift can reach it.
     // Nothing outside GameState should touch these.
@@ -169,8 +172,10 @@ final class GameState {
         powerUpStatusText = nil
         clearHighlight()
         canReplayLastPoint = false
+        lastEndlessRun = nil
         currentMatchStats = MatchStatistics(matchStartDate: .now)
-        remainingMatchTime = matchDuration.seconds
+        // An Endless run lasts until the player misses, without a clock.
+        remainingMatchTime = mode == .endless ? nil : matchDuration.seconds
         gamePhase = .playing
     }
 
@@ -227,6 +232,12 @@ final class GameState {
 
     /// Applies a scored point, including sudden-death overtime and normal win checks.
     func registerPoint(for side: WinnerSide) {
+        // In Endless the only way to lose the ball is to miss it, which ends the run.
+        if gameMode == .endless {
+            completeMatch(winner: side)
+            return
+        }
+
         switch side {
         case .playerOne:
             playerScore += 1

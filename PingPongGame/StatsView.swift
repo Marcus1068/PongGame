@@ -128,6 +128,7 @@ struct StatsView: View {
                 statRow(title: "Total Hits", value: "\(gameState.lifetimeStats.totalHits)")
                 statRow(title: "Power-Ups Collected", value: "\(gameState.lifetimeStats.totalPowerUpsCollected)")
                 statRow(title: "Favorite Mode", value: gameState.lifetimeStats.favoriteMode.title)
+                statRow(Text(.statsEndlessBest), value: "\(gameState.lifetimeStats.bestEndlessRun)")
             }
         }
     }
@@ -266,8 +267,12 @@ struct StatsView: View {
     }
 
     private func statRow(title: LocalizedStringKey, value: String) -> some View {
+        statRow(Text(title), value: value)
+    }
+
+    private func statRow(_ title: Text, value: String) -> some View {
         HStack(alignment: .firstTextBaseline) {
-            Text(title)
+            title
                 .foregroundStyle(.primary)
             Spacer()
             Text(value)

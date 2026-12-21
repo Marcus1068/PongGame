@@ -1,7 +1,7 @@
 // StartScreenTarget.swift
 //
-// What a controller can select on the start screen: the Settings button above
-// and the two mode cards side by side below it.
+// What a controller can select on the start screen: the Settings button
+// above, the two match cards side by side, and the Endless card below them.
 
 import Foundation
 
@@ -14,14 +14,20 @@ enum StartScreenTarget: Hashable {
     static let initial = StartScreenTarget.mode(.onePlayer)
 
     /// The selection after a direction, following the screen's layout: up
-    /// reaches Settings, down returns to the cards, left and right switch cards.
+    /// and down move between Settings, the match cards and Endless; left and
+    /// right switch between the match cards.
     static func moved(from current: StartScreenTarget?, by command: GamepadMenuCommand) -> StartScreenTarget {
         guard let current else { return initial }
+        let isMatchCard = current == .mode(.onePlayer) || current == .mode(.twoPlayers)
         switch command {
-        case .moveUp: return .settings
-        case .moveDown: return current == .settings ? initial : current
-        case .moveLeft: return current == .settings ? current : .mode(.onePlayer)
-        case .moveRight: return current == .settings ? current : .mode(.twoPlayers)
+        case .moveUp:
+            if current == .mode(.endless) { return initial }
+            return .settings
+        case .moveDown:
+            if current == .settings { return initial }
+            return .mode(.endless)
+        case .moveLeft: return isMatchCard ? .mode(.onePlayer) : current
+        case .moveRight: return isMatchCard ? .mode(.twoPlayers) : current
         case .activate, .back, .menu: return current
         }
     }

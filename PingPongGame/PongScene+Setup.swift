@@ -171,12 +171,17 @@ extension PongScene {
             gameState.storeReplayAvailability(false)
             playerPaddle.position.y = frame.midY
             opponentPaddle.position.y = frame.midY
+            applyOpponentPaddleShape()
             resetBall()
         case .playing:
-            if previousPhase == .modeSelection {
+            // A new match starts from the menu, or straight from the result
+            // screen when another Endless run follows.
+            if previousPhase == .modeSelection || previousPhase?.isWinner == true {
                 playerPaddle.position.y = frame.midY
-                opponentPaddle.position.y = frame.midY
+                applyOpponentPaddleShape()
                 resetBall()
+            } else {
+                applyOpponentPaddleShapeIfNeeded()
             }
         case .winner:
             // The ball stops off court; don't leave its afterimages behind.

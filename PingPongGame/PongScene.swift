@@ -214,6 +214,10 @@ final class PongScene: SKScene {
         appliedFoldRange = activeFoldRange
         playerPaddle.position.x = frame.maxX - appliedPaddleInsets.right
         opponentPaddle.position.x = frame.minX + appliedPaddleInsets.left
+        if isEndlessCourt {
+            // The wall follows the new court height.
+            applyOpponentPaddleShape()
+        }
         updateCenterLineVisibility()
         clampPaddlesToBounds()
         recordPaddlePositions()
@@ -284,13 +288,7 @@ final class PongScene: SKScene {
             updateBallPosition(deltaTime: CGFloat(deltaTime))
         }
 
-        if gameState.gameMode == .twoPlayers {
-            #if os(macOS)
-            updateOpponentPaddleForKeyboard(deltaTime: CGFloat(deltaTime))
-            #endif
-        } else {
-            updateComputerAI(deltaTime: CGFloat(deltaTime))
-        }
+        updateOpponentPaddle(deltaTime: CGFloat(deltaTime))
 
         #if os(macOS)
         updatePlayerPaddleForKeyboard(deltaTime: CGFloat(deltaTime))

@@ -128,7 +128,7 @@ extension PongScene {
     /// Clears any temporary paddle sizing and resets all active power-up state.
     func clearActivePowerUpVisuals() {
         playerPaddleHeight = basePaddleHeight
-        opponentPaddleHeight = basePaddleHeight
+        opponentPaddleHeight = restingOpponentPaddleHeight
         updatePaddle(playerPaddle, height: playerPaddleHeight, color: currentVisualTheme.scenePlayerColor)
         updatePaddle(opponentPaddle, height: opponentPaddleHeight, color: currentVisualTheme.sceneOpponentColor)
         activePowerUpOwner = nil

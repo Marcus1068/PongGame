@@ -34,6 +34,22 @@ extension GameState {
         }
     }
 
+    /// Title of the left score card: the opponent, or the record in Endless.
+    var leadingScoreTitle: String {
+        gameMode == .endless ? String(localized: .endlessBestTitle) : opponentDisplayName
+    }
+
+    /// Value of the left score card. In Endless it is the record, which the
+    /// running count takes over once it passes it.
+    var leadingScore: Int {
+        gameMode == .endless ? max(lifetimeStats.bestEndlessRun, playerScore) : opponentScore
+    }
+
+    /// Title of the right score card: the player, or the returns in Endless.
+    var trailingScoreTitle: String {
+        gameMode == .endless ? String(localized: .endlessReturnsTitle) : playerDisplayName
+    }
+
     var opponentDisplayName: String {
         gameMode.displayName(for: .playerTwo)
     }

@@ -13,6 +13,8 @@ struct LifetimeStatistics: Codable, Hashable {
     var totalHits: Int = 0
     var totalPowerUpsCollected: Int = 0
     var totalReplaysViewed: Int = 0
+    /// Most returns in one Endless run.
+    var bestEndlessRun: Int = 0
     /// Finished matches per `GameMode.rawValue`; drives `favoriteMode`.
     var gamesPlayedByMode: [String: Int] = [:]
 
@@ -29,12 +31,14 @@ struct LifetimeStatistics: Codable, Hashable {
         totalHits = try container.decodeIfPresent(Int.self, forKey: .totalHits) ?? 0
         totalPowerUpsCollected = try container.decodeIfPresent(Int.self, forKey: .totalPowerUpsCollected) ?? 0
         totalReplaysViewed = try container.decodeIfPresent(Int.self, forKey: .totalReplaysViewed) ?? 0
+        bestEndlessRun = try container.decodeIfPresent(Int.self, forKey: .bestEndlessRun) ?? 0
         gamesPlayedByMode = try container.decodeIfPresent([String: Int].self, forKey: .gamesPlayedByMode) ?? [:]
     }
 
-    /// The mode with the most finished matches; defaults to 1 Player until data exists.
+    /// The match mode with the most finished matches; defaults to 1 Player
+    /// until data exists. Endless runs are practice, not matches.
     var favoriteMode: GameMode {
-        GameMode.allCases.max {
+        [GameMode.onePlayer, .twoPlayers].max {
             (gamesPlayedByMode[$0.rawValue] ?? 0) < (gamesPlayedByMode[$1.rawValue] ?? 0)
         } ?? .onePlayer
     }

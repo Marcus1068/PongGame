@@ -9,8 +9,12 @@ extension GameState {
     func completeMatch(winner: WinnerSide) {
         winningSide = winner
         gamePhase = .winner(winner)
-        showHighlight(String(localized: "\(gameMode.displayName(for: winner)) Wins!"), duration: nil)
-        announceMatchEnd(winner: winner)
+        if gameMode == .endless {
+            finishEndlessRun()
+        } else {
+            showHighlight(String(localized: "\(gameMode.displayName(for: winner)) Wins!"), duration: nil)
+            announceMatchEnd(winner: winner)
+        }
         finalizeProgress(winner: winner)
     }
 
@@ -46,6 +50,13 @@ extension GameState {
         }
         if currentMatchStats.reachedOvertime {
             unlock(.marathon)
+        }
+
+        // Endless runs stay out of the match history: older app versions on
+        // other devices can't read the mode and would drop the synced progress.
+        guard gameMode != .endless else {
+            persistProgress()
+            return
         }
 
         let entry = LeaderboardEntry(

@@ -24,6 +24,21 @@ extension PongScene {
         }
     }
 
+    /// Moves the left paddle: the second player's keys on the Mac, the
+    /// computer in a one-player match, and nothing for the Endless wall.
+    func updateOpponentPaddle(deltaTime: CGFloat) {
+        switch gameState?.gameMode {
+        case .twoPlayers:
+            #if os(macOS)
+            updateOpponentPaddleForKeyboard(deltaTime: deltaTime)
+            #endif
+        case .onePlayer:
+            updateComputerAI(deltaTime: deltaTime)
+        case .endless, nil:
+            break
+        }
+    }
+
     /// How much faster than `ballVelocity` the ball currently moves: rally
     /// speed boosts, slowed by an active Slow Ball power-up.
     var ballSpeedMultiplier: CGFloat {
@@ -134,7 +149,12 @@ extension PongScene {
         let paddleHalfHeight = paddleHeight / 2
         // Map the contact point to -1...1 so hits near the paddle tips launch at
         // steeper angles than hits near the center.
-        let hitPosition = max(-1, min(1, (ball.position.y - paddle.position.y) / paddleHalfHeight))
+        let isEndlessWall = gameState?.gameMode == .endless && side == .playerTwo
+        // The Endless wall spans the whole court, so its contact point would
+        // make every return predictable; it sends the ball back at a random angle.
+        let hitPosition = isEndlessWall
+            ? CGFloat.random(in: -GameConfig.endlessWallMaxAngle ... GameConfig.endlessWallMaxAngle)
+            : max(-1, min(1, (ball.position.y - paddle.position.y) / paddleHalfHeight))
         let horizontalDirection: CGFloat = side == .playerOne ? -1 : 1
         // Every return leaves the paddle at exactly the configured base speed; only
         // the angle changes. Rally speed-ups come from `currentSpeedMultiplier`,
@@ -159,18 +179,20 @@ extension PongScene {
         let faceOffset = basePaddleWidth / 2 + ballRadius
         ball.position.x = paddle.position.x + (side == .playerOne ? -faceOffset : faceOffset)
 
-        rallyHitCount += 1
-        lastHitter = side
-        gameState?.registerHit()
-        gameState?.registerRallyLength(rallyHitCount)
+        // In Endless only the player's returns count; the wall just plays the ball back.
+        let countsAsHit = !isEndlessWall
+        if countsAsHit {
+            rallyHitCount += 1
+            lastHitter = side
+            gameState?.registerHit()
+            gameState?.registerRallyLength(rallyHitCount)
+            gameState?.registerEndlessReturn()
+        }
 
-        let isSpeedBoost = gameState?.isSpeedBoostEnabled == true
-            && rallyHitCount % GameConfig.speedBoostEveryHits == 0
+        let isSpeedBoost = countsAsHit && isRallySpeedingUp
+            && rallyHitCount % speedBoostInterval == 0
         if isSpeedBoost {
-            currentSpeedMultiplier = min(
-                GameConfig.maxRallySpeedMultiplier,
-                currentSpeedMultiplier * GameConfig.speedBoostStep
-            )
+            currentSpeedMultiplier = min(maxSpeedMultiplier, currentSpeedMultiplier * GameConfig.speedBoostStep)
             gameState?.registerSpeedBoost()
             let multiplier = Double(currentSpeedMultiplier).formatted(.number.precision(.fractionLength(1)))
             gameState?.showHighlight(String(localized: "Speed boost x\(multiplier)"))
@@ -178,6 +200,7 @@ extension PongScene {
         }
 
         if spawnedPowerUp == nil,
+           gameState?.gameMode != .endless,
            !(gameState?.enabledPowerUps.isEmpty ?? true),
            rallyHitCount % GameConfig.powerUpSpawnEveryHits == 0 {
             spawnPowerUp()
@@ -193,6 +216,22 @@ extension PongScene {
         } else {
             rumbleControllers(.paddleHit, for: side)
         }
+    }
+
+    /// Whether returns speed the ball up: always in Endless, otherwise when
+    /// speed boosts are switched on.
+    var isRallySpeedingUp: Bool {
+        gameState?.gameMode == .endless || gameState?.isSpeedBoostEnabled == true
+    }
+
+    /// How many counted hits lead to the next speed boost.
+    var speedBoostInterval: Int {
+        gameState?.gameMode == .endless ? GameConfig.endlessBoostEveryReturns : GameConfig.speedBoostEveryHits
+    }
+
+    /// The fastest the rally may get. Endless keeps speeding up a little longer.
+    var maxSpeedMultiplier: CGFloat {
+        gameState?.gameMode == .endless ? GameConfig.endlessMaxSpeedMultiplier : GameConfig.maxRallySpeedMultiplier
     }
 
     /// Displays a short banner in the middle of the court when a rally speed

@@ -104,7 +104,8 @@ struct MatchRulesSummary: View {
     }
 }
 
-/// The one-player and two-player cards, with room for the fold between them.
+/// The one-player and two-player cards, with room for the fold between them,
+/// and the small Endless card below them.
 struct ModeCardRow: View {
     var gameState: GameState
     /// Which card has focus, so the screen can pick the one that starts focused.
@@ -114,14 +115,30 @@ struct ModeCardRow: View {
 
     var body: some View {
         if reservations.fold != nil {
-            // Each card sits on its own half of a folded display.
-            HStack(spacing: reservations.foldWidth) { cards(.tall) }
+            // Each card sits on its own half of a folded display; Endless goes
+            // below 1 Player, so it stays clear of the fold too.
+            HStack(alignment: .top, spacing: reservations.foldWidth) {
+                VStack(spacing: 14) {
+                    onePlayerCard(.tall)
+                    EndlessCardButton(gameState: gameState)
+                }
+                twoPlayerCard(.tall)
+            }
         } else {
-            // Side by side when both cards fit their titles, otherwise stacked
-            // in a compact style so no title gets cut off.
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: Self.sideBySideSpacing) { cards(.tall) }
-                VStack(spacing: 14) { cards(.compact) }
+            VStack(spacing: 14) {
+                // Side by side when both cards fit their titles, otherwise
+                // stacked in a compact style so no title gets cut off.
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: Self.sideBySideSpacing) {
+                        onePlayerCard(.tall)
+                        twoPlayerCard(.tall)
+                    }
+                    VStack(spacing: 14) {
+                        onePlayerCard(.compact)
+                        twoPlayerCard(.compact)
+                    }
+                }
+                EndlessCardButton(gameState: gameState)
             }
         }
     }
@@ -134,10 +151,9 @@ struct ModeCardRow: View {
     private static let sideBySideSpacing: CGFloat = 20
     #endif
 
-    @ViewBuilder
-    private func cards(_ style: GameModeCard.Style) -> some View {
+    private func onePlayerCard(_ style: GameModeCard.Style) -> some View {
         GameModeCard(
-            icon: "person.fill",
+            icon: GameMode.onePlayer.symbolName,
             title: "1 Player",
             subtitle: "vs Computer",
             accentColors: [.cyan, .blue],
@@ -147,9 +163,11 @@ struct ModeCardRow: View {
         }
         .focused(focusedMode, equals: .onePlayer)
         .gamepadTarget(StartScreenTarget.mode(.onePlayer))
+    }
 
+    private func twoPlayerCard(_ style: GameModeCard.Style) -> some View {
         GameModeCard(
-            icon: "person.2.fill",
+            icon: GameMode.twoPlayers.symbolName,
             title: "2 Players",
             subtitle: "Local Multiplayer",
             accentColors: [.purple, .pink],

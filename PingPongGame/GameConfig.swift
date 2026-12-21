@@ -21,6 +21,13 @@ enum GameConfig {
     static let maxRallySpeedMultiplier: CGFloat = 2.35
     static let speedBoostStep: CGFloat = 1.10
     static let speedBoostEveryHits = 3
+    /// Endless speeds up every this many returns by the player.
+    static let endlessBoostEveryReturns = 2
+    /// Endless keeps speeding up past the match cap, up to this multiplier.
+    static let endlessMaxSpeedMultiplier: CGFloat = 2.8
+    /// Steepest angle the Endless wall returns the ball at, as a fraction of
+    /// the steepest paddle return.
+    static let endlessWallMaxAngle: CGFloat = 0.7
     /// Seconds the ball waits at center court before each serve, so both
     /// players can find it again after a point.
     static let servePauseDuration: TimeInterval = 0.8

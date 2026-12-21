@@ -60,7 +60,7 @@ struct WinnerOverlay: View {
     }
 
     /// Directions move through the buttons in reading order, A presses the
-    /// selected one, and B returns to the start screen like Play Again.
+    /// selected one, and B returns to the start screen.
     private func handle(_ command: GamepadMenuCommand) {
         let items = WinnerTarget.items(canReplay: gameState.canReplayLastPoint)
         switch command {
@@ -75,7 +75,9 @@ struct WinnerOverlay: View {
             case .replay: onReplay()
             }
         case .back:
-            playAgain()
+            withAnimation {
+                gameState.resetToMenu()
+            }
         case .menu:
             break
         }
@@ -83,7 +85,7 @@ struct WinnerOverlay: View {
 
     private func playAgain() {
         withAnimation {
-            gameState.resetToMenu()
+            gameState.playAgain()
         }
     }
 
@@ -100,7 +102,9 @@ struct WinnerOverlay: View {
     /// Plays a brief one-shot celebration made from synthesized crowd noise
     /// plus a simple fanfare melody.
     private func playCrowdCheer() {
-        guard gameState.isSoundEnabled,
+        // A missed ball in Endless only earns applause with a new record.
+        let isCelebration = gameState.gameMode != .endless || gameState.lastEndlessRun?.isNewRecord == true
+        guard isCelebration, gameState.isSoundEnabled,
               let cheer = CrowdCheer.makeBuffer(volume: Float(gameState.soundVolume)) else { return }
 
         let engine = AVAudioEngine()

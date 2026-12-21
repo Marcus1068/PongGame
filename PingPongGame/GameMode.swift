@@ -1,6 +1,7 @@
 // GameMode.swift
 //
-// Match modes: one player against the computer or local multiplayer.
+// Match modes: one player against the computer, local multiplayer, or the
+// endless practice mode against a wall.
 
 import Foundation
 
@@ -8,6 +9,8 @@ import Foundation
 enum GameMode: String, CaseIterable, Codable, Identifiable {
     case onePlayer
     case twoPlayers
+    /// One player returns the ball against a wall until they miss.
+    case endless
 
     var id: String { rawValue }
 
@@ -15,6 +18,7 @@ enum GameMode: String, CaseIterable, Codable, Identifiable {
         switch self {
         case .onePlayer: String(localized: "1 Player")
         case .twoPlayers: String(localized: "2 Players")
+        case .endless: String(localized: .modeEndlessTitle)
         }
     }
 
@@ -22,6 +26,16 @@ enum GameMode: String, CaseIterable, Codable, Identifiable {
         switch self {
         case .onePlayer: String(localized: "vs Computer")
         case .twoPlayers: String(localized: "Local Multiplayer")
+        case .endless: String(localized: .modeEndlessSubtitle)
+        }
+    }
+
+    /// SF Symbol shown next to the mode's name.
+    var symbolName: String {
+        switch self {
+        case .onePlayer: "person.fill"
+        case .twoPlayers: "person.2.fill"
+        case .endless: "infinity"
         }
     }
 
@@ -32,6 +46,8 @@ enum GameMode: String, CaseIterable, Codable, Identifiable {
         case (.onePlayer, .playerTwo): String(localized: "Computer")
         case (.twoPlayers, .playerOne): String(localized: "Player 1")
         case (.twoPlayers, .playerTwo): String(localized: "Player 2")
+        case (.endless, .playerOne): String(localized: "Player")
+        case (.endless, .playerTwo): String(localized: .endlessWallName)
         }
     }
 }

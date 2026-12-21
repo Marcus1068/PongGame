@@ -21,6 +21,7 @@ extension LifetimeStatistics {
         result.totalHits = max(totalHits, other.totalHits)
         result.totalPowerUpsCollected = max(totalPowerUpsCollected, other.totalPowerUpsCollected)
         result.totalReplaysViewed = max(totalReplaysViewed, other.totalReplaysViewed)
+        result.bestEndlessRun = max(bestEndlessRun, other.bestEndlessRun)
         result.gamesPlayedByMode = gamesPlayedByMode.merging(other.gamesPlayedByMode, uniquingKeysWith: max)
         return result
     }

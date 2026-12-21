@@ -1,16 +1,16 @@
 // GameState+Announcements.swift
 //
 // Builds the VoiceOver messages for scored points, the end of a match and
-// sudden-death overtime. The game view speaks each new `announcement`.
+// sudden-death overtime. GameState+Endless.swift announces Endless runs. The game view speaks each new `announcement`.
 
 import Foundation
 
 extension GameState {
-    /// Both scores in the same wording as the score header's VoiceOver label.
+    /// Both score cards as one sentence, also the score header's VoiceOver label.
     var spokenScore: String {
-        let opponent = opponentDisplayName
-        let player = playerDisplayName
-        return String(localized: "Score \(opponent) \(opponentScore), \(player) \(playerScore)")
+        let leading = leadingScoreTitle
+        let trailing = trailingScoreTitle
+        return String(localized: "Score \(leading) \(leadingScore), \(trailing) \(playerScore)")
     }
 
     /// Announces who won the point and the new score.

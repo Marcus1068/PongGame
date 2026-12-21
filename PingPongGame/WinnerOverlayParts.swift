@@ -5,29 +5,43 @@
 // displays or when a dual-screen iPhone is folded.
 import SwiftUI
 
-/// Trophy and "<name> Wins!" headline.
+/// Trophy and "<name> Wins!" headline, or the end of an Endless run.
 struct WinnerHeadline: View {
     let winner: WinnerSide
     var gameState: GameState
 
     var body: some View {
         VStack(spacing: 24) {
-            Image(systemName: "trophy.fill")
+            Image(systemName: symbol)
                 .font(.system(size: 74))
-                .foregroundStyle(
-                    LinearGradient(
-                        colors: winner == .playerOne ? [.cyan, .blue] : [.purple, .pink],
-                        startPoint: .top,
-                        endPoint: .bottom
-                    )
-                )
+                .foregroundStyle(LinearGradient(colors: colors, startPoint: .top, endPoint: .bottom))
                 .accessibilityHidden(true)
 
-            WinnerHeadlineText(
-                text: String(localized: "\(gameState.gameMode.displayName(for: winner)) Wins!"),
-                colors: winner == .playerOne ? [.cyan, .blue] : [.purple, .pink]
-            )
+            WinnerHeadlineText(text: text, colors: colors)
         }
+    }
+
+    private var endlessRun: EndlessRunResult? {
+        gameState.gameMode == .endless ? gameState.lastEndlessRun : nil
+    }
+
+    private var symbol: String {
+        guard let endlessRun else { return "trophy.fill" }
+        return endlessRun.isNewRecord ? "trophy.fill" : "infinity"
+    }
+
+    private var colors: [Color] {
+        if endlessRun != nil { return [.orange, .pink] }
+        return winner == .playerOne ? [.cyan, .blue] : [.purple, .pink]
+    }
+
+    private var text: String {
+        guard let endlessRun else {
+            return String(localized: "\(gameState.gameMode.displayName(for: winner)) Wins!")
+        }
+        return endlessRun.isNewRecord
+            ? String(localized: .endlessNewRecord)
+            : String(localized: .endlessRunOverHeadline)
     }
 }
 
@@ -45,10 +59,18 @@ struct WinnerActions: View {
     private static let buttonSpacing: CGFloat = 12
     #endif
 
+    /// The final score, or the returns against the record after an Endless run.
+    private var finalScore: String {
+        if gameState.gameMode == .endless, let run = gameState.lastEndlessRun {
+            return String(localized: .endlessResultLine(run.returns, max(run.previousBest, run.returns)))
+        }
+        return String(localized: "Final Score: \(gameState.playerScore) - \(gameState.opponentScore)")
+    }
+
     var body: some View {
         VStack(spacing: 24) {
             VStack(spacing: 8) {
-                Text(String(localized: "Final Score: \(gameState.playerScore) - \(gameState.opponentScore)"))
+                Text(finalScore)
                     .font(.title2)
                     .foregroundStyle(.white.opacity(0.95))
                 WinnerMatchHighlights(stats: gameState.currentMatchStats)

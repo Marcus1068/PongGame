@@ -1,6 +1,7 @@
 // ScoreHeaderView.swift
 //
 // The live score, timer, and active power-up shown above the SpriteKit court.
+// In Endless the left card shows the record and the right one the returns.
 // On a flat display the timer and power-up chip sit between the two scores.
 // When a dual-screen iPhone is partially open, the fold acts as the net: each
 // score is centered in its own half and the center stays clear.
@@ -43,8 +44,8 @@ struct ScoreHeaderView: View {
     private var flatLayout: some View {
         HStack {
             ScoreCardView(
-                title: gameState.opponentDisplayName,
-                score: gameState.opponentScore,
+                title: gameState.leadingScoreTitle,
+                score: gameState.leadingScore,
                 color: gameState.visualTheme.opponentColor,
                 font: scoreFont
             )
@@ -55,7 +56,7 @@ struct ScoreHeaderView: View {
             }
             Spacer()
             ScoreCardView(
-                title: gameState.playerDisplayName,
+                title: gameState.trailingScoreTitle,
                 score: gameState.playerScore,
                 color: gameState.visualTheme.playerColor,
                 font: scoreFont
@@ -69,8 +70,8 @@ struct ScoreHeaderView: View {
         HStack(alignment: .top, spacing: 0) {
             VStack(spacing: 6) {
                 ScoreCardView(
-                    title: gameState.opponentDisplayName,
-                    score: gameState.opponentScore,
+                    title: gameState.leadingScoreTitle,
+                    score: gameState.leadingScore,
                     color: gameState.visualTheme.opponentColor,
                     font: scoreFont
                 )
@@ -82,7 +83,7 @@ struct ScoreHeaderView: View {
 
             VStack(spacing: 6) {
                 ScoreCardView(
-                    title: gameState.playerDisplayName,
+                    title: gameState.trailingScoreTitle,
                     score: gameState.playerScore,
                     color: gameState.visualTheme.playerColor,
                     font: scoreFont

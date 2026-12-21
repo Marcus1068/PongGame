@@ -13,7 +13,7 @@ struct WinnerMainButtons: View {
     var body: some View {
         Button("Play Again") {
             withAnimation {
-                gameState.resetToMenu()
+                gameState.playAgain()
             }
         }
         .buttonStyle(WinnerCapsuleButtonStyle(colors: [.cyan, .purple], foreground: .white))

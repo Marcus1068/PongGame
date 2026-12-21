@@ -56,6 +56,11 @@ struct GamepadMenuTests {
         #expect(StartScreenTarget.moved(from: .mode(.twoPlayers), by: .moveUp) == .settings)
         #expect(StartScreenTarget.moved(from: .settings, by: .moveLeft) == .settings)
         #expect(StartScreenTarget.moved(from: .settings, by: .moveDown) == .mode(.onePlayer))
+        // Endless sits below the match cards.
+        #expect(StartScreenTarget.moved(from: .mode(.twoPlayers), by: .moveDown) == .mode(.endless))
+        #expect(StartScreenTarget.moved(from: .mode(.endless), by: .moveLeft) == .mode(.endless))
+        #expect(StartScreenTarget.moved(from: .mode(.endless), by: .moveDown) == .mode(.endless))
+        #expect(StartScreenTarget.moved(from: .mode(.endless), by: .moveUp) == .mode(.onePlayer))
     }
 
     @Test func pauseScreenMovesBetweenResumeAndTheToolbar() {

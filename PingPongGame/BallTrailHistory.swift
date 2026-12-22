@@ -78,6 +78,15 @@ struct BallTrailHistory {
         return min(1, first + (1 - first) * rallyProgress)
     }
 
+    /// How brightly the trail flashes `age` seconds after a speed boost: 1 at
+    /// first, then fading ever faster to 0, so it's still bright when the ball
+    /// leaves the paddle.
+    static func flashStrength(age: TimeInterval) -> CGFloat {
+        guard age >= 0, age < GameConfig.ballTrailFlashDuration else { return 0 }
+        let progress = CGFloat(age / GameConfig.ballTrailFlashDuration)
+        return 1 - progress * progress
+    }
+
     /// How strongly afterimage `number` (1 is right behind the ball) shows,
     /// from just under 1 down toward 0 for the last of `count`.
     static func fade(forGhost number: Int, of count: Int) -> CGFloat {

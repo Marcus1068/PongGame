@@ -18,7 +18,7 @@ Ein Arcade-Tischtennisspiel im Retro-Stil, gebaut mit SwiftUI, SpriteKit und AVF
 - **Spin** - bewegst du den Schläger beim Treffer, zieht der Ball in diese Richtung davon; auf `Mittel` und `Schwer` schneidet auch der Computer seine Bälle an
 - **Matchball-Spannung** - beim Aufschlag erscheint ein MATCHBALL-Banner, und der entscheidende Ball läuft in Zeitlupe, während das Bild heranzoomt
 - **Power-ups** - sammle in langen Ballwechseln `Paddle-Boost`, `Langsamer Ball` und `Kurvenschuss`
-- **Gut zu verfolgen** - der Ball zieht verblassende Nachbilder hinter sich her, die mit jedem Tempoboost länger werden und die Farbe wechseln, und vor jedem Aufschlag wartet er kurz in der Feldmitte
+- **Gut zu verfolgen** - der Ball zieht verblassende Nachbilder hinter sich her, die mit jedem Tempoboost länger werden, kurz aufleuchten und die Farbe wechseln, und vor jedem Aufschlag wartet er kurz in der Feldmitte
 - **Wiederholung** - spiel den letzten Punkt aus einem Highlight-Puffer im Speicher noch einmal ab
 - **Fortschritt** - Gesamtstatistik, Erfolge, eine lokale Bestenliste und dein bester Endlos-Lauf, per iCloud auf allen Geräten abgeglichen
 - **Game Center** - Erfolge und zwei Bestenlisten, für den besten Endlos-Lauf und für die Zahl der Siege, wenn du angemeldet bist

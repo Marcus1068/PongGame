@@ -38,6 +38,10 @@ final class PongScene: SKScene {
     var ballTrailGhosts: [SKShapeNode] = []
     /// Boost progress the afterimages were last colored for.
     var appliedTrailBoostProgress: CGFloat = 0
+    /// The flash strength the afterimages are currently colored for.
+    var appliedTrailFlash: CGFloat = 0
+    /// `playTime` of the last speed boost while its flash may still show.
+    var ballTrailFlashStart: TimeInterval?
     var ballTrailHistory = BallTrailHistory(
         maxAge: GameConfig.ballTrailGhostInterval * Double(GameConfig.ballTrailGhostCountRange.upperBound)
     )

@@ -18,7 +18,7 @@ A retro-styled arcade table tennis game built with SwiftUI, SpriteKit, and AVFou
 - **Spin** - move your paddle as you hit the ball and it curves away in that direction; on Medium and Hard the computer spins its shots too
 - **Match point drama** - a MATCH POINT banner appears at the serve, and the deciding ball slows down while the view zooms in on it
 - **Power-ups** - collect `Paddle Boost`, `Slow Ball`, and `Curve Shot` pickups during long rallies
-- **Easy to follow** - the ball draws fading afterimages that grow and change color as speed boosts stack up, and it pauses at center court for a moment before each serve
+- **Easy to follow** - the ball draws fading afterimages that grow and change color as speed boosts stack up, light up briefly at each boost, and it pauses at center court for a moment before each serve
 - **Replay support** - replay the last point from an in-memory highlight buffer
 - **Progression systems** - track lifetime stats, achievements, a local leaderboard, and your best Endless run, synced across devices with iCloud
 - **Game Center** - achievements and two leaderboards, for the best Endless run and for total wins, when you are signed in

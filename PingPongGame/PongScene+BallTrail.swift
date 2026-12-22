@@ -23,9 +23,28 @@ extension PongScene {
     /// Colors the afterimages for the given theme and the rally's speed boosts.
     func applyBallTrailTheme(_ theme: VisualTheme) {
         let progress = BallTrailHistory.boostProgress(forRallyMultiplier: currentSpeedMultiplier)
-        let color = theme.ballTrailColor(boostProgress: progress).skColor
+        let flash = ballTrailFlashStrength
+        let white = RGBColor(red: 1, green: 1, blue: 1)
+        let color = theme.ballTrailColor(boostProgress: progress)
+            .mixed(with: white, by: flash * GameConfig.ballTrailFlashWhiteness)
+            .skColor
         ballTrailGhosts.forEach { $0.fillColor = color }
         appliedTrailBoostProgress = progress
+        appliedTrailFlash = flash
+    }
+
+    /// Lights the trail up for a moment to show that a rally speed boost set
+    /// in, right where the player is looking. Reduce Motion skips the flash;
+    /// the trail still changes its color.
+    func flashBallTrail() {
+        guard !reducesMotion else { return }
+        ballTrailFlashStart = playTime
+    }
+
+    /// How brightly the trail is flashing right now, 0...1.
+    var ballTrailFlashStrength: CGFloat {
+        guard let ballTrailFlashStart else { return 0 }
+        return BallTrailHistory.flashStrength(age: playTime - ballTrailFlashStart)
     }
 
     /// Records this frame's ball position and places the afterimages behind it.
@@ -39,11 +58,13 @@ extension PongScene {
         ballTrailHistory.record(ball.position, at: playTime)
         let count = BallTrailHistory.ghostCount(forSpeedRatio: ballSpeedRatio)
         let boostProgress = BallTrailHistory.boostProgress(forRallyMultiplier: currentSpeedMultiplier)
-        if boostProgress != appliedTrailBoostProgress {
+        let flash = ballTrailFlashStrength
+        if boostProgress != appliedTrailBoostProgress || flash != appliedTrailFlash {
             applyBallTrailTheme(currentVisualTheme)
         }
-        let opacity = currentVisualTheme.ballTrailOpacity
+        let steadyOpacity = currentVisualTheme.ballTrailOpacity
             * (1 + GameConfig.ballTrailBoostOpacityGain * boostProgress)
+        let opacity = steadyOpacity + max(0, 1 - steadyOpacity) * flash
 
         for (index, ghost) in ballTrailGhosts.enumerated() {
             let number = index + 1
@@ -65,6 +86,7 @@ extension PongScene {
     /// from wherever the ball is then.
     func clearBallTrail() {
         ballTrailHistory.clear()
+        ballTrailFlashStart = nil
         ballTrailGhosts.forEach { $0.isHidden = true }
     }
 

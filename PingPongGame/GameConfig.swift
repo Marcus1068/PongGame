@@ -47,6 +47,10 @@ enum GameConfig {
     static let ballTrailFirstBoostProgress: CGFloat = 0.45
     /// Extra opacity of a fully boosted trail, as a share of its normal opacity.
     static let ballTrailBoostOpacityGain: CGFloat = 0.5
+    /// Seconds the trail lights up when a rally speed boost sets in.
+    static let ballTrailFlashDuration: TimeInterval = 0.3
+    /// How far the trail turns toward white at the start of that flash.
+    static let ballTrailFlashWhiteness: CGFloat = 0.75
     static let replayFrameLimit = 480
     static let replayPlaybackFramesPerSecond: Double = 60
     static let paddleCollisionCooldown: TimeInterval = 0.08

@@ -160,7 +160,7 @@ enum VisualTheme: String, CaseIterable, Codable, Identifiable {
         }
     }
 
-    var speedBoostTextColor: SKColor {
+    var bannerTextColor: SKColor {
         switch self {
         case .minimalMono, .retroGreenCRT, .amberMonitor:
             .black
@@ -169,7 +169,7 @@ enum VisualTheme: String, CaseIterable, Codable, Identifiable {
         }
     }
 
-    var speedBoostBackgroundColor: SKColor {
+    var bannerBackgroundColor: SKColor {
         switch self {
         case .synthwave:
             // Violet instead of yellow: it matches the cyan/magenta palette and

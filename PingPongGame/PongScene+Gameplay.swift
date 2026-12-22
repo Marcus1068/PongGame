@@ -188,12 +188,14 @@ extension PongScene {
 
         let isSpeedBoost = countsAsHit && isRallySpeedingUp
             && rallyHitCount % speedBoostInterval == 0
+            // At top speed nothing gets faster, so there is no boost to report.
+            && currentSpeedMultiplier < maxSpeedMultiplier
         if isSpeedBoost {
             currentSpeedMultiplier = min(maxSpeedMultiplier, currentSpeedMultiplier * GameConfig.speedBoostStep)
             gameState?.registerSpeedBoost()
             let multiplier = Double(currentSpeedMultiplier).formatted(.number.precision(.fractionLength(1)))
             gameState?.showHighlight(String(localized: "Speed boost x\(multiplier)"))
-            showSpeedBoostEffect()
+            flashBallTrail()
         }
 
         if spawnedPowerUp == nil,
@@ -240,12 +242,6 @@ extension PongScene {
         gameState?.gameMode == .endless ? GameConfig.endlessMaxSpeedMultiplier : GameConfig.maxRallySpeedMultiplier
     }
 
-    /// Displays a short banner in the middle of the court when a rally speed
-    /// boost activates, clear of the score header and the controls.
-    func showSpeedBoostEffect() {
-        showCourtBanner(String(localized: "SPEED BOOST"))
-    }
-
     /// Flashes `text` in a rounded box in the middle of the court for about
     /// eight tenths of a second by default, in the theme's banner colors.
     /// - Parameter hold: How long the banner stays fully visible.
@@ -253,7 +249,7 @@ extension PongScene {
         let label = SKLabelNode(text: text)
         label.fontName = "AvenirNext-Bold"
         label.fontSize = 30
-        label.fontColor = currentVisualTheme.speedBoostTextColor
+        label.fontColor = currentVisualTheme.bannerTextColor
         // Center the glyphs on the node so the text sits inside the banner box.
         label.verticalAlignmentMode = .center
         label.position = CGPoint(x: bannerCenterX, y: frame.midY)
@@ -263,7 +259,7 @@ extension PongScene {
         // the original banner.
         let width = max(250, label.frame.width + 48)
         let background = SKShapeNode(rectOf: CGSize(width: width, height: 52), cornerRadius: 18)
-        background.fillColor = currentVisualTheme.speedBoostBackgroundColor
+        background.fillColor = currentVisualTheme.bannerBackgroundColor
         background.strokeColor = .clear
         background.alpha = 0
         background.position = label.position

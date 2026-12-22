@@ -89,6 +89,14 @@ struct BallTrailHistoryTests {
         #expect(abs(progress - 1) < 0.0001)
     }
 
+    @Test func boostFlashStartsBrightAndGoesOut() {
+        let duration = GameConfig.ballTrailFlashDuration
+        #expect(BallTrailHistory.flashStrength(age: 0) == 1)
+        #expect(abs(BallTrailHistory.flashStrength(age: duration / 2) - 0.75) < 0.0001)
+        #expect(BallTrailHistory.flashStrength(age: duration) == 0)
+        #expect(BallTrailHistory.flashStrength(age: -1) == 0)
+    }
+
     @Test func boostColorDiffersFromTheServeColorInColorThemes() {
         for theme in VisualTheme.allCases where theme != .minimalMono {
             #expect(theme.ballTrailColor(boostProgress: 0) == theme.ballTrailColor)

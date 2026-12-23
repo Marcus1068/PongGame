@@ -81,6 +81,15 @@ The words from the app name (PingPong, Retro) are left out, because the App Stor
 
 ## What's New in This Version (4,000 characters)
 
+For version 2.26:
+
+```
+• A clear view of the ball: a speed boost now lights up the ball's trail for a moment. The banner in the middle of the court is gone.
+• Once the ball is at top speed, no more speed boosts are announced or counted.
+```
+
+For version 2.25. If 2.26 comes out on a platform where 2.25 was never on the App Store, put both lists in the field:
+
 ```
 • Endless mode: play alone against a wall and chase your best run.
 • Spin: move your paddle as you hit and the ball curves away. The computer spins its shots on Medium and Hard.

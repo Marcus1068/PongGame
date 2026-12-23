@@ -81,6 +81,15 @@ Die Wörter aus dem App-Namen (PingPong, Retro) fehlen absichtlich, weil der App
 
 ## Neuerungen in dieser Version (4.000 Zeichen)
 
+Für Version 2.26:
+
+```
+• Freie Sicht auf den Ball: Bei einem Tempoboost leuchtet jetzt kurz der Schweif des Balls auf. Das Banner mitten im Spielfeld ist weg.
+• Hat der Ball sein Höchsttempo erreicht, werden keine weiteren Tempoboosts mehr gemeldet und gezählt.
+```
+
+Für Version 2.25. Erscheint 2.26 auf einer Plattform, auf der 2.25 nie im App Store war, gehören beide Listen in das Feld:
+
 ```
 • Endlos-Modus: spiel allein gegen eine Wand und jag deinen besten Lauf.
 • Spin: Bewegst du den Schläger beim Treffer, zieht der Ball in einer Kurve davon. Auf Mittel und Schwer schneidet auch der Computer an.
